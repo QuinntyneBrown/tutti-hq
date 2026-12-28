@@ -110,6 +110,9 @@ export class WorkspaceApi {
   createAgent(body: { name: string; specialty: string; domain: string }): Observable<Agent> {
     return this.t(this.http.post<Agent>('/api/agents', body));
   }
+  deleteAgent(id: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/agents/${enc(id)}`));
+  }
   setTheme(theme: 'light' | 'dark'): Observable<{ theme: string }> {
     return this.t(this.http.put<{ theme: string }>('/api/settings/theme', { theme }));
   }

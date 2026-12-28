@@ -1,24 +1,24 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import {
   TuttiAgentAvatarComponent,
-  TuttiBadgeComponent,
-  TuttiFilterChipsComponent,
+  TuttiConfirmDialogComponent,
+  TuttiDialogComponent,
+  TuttiDisclosureFilterOption,
+  TuttiDisclosureListComponent,
   TuttiIconComponent,
   TuttiStateFrameComponent,
-  tuttiAgentStatus,
 } from '@tutti/ui';
 import { Agent } from '../../core/models';
 import { fieldErrors, problemMessage } from '../../core/workspace-api';
 import { WorkspaceStore } from '../../core/workspace-store';
 
-const FILTER_DOMAINS = [
-  'All',
-  'All of HQ',
-  'Software Consulting',
-  'Photography',
-  'Wife and Kids · Shopping',
-  'Health · Nutrition',
-  'Finance and Saving',
+const FILTER_OPTIONS: TuttiDisclosureFilterOption[] = [
+  { id: 'All', label: 'All' },
+  { id: 'Software Consulting', label: 'Software Consulting' },
+  { id: 'Photography', label: 'Photography' },
+  { id: 'Wife and Kids · Shopping', label: 'Wife and Kids · Shopping' },
+  { id: 'Health · Nutrition', label: 'Health · Nutrition' },
+  { id: 'Finance and Saving', label: 'Finance and Saving' },
 ];
 
 const CREATE_DOMAINS = [
@@ -29,62 +29,26 @@ const CREATE_DOMAINS = [
   'Finance and Saving',
 ];
 
-/** Specialist agents directory with live domain filter pills and inline custom agent creation (L2-025, L2-026). */
+/** Specialist agents paginated hairline roster, modal creation, and custom delete (L2-025, L2-026, L2-049). */
 @Component({
   selector: 'hq-agents-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TuttiAgentAvatarComponent, TuttiBadgeComponent, TuttiFilterChipsComponent, TuttiIconComponent, TuttiStateFrameComponent],
+  imports: [
+    TuttiAgentAvatarComponent,
+    TuttiConfirmDialogComponent,
+    TuttiDialogComponent,
+    TuttiDisclosureListComponent,
+    TuttiIconComponent,
+    TuttiStateFrameComponent,
+  ],
   template: `
-    <div class="stack stack--lg">
-      <div class="cluster cluster--between">
-        <div>
-          <h1>Agents</h1>
-          <p class="text-sm text-muted hq-agents-sub">Specialized Tutti Bot agents trained for software consulting, photography, family logistics, health, nutrition, and finance.</p>
-        </div>
-        <button class="btn btn--primary" type="button" [attr.aria-expanded]="creating()" (click)="toggleCreate()">
-          <tutti-icon name="plus" size="sm" /><span>New specialist agent</span>
+    <div class="hq-stage-sm stack stack--lg">
+      <div class="hq-screen-bar">
+        <h1 class="hq-screen-title">Agents</h1>
+        <button class="hq-dueq-btn hq-dueq-btn--signal" type="button" (click)="openCreate()" data-testid="new-agent-btn">
+          <tutti-icon name="plus" size="sm" /><span>New agent</span>
         </button>
       </div>
-
-      @if (creating()) {
-        <form class="hq-card stack stack--md" novalidate (submit)="submitCreate($event)" (keydown.escape)="creating.set(false)" data-testid="new-agent-form">
-          <div class="cluster cluster--between">
-            <h2 class="hq-card__title">New specialist agent</h2>
-            <button class="btn btn--ghost btn--icon" type="button" aria-label="Close" (click)="creating.set(false)"><tutti-icon name="x" size="sm" /></button>
-          </div>
-          @if (formError()) {
-            <div class="alert alert--danger" role="alert">{{ formError() }}</div>
-          }
-          <div class="form-grid form-grid--2">
-            <div class="field">
-              <label class="field__label" for="agent-name">Agent name</label>
-              <input class="input" id="agent-name" type="text" maxlength="80" placeholder="Theo"
-                     [value]="name()" (input)="name.set($any($event.target).value); nameError.set(''); formError.set('')"
-                     [attr.aria-invalid]="nameError() ? 'true' : null" [attr.aria-describedby]="nameError() ? 'agent-name-err' : null" />
-              @if (nameError()) {<span class="field__error" id="agent-name-err">{{ nameError() }}</span>}
-            </div>
-            <div class="field">
-              <label class="field__label" for="agent-specialty">Specialty</label>
-              <input class="input" id="agent-specialty" type="text" maxlength="100" placeholder="Client Proposals"
-                     [value]="specialty()" (input)="specialty.set($any($event.target).value); specialtyError.set(''); formError.set('')"
-                     [attr.aria-invalid]="specialtyError() ? 'true' : null" [attr.aria-describedby]="specialtyError() ? 'agent-specialty-err' : null" />
-              @if (specialtyError()) {<span class="field__error" id="agent-specialty-err">{{ specialtyError() }}</span>}
-            </div>
-          </div>
-          <div class="field">
-            <label class="field__label" for="agent-domain">Domain</label>
-            <select class="select" id="agent-domain" [value]="domain()" (change)="domain.set($any($event.target).value)">
-              @for (d of createDomains; track d) {<option [value]="d">{{ d }}</option>}
-            </select>
-          </div>
-          <div class="cluster cluster--end">
-            <button class="btn" type="button" (click)="creating.set(false)">Cancel</button>
-            <button class="btn btn--primary" type="submit" [disabled]="submitting()">Add to roster</button>
-          </div>
-        </form>
-      }
-
-      <tutti-filter-chips label="Filter by domain" [options]="filterOptions" [selectedId]="selectedDomain()" (select)="selectedDomain.set($event)" />
 
       @switch (store.status()) {
         @case ('loading') {
@@ -94,57 +58,165 @@ const CREATE_DOMAINS = [
           <tutti-state-frame state="error" heading="Could not load agents" [text]="store.loadError()" actionLabel="Try again" (action)="store.load()" />
         }
         @default {
-          @if (filtered().length === 0) {
-            <tutti-state-frame state="empty" icon="bot" heading="No matching agents"
-                               [text]="'No agents are assigned to ' + selectedDomain() + '.'"
-                               actionLabel="Show all agents" (action)="selectedDomain.set('All')" />
-          } @else {
-            <div class="hq-cards-3" data-testid="agents-grid">
-              @for (ag of filtered(); track ag.id) {
-                <article class="hq-domain-card" [attr.data-agent]="ag.id" data-testid="agent-card">
-                  <div class="stack stack--md">
-                    <div class="hq-agent-head">
-                      <div class="hq-agent-head__id">
-                        <tutti-agent-avatar [agentId]="ag.id" [initials]="ag.initials" [tint]="ag.tint" />
-                        <div class="min-w-0">
-                          <h2 class="hq-card__title truncate">{{ ag.name }}</h2>
-                          <div class="text-caption truncate">{{ ag.specialty }}</div>
-                        </div>
+          <tutti-disclosure-list
+            ariaLabel="Specialist agent roster"
+            filterLabel="Filter agents by domain"
+            [filters]="filterOptions"
+            [selectedFilter]="selectedDomain()"
+            [totalItems]="filtered().length"
+            [page]="page()"
+            [pageSize]="5"
+            (filterChange)="setDomain($event)"
+            (pageChange)="page.set($event)"
+          >
+            @for (ag of paged(); track ag.id) {
+              <div class="hq-dueq-item" [attr.data-agent]="ag.id" data-testid="agent-row">
+                <div class="hq-agent-row-v2">
+                  <button
+                    class="hq-agent-row-v2__main"
+                    type="button"
+                    [attr.aria-expanded]="expandedId() === ag.id"
+                    (click)="toggleExpand(ag.id)"
+                  >
+                    <tutti-agent-avatar [agentId]="ag.id" [initials]="ag.initials" [tint]="ag.tint" />
+                    <div class="min-w-0">
+                      <div class="hq-dueq-row__title-line">
+                        <span class="hq-dueq-row__title truncate">{{ ag.name }}</span>
+                        <span [class]="statusDotClass(ag.status)" [attr.title]="statusLabel(ag.status)" aria-hidden="true"></span>
                       </div>
-                      <tutti-badge [tone]="statusOf(ag.status).tone">{{ statusOf(ag.status).label }}</tutti-badge>
+                      <div class="hq-dueq-row__sub truncate">{{ ag.specialty }} · {{ ag.activity }}</div>
                     </div>
-                    <p class="text-sm text-muted">{{ ag.bio }}</p>
-                    <div class="cluster">
-                      @for (cap of ag.capabilities; track cap) {<span class="tag">{{ cap }}</span>}
-                    </div>
-                  </div>
-                  <div class="cluster cluster--between hq-agent-foot">
-                    <span class="text-caption text-muted">{{ ag.domain }}</span>
-                    <button class="btn btn--ink btn--sm" type="button" [attr.aria-label]="'Chat with ' + ag.name" (click)="store.openChatWith(ag.id)">
+                  </button>
+                  <div class="cluster">
+                    <button
+                      class="btn btn--sm"
+                      type="button"
+                      [attr.aria-label]="'Chat with ' + ag.name"
+                      (click)="store.openChatWith(ag.id)"
+                    >
                       <tutti-icon name="chat" size="sm" /><span>Chat</span>
                     </button>
+                    <span class="text-muted" aria-hidden="true">
+                      <tutti-icon [name]="expandedId() === ag.id ? 'chevron-down' : 'chevron-right'" size="sm" />
+                    </span>
                   </div>
-                </article>
-              }
-            </div>
-          }
+                </div>
+                @if (expandedId() === ag.id) {
+                  <div class="hq-dueq-detail stack stack--sm" data-testid="agent-detail">
+                    <p class="text-sm text-muted">{{ ag.bio }}</p>
+                    <div class="cluster cluster--between">
+                      <div class="cluster">
+                        <span class="mono text-caption text-muted">{{ ag.domain }}:</span>
+                        @for (cap of ag.capabilities; track cap) {
+                          <span class="hq-cap-pill">{{ cap }}</span>
+                        }
+                      </div>
+                      @if (ag.custom) {
+                        <button
+                          class="btn btn--ghost btn--sm hq-del-btn"
+                          type="button"
+                          [attr.aria-label]="'Delete ' + ag.name"
+                          (click)="requestDelete(ag)"
+                          data-testid="delete-agent-btn"
+                        >
+                          <tutti-icon name="trash" size="sm" /><span>Delete</span>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            } @empty {
+              <div class="hq-agents-empty">
+                <tutti-state-frame
+                  state="no-results"
+                  heading="No matching agents"
+                  [text]="'No agents are assigned to ' + selectedDomain() + '.'"
+                  actionLabel="Show all agents"
+                  (action)="setDomain('All')"
+                />
+              </div>
+            }
+          </tutti-disclosure-list>
         }
       }
     </div>
+
+    <tutti-dialog #createDialog heading="New specialist agent" size="sm" [(open)]="createOpen">
+      <form id="new-agent-form" class="stack stack--md" novalidate (submit)="submitCreate($event)" data-testid="new-agent-form">
+        @if (formError()) {
+          <div class="alert alert--danger" role="alert">{{ formError() }}</div>
+        }
+        <div class="field">
+          <label class="field__label" for="agent-name">Agent name</label>
+          <input
+            class="input"
+            id="agent-name"
+            type="text"
+            maxlength="80"
+            placeholder="Theo"
+            data-autofocus
+            [value]="name()"
+            (input)="name.set($any($event.target).value); nameError.set(''); formError.set('')"
+            [attr.aria-invalid]="nameError() ? 'true' : null"
+            [attr.aria-describedby]="nameError() ? 'agent-name-err' : null"
+          />
+          @if (nameError()) {<span class="field__error" id="agent-name-err">{{ nameError() }}</span>}
+        </div>
+        <div class="field">
+          <label class="field__label" for="agent-specialty">Specialty</label>
+          <input
+            class="input"
+            id="agent-specialty"
+            type="text"
+            maxlength="100"
+            placeholder="Client Proposals"
+            [value]="specialty()"
+            (input)="specialty.set($any($event.target).value); specialtyError.set(''); formError.set('')"
+            [attr.aria-invalid]="specialtyError() ? 'true' : null"
+            [attr.aria-describedby]="specialtyError() ? 'agent-specialty-err' : null"
+          />
+          @if (specialtyError()) {<span class="field__error" id="agent-specialty-err">{{ specialtyError() }}</span>}
+        </div>
+        <div class="field">
+          <label class="field__label" for="agent-domain">Domain</label>
+          <select class="select" id="agent-domain" [value]="domain()" (change)="domain.set($any($event.target).value)">
+            @for (d of createDomains; track d) {<option [value]="d">{{ d }}</option>}
+          </select>
+        </div>
+      </form>
+      <div dialogFooter class="dialog__footer">
+        <button class="btn" type="button" (click)="closeCreate()">Cancel</button>
+        <button class="btn btn--primary" type="submit" form="new-agent-form" [disabled]="submitting()">Add to roster</button>
+      </div>
+    </tutti-dialog>
+
+    <tutti-confirm-dialog
+      #deleteDialog
+      heading="Delete custom agent?"
+      [text]="pendingDelete() ? 'Remove ' + pendingDelete()!.name + ' from your specialist roster?' : ''"
+      confirmLabel="Delete"
+      (confirmed)="confirmDelete()"
+    />
   `,
   styles: `
-    .hq-agents-sub { margin-top: var(--space-1); }
-    .hq-agent-foot { padding-top: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-border-default); }
+    .hq-agents-empty { padding: var(--space-4); }
+    .hq-del-btn { color: var(--color-danger-fg); }
   `,
 })
 export class AgentsPage {
   protected readonly store = inject(WorkspaceStore);
-  protected readonly statusOf = tuttiAgentStatus;
+  protected readonly filterOptions = FILTER_OPTIONS;
   protected readonly createDomains = CREATE_DOMAINS;
-  protected readonly filterOptions = FILTER_DOMAINS.map((d) => ({ id: d, label: d }));
+
+  private readonly createDialog = viewChild<TuttiDialogComponent>('createDialog');
+  private readonly deleteDialog = viewChild<TuttiConfirmDialogComponent>('deleteDialog');
 
   protected readonly selectedDomain = signal('All');
-  protected readonly creating = signal(false);
+  protected readonly page = signal(1);
+  protected readonly expandedId = signal<string | null>(null);
+
+  protected readonly createOpen = signal(false);
   protected readonly name = signal('');
   protected readonly specialty = signal('');
   protected readonly domain = signal(CREATE_DOMAINS[0]);
@@ -152,6 +224,7 @@ export class AgentsPage {
   protected readonly specialtyError = signal('');
   protected readonly formError = signal('');
   protected readonly submitting = signal(false);
+  protected readonly pendingDelete = signal<Agent | null>(null);
 
   protected readonly filtered = computed<Agent[]>(() => {
     const sel = this.selectedDomain();
@@ -160,11 +233,55 @@ export class AgentsPage {
     return all.filter((a) => a.domain === sel);
   });
 
-  protected toggleCreate(): void {
-    this.creating.update((v) => !v);
+  protected readonly paged = computed(() => {
+    const start = (this.page() - 1) * 5;
+    return this.filtered().slice(start, start + 5);
+  });
+
+  protected setDomain(id: string): void {
+    this.selectedDomain.set(id);
+    this.page.set(1);
+    this.expandedId.set(null);
+  }
+
+  protected toggleExpand(id: string): void {
+    this.expandedId.update((cur) => (cur === id ? null : id));
+  }
+
+  protected statusDotClass(status: string): string {
+    if (status === 'active') return 'hq-status-dot hq-status-dot--active';
+    if (status === 'in-meeting') return 'hq-status-dot hq-status-dot--meeting';
+    return 'hq-status-dot hq-status-dot--ready';
+  }
+
+  protected statusLabel(status: string): string {
+    if (status === 'active') return 'Active';
+    if (status === 'in-meeting') return 'In meeting';
+    return 'Ready';
+  }
+
+  protected openCreate(): void {
     this.nameError.set('');
     this.specialtyError.set('');
     this.formError.set('');
+    this.createDialog()?.show();
+  }
+
+  protected closeCreate(): void {
+    this.createDialog()?.close();
+  }
+
+  protected requestDelete(agent: Agent): void {
+    this.pendingDelete.set(agent);
+    this.deleteDialog()?.show();
+  }
+
+  protected async confirmDelete(): Promise<void> {
+    const target = this.pendingDelete();
+    this.pendingDelete.set(null);
+    if (!target) return;
+    await this.store.deleteAgent(target);
+    if (this.expandedId() === target.id) this.expandedId.set(null);
   }
 
   protected async submitCreate(event: Event): Promise<void> {
@@ -196,8 +313,8 @@ export class AgentsPage {
       await this.store.createAgent({ name: n, specialty: s, domain: this.domain() });
       this.name.set('');
       this.specialty.set('');
-      this.creating.set(false);
       this.formError.set('');
+      this.closeCreate();
     } catch (err) {
       const fe = fieldErrors(err);
       if (fe['name']) this.nameError.set(fe['name']);

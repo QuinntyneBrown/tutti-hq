@@ -49,7 +49,11 @@ public static class AgentEndpoints
     private static readonly string[] TintPalette =
         ["#24344D", "#7A3E2D", "#3D5A6C", "#1E7A56", "#4B3E66", "#5A4336", "#255243", "#B84A39"];
 
-    public static void MapAgentEndpoints(this IEndpointRouteBuilder app) => app.MapPost("/api/agents", Create);
+    public static void MapAgentEndpoints(this IEndpointRouteBuilder app)
+    {
+        app.MapPost("/api/agents", Create);
+        app.MapDelete("/api/agents/{id}", Delete);
+    }
 
     public static string DeriveInitials(string name)
     {
@@ -94,6 +98,25 @@ public static class AgentEndpoints
         db.Agents.Add(agent);
         await db.SaveChangesAsync(ct);
         return Results.Created($"/api/agents/{agent.Id}", agent.ToDto());
+    }
+
+    private static async Task<IResult> Delete(string id, TuttiHqDbContext db, AuditLogService audit, CancellationToken ct)
+    {
+        var agent = await db.Agents.SingleOrDefaultAsync(a => a.Id == id, ct);
+        if (agent is null)
+        {
+            return Problems.NotFound("Agent");
+        }
+
+        if (!agent.Custom)
+        {
+            return Problems.Conflict("Seeded specialist agents cannot be deleted.");
+        }
+
+        db.Agents.Remove(agent);
+        audit.Append("agent.delete", agent.Id, "success");
+        await db.SaveChangesAsync(ct);
+        return Results.NoContent();
     }
 
     private static string Slugify(string name)

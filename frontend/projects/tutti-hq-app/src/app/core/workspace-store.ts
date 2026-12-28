@@ -576,6 +576,21 @@ export class WorkspaceStore {
     return agent;
   }
 
+  async deleteAgent(agent: Agent): Promise<boolean> {
+    const prev = this.agents();
+    const ok = await this.optimistic(
+      () => this.agents.set(prev.filter((a) => a.id !== agent.id)),
+      () => this.agents.set(prev),
+      this.api.deleteAgent(agent.id),
+      `Could not delete ${agent.name}`,
+    );
+    if (ok !== undefined) {
+      this.toast.show(`Deleted agent ${agent.name}`);
+      return true;
+    }
+    return false;
+  }
+
   async addTrustedFolder(path: string): Promise<void> {
     const res = await firstValueFrom(this.api.addTrustedFolder(path));
     this.trustedFolders.set(res.trustedFolders);

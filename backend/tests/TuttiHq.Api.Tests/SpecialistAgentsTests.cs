@@ -91,4 +91,33 @@ public sealed class SpecialistAgentsTests
         });
         Assert.Equal(HttpStatusCode.BadRequest, badSpec.StatusCode);
     }
+
+    [Fact]
+    public async Task Delete_agent_allows_custom_only_and_guards_seeded_and_missing()
+    {
+        // Traces to: L2-025, L2-026
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        var seededRes = await client.DeleteAsync("/api/agents/atlas");
+        Assert.Equal(HttpStatusCode.Conflict, seededRes.StatusCode);
+
+        var missingRes = await client.DeleteAsync("/api/agents/does-not-exist");
+        Assert.Equal(HttpStatusCode.NotFound, missingRes.StatusCode);
+
+        var create = await client.PostAsJsonAsync("/api/agents", new
+        {
+            name = "Theo",
+            specialty = "Client Proposals",
+            domain = "Software Consulting"
+        });
+        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
+        var created = await create.Content.ReadFromJsonAsync<AgentDto>();
+
+        var del = await client.DeleteAsync($"/api/agents/{created!.Id}");
+        Assert.Equal(HttpStatusCode.NoContent, del.StatusCode);
+
+        var workspace = await client.GetFromJsonAsync<WorkspaceSnapshotDto>("/api/workspace");
+        Assert.DoesNotContain(workspace!.Agents, a => a.Id == created.Id);
+    }
 }
