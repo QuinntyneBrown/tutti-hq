@@ -24,6 +24,10 @@ function findFiles(dir: string, exts: string[]): string[] {
 const ALL_ROUTES = [
   { path: '/dashboard', name: 'Dashboard' },
   { path: '/life-stack', name: 'Life Stack' },
+  { path: '/life-stack/projects', name: 'Projects' },
+  { path: '/life-stack/projects/issues', name: 'Issues' },
+  { path: '/life-stack/projects/issues/tutti-hq', name: 'Tutti HQ Issues' },
+  { path: '/life-stack/projects/issues/christian-fitness', name: 'Christian Fitness Issues' },
   { path: '/life-stack/wife-and-kids', name: 'Wife and Kids' },
   { path: '/life-stack/wife-and-kids/vanessa-brown', name: 'Vanessa Brown' },
   { path: '/life-stack/wife-and-kids/olivia-brown', name: 'Olivia Brown' },

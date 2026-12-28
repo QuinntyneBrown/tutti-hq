@@ -148,11 +148,12 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');
 
-    // All 7 metric-first domain cards render in exact order
+    // All 8 metric-first domain cards render in exact order
     const domainCards = page.getByTestId('life-stack-grid').locator('.hq-domain-card-v2');
-    await expect(domainCards).toHaveCount(7);
+    await expect(domainCards).toHaveCount(8);
     await expect(domainCards.locator('.hq-domain-card-v2__name')).toHaveText([
       'Wife and Kids',
+      'Projects',
       'Photography',
       'Software Consulting',
       'Health',
@@ -192,7 +193,7 @@ test.describe('Tutti HQ MVP end-to-end', () => {
   test('Life Stack domains, nested Wife and Kids workspaces, and no nested interactive controls (L2-018..L2-021, L2-038)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');
-    await expect(page.getByTestId('life-stack-grid').locator('.hq-domain-card-v2')).toHaveCount(7);
+    await expect(page.getByTestId('life-stack-grid').locator('.hq-domain-card-v2')).toHaveCount(8);
 
     // Verify zero nested interactive controls inside Life Stack overview
     const nestedCount = await page.evaluate(() => {
@@ -269,10 +270,60 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await expect(page.getByTestId('trusted-folders-count')).toHaveText('5 allowed');
   });
 
-  test('Responsive XS (390px), MD (768px), XL (1280px) zero horizontal overflow across all 17 routes (L2-030, L2-035)', async ({ page }) => {
+  test('Life Stack > Projects > Issues 4-level nav, CRUD, aggregate viewer, project viewer, and empty state (L2-050, L2-051)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/life-stack/projects');
+    await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
+    await expect(page.getByTestId('project-row')).toHaveCount(8);
+
+    // Expand Issues in the 4-level nav rail and verify all 8 project links appear
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await nav.getByRole('button', { name: 'Expand Issues' }).click();
+    await expect(nav.getByRole('link', { name: /Tutti HQ/ })).toBeVisible();
+    await expect(nav.getByRole('link', { name: /Christian Fitness/ })).toBeVisible();
+
+    // Add and delete a custom project
+    await page.getByTestId('add-project-btn').click();
+    await page.locator('#proj-name').fill('E2E Sample Repo');
+    await page.locator('#proj-url').fill('https://github.com/QuinntyneBrown/e2e-sample-repo');
+    await page.locator('[data-testid="project-form"] button[type="submit"]').click();
+    await expect(page.getByTestId('project-row')).toHaveCount(9);
+
+    const newRow = page.locator('[data-project="e2e-sample-repo"]');
+    await newRow.getByRole('button', { name: 'Manage E2E Sample Repo' }).click();
+    await newRow.getByRole('menuitem', { name: 'Delete' }).click();
+    await page.getByRole('dialog', { name: 'Delete project?' }).getByRole('button', { name: 'Delete' }).click();
+    await expect(page.getByTestId('project-row')).toHaveCount(8);
+
+    // Aggregate Issues view
+    await page.getByTestId('all-issues-link').click();
+    await expect(page).toHaveURL(/\/life-stack\/projects\/issues$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Issues' })).toBeVisible();
+    await expect(page.getByTestId('issue-row').first()).toBeVisible();
+    await page.getByTestId('issues-project-filter').selectOption('tutti-hq');
+    await page.getByTestId('issues-search-input').fill('047');
+    await expect(page.getByTestId('issue-row').first()).toContainText('047');
+
+    // Per-project general issue viewer (tutti-hq)
+    await page.goto('/life-stack/projects/issues/tutti-hq');
+    await expect(page.getByRole('heading', { level: 1, name: 'Tutti HQ' })).toBeVisible();
+    await expect(page.getByTestId('issue-detail-reader')).toBeVisible();
+
+    // Per-project graceful empty state (christian-fitness)
+    await page.goto('/life-stack/projects/issues/christian-fitness');
+    await expect(page.getByTestId('no-viewer-state')).toBeVisible();
+    await expect(page.locator('main')).toContainText('No issues viewer yet');
+    await expect(page.locator('a[href="https://github.com/QuinntyneBrown/christian-fitness"]')).toBeVisible();
+  });
+
+  test('Responsive XS (390px), MD (768px), XL (1280px) zero horizontal overflow across all 21 routes (L2-030, L2-035)', async ({ page }) => {
     const routes = [
       '/dashboard',
       '/life-stack',
+      '/life-stack/projects',
+      '/life-stack/projects/issues',
+      '/life-stack/projects/issues/tutti-hq',
+      '/life-stack/projects/issues/christian-fitness',
       '/life-stack/wife-and-kids',
       '/life-stack/wife-and-kids/vanessa-brown',
       '/life-stack/wife-and-kids/olivia-brown',

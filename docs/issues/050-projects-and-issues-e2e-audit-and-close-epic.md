@@ -1,6 +1,6 @@
 # 050 — Projects and issues E2E audit, docs, and close epic
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 0.5 days · **Depends on:** #049
+**Status:** Completed · **Type:** Slice · **Journey:** J22 · **Effort:** 0.5 days · **Depends on:** #049
 **Epic:** [046 — Projects and Issues Viewer under Life Stack](046-epic-projects-and-issues-viewer.md)
 
 ## Goal
@@ -23,11 +23,11 @@ Update `api-contract.md` and add detailed design documentation, expand Playwrigh
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements verified
-- [ ] 2. `docs/journeys.md` verified (all 22 journeys `100% | 0`, strictly table-only)
-- [ ] 3. Magic Patterns design — N/A
-- [ ] 4. Stylesheets verified byte-identical across all 3 copies
-- [ ] 5. Shared Angular components library verified
-- [ ] 6. Detailed design docs and `api-contract.md` updated
-- [ ] 7. Full `npm test`, `npm run build`, `npm run test:ui`, `dotnet test`, and Playwright E2E passing
-- [ ] 8. Epic `#046` marked Completed, pushed to `main`, deployed and verified live on `https://tutti-hq.local`
+- [x] 1. L1/L2 requirements verified
+- [x] 2. `docs/journeys.md` verified (all 22 journeys `100% | 0`, strictly table-only)
+- [x] 3. Magic Patterns design — N/A
+- [x] 4. Stylesheets verified byte-identical across all 3 copies
+- [x] 5. Shared Angular components library verified
+- [x] 6. Detailed design docs and `api-contract.md` updated
+- [x] 7. Full `npm test`, `npm run build`, `npm run test:ui`, `dotnet test`, and Playwright E2E passing
+- [x] 8. Epic `#046` marked Completed, pushed to `main`, deployed and verified live on `https://tutti-hq.local`

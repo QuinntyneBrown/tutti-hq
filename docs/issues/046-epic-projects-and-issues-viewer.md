@@ -1,6 +1,6 @@
 # 046 — Projects and Issues Viewer under Life Stack
 
-**Status:** In progress · **Type:** Epic · **Journey:** J21 · **Effort:** 4 days · **Depends on:** None
+**Status:** Completed · **Type:** Epic · **Journey:** J21 · **Effort:** 4 days · **Depends on:** None
 
 ## Goal
 
@@ -11,7 +11,7 @@ Make open-source GitHub projects and their Markdown issues first-class citizens 
 - [x] [047 — Projects domain and issues viewer API](047-projects-domain-and-issues-api.md) (1 day)
 - [x] [048 — 4-level nav rail and Projects workspace](048-projects-nav-rail-and-workspace.md) (1 day)
 - [x] [049 — Aggregate and per-project issues viewer](049-aggregate-and-project-issues-viewer.md) (1.5 days)
-- [ ] [050 — Projects and issues E2E audit, docs, and close epic](050-projects-and-issues-e2e-audit-and-close-epic.md) (0.5 days)
+- [x] [050 — Projects and issues E2E audit, docs, and close epic](050-projects-and-issues-e2e-audit-and-close-epic.md) (0.5 days)
 
 ## Requirements
 
@@ -27,5 +27,5 @@ Make open-source GitHub projects and their Markdown issues first-class citizens 
 
 - [x] 1. L1/L2 requirements (`L1-018`, `L2-050`, `L2-051`) added
 - [x] 2. `docs/journeys.md` updated with `J21` and `J22`
-- [ ] 3. All child slices (`#047`–`#050`) completed, verified, and pushed to `main`
-- [ ] 4. Live local deployment (`https://tutti-hq.local`) verified serving Projects and Issues endpoints
+- [x] 3. All child slices (`#047`–`#050`) completed, verified, and pushed to `main`
+- [x] 4. Live local deployment (`https://tutti-hq.local`) verified serving Projects and Issues endpoints

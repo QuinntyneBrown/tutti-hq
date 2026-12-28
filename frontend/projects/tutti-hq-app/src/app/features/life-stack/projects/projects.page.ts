@@ -360,7 +360,7 @@ export class ProjectsPage {
   protected askDelete(project: ProjectItem): void {
     this.openMenuId.set(null);
     this.pendingDelete.set(project);
-    this.confirmDlg()?.open();
+    this.confirmDlg()?.show();
   }
 
   protected async confirmDelete(): Promise<void> {

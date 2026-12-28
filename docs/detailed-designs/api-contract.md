@@ -21,6 +21,10 @@ Single source of truth for the JSON contract between `projects/tutti-hq-app` (An
 | GET | `/api/vanessa` | `VanessaWorkspace` (ledger entries, recurring rules, Oggio outings, saved outing IDs) |
 | GET | `/api/conversations?skip=0&take=50` | `{ items: Conversation[], total }` ordered by `updatedAt` desc (`L2-036`) |
 | GET | `/api/documents?q=&skip=0&take=50` | `{ items: Document[], total }` case-insensitive match on title or domain |
+| GET | `/api/projects` | `ProjectItem[]` ordered by position, enriched with live issue counts (`L2-050`) |
+| GET | `/api/projects/issues?project=&status=&type=&q=&skip=0&take=50` | `AggregateIssuesResponse` across all projects with summary stats (`L2-051`) |
+| GET | `/api/projects/{id}/issues` | `ProjectIssuesResponse` (returns `hasViewer: false` gracefully when no viewer exists) (`L2-051`) |
+| GET | `/api/projects/{id}/doc?path=` | `ProjectDoc` strictly contained inside `<LocalPath>/docs/` (`400` on traversal/non-`.md`) (`L2-051`) |
 
 ```ts
 interface WorkspaceSnapshot {
@@ -32,13 +36,14 @@ interface WorkspaceSnapshot {
   approvals: Approval[];              // pending only
   scheduledJobs: ScheduledJob[];
   telemetry: { label: string; value: string }[]; // Consulting 32.5 hrs · Photography 3 shoots · Savings rate 34.2%
-  lifeAreas: LifeArea[];              // 7, canonical order
+  lifeAreas: LifeArea[];              // 8, canonical order (includes projects)
   familyMembers: FamilyMember[];      // 3
   agents: Agent[];                    // 8 seeded + custom
   conversations: Conversation[];      // first 50 by updatedAt desc
   conversationTotal: number;
   documents: Document[];              // all (client filters live)
   videos: Video[];
+  projects: ProjectItem[];            // 8 seeded + custom open-source GitHub repos
 }
 interface Dashboard { id: string; name: string; cards: Card[] }
 type CardKind = 'quick-chat' | 'meetings' | 'approvals' | 'scheduled' | 'life-pulse' | 'agents' | 'metrics' | 'note';
@@ -55,6 +60,13 @@ interface Message { id: string; sender: 'user' | 'agent'; agentId?: string | nul
 interface Conversation { id: string; title: string; agentId: string; time: string; folder?: string | null; lifeArea?: string | null; updatedAt: string; messages: Message[] }
 interface Document { id: string; title: string; domain: string; agent: string; updated: string; type: string; excerpt: string }
 interface Video { id: string; title: string; duration: string; domain: string; created: string; status: string; summary: string }
+interface ProjectItem { id: string; name: string; gitHubUrl: string; localPath: string; category: string; description: string; position: number; hasViewer: boolean; openCount: number; inProgressCount: number; completedCount: number; totalCount: number; remainingEffortDays: number }
+interface ProjectIssueDependency { number: string; title: string; status: string; fileName?: string | null; resolved: boolean }
+interface ProjectIssue { projectId: string; projectName: string; number: string; fileName: string; title: string; status: 'open' | 'in-progress' | 'completed'; statusLabel: string; type: string; journey: string; effortDays: number; dependsOn: string[]; blockedBy: string[]; dependencies: ProjectIssueDependency[]; checkedCount: number; totalChecks: number; content: string }
+interface IssuesSummary { total: number; open: number; inProgress: number; completed: number; blocked: number; remainingEffortDays: number; indexedProjects: number; projectsWithViewer: number }
+interface ProjectIssuesResponse { project: ProjectItem; hasViewer: boolean; overviewMarkdown?: string | null; summary: IssuesSummary; issues: ProjectIssue[] }
+interface AggregateIssuesResponse { summary: IssuesSummary; totalMatched: number; skip: number; take: number; issues: ProjectIssue[] }
+interface ProjectDoc { projectId: string; path: string; title: string; content: string }
 ```
 
 Seed data mirrors the canonical 18-screen Magic Patterns v2 dataset (`o23nt8cjBzPcRRCSzVuSa8`) and `docs/mocks/`: `3` dashboards (`Daily HQ` default), `2` meetings, `2` approvals, `3` scheduled jobs, `7` life areas, `3` family members, `8` agents, `4` recent conversations (`PR #418 dead-letter retry backoff`, `Chen family 65 selects & delivery`, `Q4 tax reserve calculation ($4,620)`, `Weeknight high-protein dinners`), `7` documents (with summaries, key facts, and file paths), `4` videos (with clickable chapters), and `4` trusted folders (`C:\projects\tutti-hq`, `C:\consulting\northstar-api`, `C:\photos\2026-chen-family`, `C:\Users\quinn\Documents\LifeStack`).
@@ -111,6 +123,9 @@ Seed data mirrors the canonical 18-screen Magic Patterns v2 dataset (`o23nt8cjBz
 | DELETE | `/api/documents/{id}` | — | `204` | Soft-deletes document with `Undo` restore window; audited (`L2-027`, `L2-049`) |
 | POST | `/api/documents/{id}/restore` | — | `Document` | Restores a soft-deleted document; audited (`L2-027`, `L2-049`) |
 | POST | `/api/videos/{id}/chapters/{chapterId}/seek` | — | `Video` | Persists `lastChapterId` and play telemetry; audited (`L2-028`) |
+| POST | `/api/projects` | `{ id?, name, gitHubUrl, localPath?, category?, description? }` | `201 ProjectItem` | Validates non-empty name & `https://` GitHub URL; audited (`L2-050`) |
+| PATCH | `/api/projects/{id}` | `{ name?, gitHubUrl?, localPath?, category?, description? }` | `ProjectItem` | Partial update with validation; audited (`L2-050`) |
+| DELETE | `/api/projects/{id}` | — | `204` | Removes project record only (local repo untouched); audited (`L2-050`) |
 
 ## Simulated agent engine (`L2-040`)
 
