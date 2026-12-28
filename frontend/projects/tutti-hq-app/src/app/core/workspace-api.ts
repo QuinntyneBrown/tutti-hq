@@ -1,0 +1,149 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, timeout } from 'rxjs';
+import {
+  Agent,
+  Card,
+  CardKind,
+  Conversation,
+  Dashboard,
+  FileRef,
+  Meeting,
+  Page,
+  Problem,
+  ScheduledJob,
+  Task,
+  WorkspaceDocument,
+  WorkspaceSnapshot,
+} from './models';
+
+const REQUEST_TIMEOUT_MS = 15000;
+
+/** Thin typed client for the Tutti HQ .NET API (docs/detailed-designs/api-contract.md). */
+@Injectable({ providedIn: 'root' })
+export class WorkspaceApi {
+  private readonly http = inject(HttpClient);
+
+  private t<T>(o: Observable<T>): Observable<T> {
+    return o.pipe(timeout(REQUEST_TIMEOUT_MS));
+  }
+
+  workspace(): Observable<WorkspaceSnapshot> {
+    return this.t(this.http.get<WorkspaceSnapshot>('/api/workspace'));
+  }
+  conversations(skip: number, take: number): Observable<Page<Conversation>> {
+    return this.t(this.http.get<Page<Conversation>>('/api/conversations', { params: { skip, take } }));
+  }
+
+  createDashboard(name: string): Observable<Dashboard> {
+    return this.t(this.http.post<Dashboard>('/api/dashboards', { name }));
+  }
+  renameDashboard(id: string, name: string): Observable<Dashboard> {
+    return this.t(this.http.patch<Dashboard>(`/api/dashboards/${enc(id)}`, { name }));
+  }
+  deleteDashboard(id: string): Observable<{ defaultDashboardId: string; dashboards: Dashboard[] }> {
+    return this.t(this.http.delete<{ defaultDashboardId: string; dashboards: Dashboard[] }>(`/api/dashboards/${enc(id)}`));
+  }
+  setDefaultDashboard(id: string): Observable<{ defaultDashboardId: string }> {
+    return this.t(this.http.put<{ defaultDashboardId: string }>(`/api/dashboards/${enc(id)}/default`, {}));
+  }
+  addCard(dashboardId: string, kind: CardKind): Observable<Card> {
+    return this.t(this.http.post<Card>(`/api/dashboards/${enc(dashboardId)}/cards`, { kind }));
+  }
+  updateCard(dashboardId: string, cardId: string, patch: Partial<Pick<Card, 'title' | 'noteBody' | 'colSpan'>>): Observable<Card> {
+    return this.t(this.http.patch<Card>(`/api/dashboards/${enc(dashboardId)}/cards/${enc(cardId)}`, patch));
+  }
+  deleteCard(dashboardId: string, cardId: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/dashboards/${enc(dashboardId)}/cards/${enc(cardId)}`));
+  }
+  saveLayout(dashboardId: string, cards: { id: string; colSpan: number }[]): Observable<Dashboard> {
+    return this.t(this.http.put<Dashboard>(`/api/dashboards/${enc(dashboardId)}/layout`, { cards }));
+  }
+
+  briefMeeting(id: string): Observable<Meeting> {
+    return this.t(this.http.post<Meeting>(`/api/meetings/${enc(id)}/brief`, {}));
+  }
+  decideApproval(id: string, decision: 'approve' | 'hold'): Observable<void> {
+    return this.t(this.http.post<void>(`/api/approvals/${enc(id)}/decision`, { decision }));
+  }
+  runJob(id: string): Observable<ScheduledJob> {
+    return this.t(this.http.post<ScheduledJob>(`/api/scheduled-jobs/${enc(id)}/run`, {}));
+  }
+  pauseJob(id: string, paused: boolean): Observable<ScheduledJob> {
+    return this.t(this.http.put<ScheduledJob>(`/api/scheduled-jobs/${enc(id)}/paused`, { paused }));
+  }
+
+  addTask(scope: 'life-areas' | 'family-members', ownerId: string, text: string): Observable<Task> {
+    return this.t(this.http.post<Task>(`/api/${scope}/${enc(ownerId)}/tasks`, { text }));
+  }
+  toggleTask(scope: 'life-areas' | 'family-members', ownerId: string, taskId: string, done: boolean): Observable<Task> {
+    return this.t(this.http.patch<Task>(`/api/${scope}/${enc(ownerId)}/tasks/${enc(taskId)}`, { done }));
+  }
+
+  upload(files: File[]): Observable<FileRef[]> {
+    const form = new FormData();
+    files.forEach((f) => form.append('files', f, f.name));
+    return this.t(this.http.post<FileRef[]>('/api/uploads', form));
+  }
+  validateFolder(path: string): Observable<{ path: string }> {
+    return this.t(this.http.post<{ path: string }>('/api/folders/validate', { path }));
+  }
+  startConversation(body: { agentId: string; text: string; folder?: string | null; fileIds?: string[]; lifeArea?: string | null }): Observable<Conversation> {
+    return this.t(this.http.post<Conversation>('/api/conversations', body));
+  }
+  sendMessage(id: string, body: { agentId?: string; text: string; folder?: string | null; fileIds?: string[] }): Observable<Conversation> {
+    return this.t(this.http.post<Conversation>(`/api/conversations/${enc(id)}/messages`, body));
+  }
+
+  createAgent(body: { name: string; specialty: string; domain: string }): Observable<Agent> {
+    return this.t(this.http.post<Agent>('/api/agents', body));
+  }
+  setTheme(theme: 'light' | 'dark'): Observable<{ theme: string }> {
+    return this.t(this.http.put<{ theme: string }>('/api/settings/theme', { theme }));
+  }
+  addTrustedFolder(path: string): Observable<{ trustedFolders: string[] }> {
+    return this.t(this.http.post<{ trustedFolders: string[] }>('/api/settings/trusted-folders', { path }));
+  }
+  removeTrustedFolder(path: string): Observable<{ trustedFolders: string[] }> {
+    return this.t(this.http.delete<{ trustedFolders: string[] }>('/api/settings/trusted-folders', { params: { path } }));
+  }
+  searchDocuments(q: string, skip = 0, take = 50): Observable<Page<WorkspaceDocument>> {
+    return this.t(this.http.get<Page<WorkspaceDocument>>('/api/documents', { params: { q, skip, take } }));
+  }
+  openDocument(id: string): Observable<void> {
+    return this.t(this.http.post<void>(`/api/documents/${enc(id)}/open`, {}));
+  }
+  playVideo(id: string): Observable<void> {
+    return this.t(this.http.post<void>(`/api/videos/${enc(id)}/play`, {}));
+  }
+}
+
+function enc(v: string): string {
+  return encodeURIComponent(v);
+}
+
+/** Extract a human-readable message from an API error (ProblemDetails aware). */
+export function problemMessage(err: unknown, fallback = 'Something went wrong. Try again.'): string {
+  if (err instanceof HttpErrorResponse) {
+    const p = err.error as Problem | null;
+    if (p && typeof p === 'object') {
+      const first = p.errors ? Object.values(p.errors).flat()[0] : undefined;
+      return first || p.detail || p.title || fallback;
+    }
+    if (err.status === 0) return 'Tutti HQ could not reach your local workspace store.';
+  }
+  if (err && typeof err === 'object' && 'name' in err && (err as { name: string }).name === 'TimeoutError') {
+    return 'The workspace store took too long to respond.';
+  }
+  return fallback;
+}
+
+/** Field errors from a 400 ValidationProblemDetails (keys lower-cased). */
+export function fieldErrors(err: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (err instanceof HttpErrorResponse && err.error && typeof err.error === 'object') {
+    const errors = (err.error as Problem).errors ?? {};
+    for (const [k, v] of Object.entries(errors)) out[k.toLowerCase()] = v[0];
+  }
+  return out;
+}

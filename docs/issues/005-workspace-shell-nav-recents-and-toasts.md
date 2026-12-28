@@ -1,6 +1,6 @@
 # 005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #003, #004
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #003, #004
 
 **Epic:** [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md)
 
@@ -43,27 +43,27 @@ Build the remaining `@tutti/ui` navigation, feedback, and data-display primitive
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `/`, when the app initializes, then `Dashboard` (`Daily HQ`) renders directly with `QB` avatar (`aria-label="Quinntyne Brown"`), sticky `56px` top bar, and zero login redirect (`L2-043` AC1, `L2-004` AC2, AC3).
-- [ ] Given the operator clicks `TuttiHqLockup` in the top bar from any section or nested family view, then navigation returns to `Dashboard` on the default dashboard and clears domain/member selection (`L2-004` AC1).
-- [ ] Given a desktop viewport (`>=992px`), when the rail renders, then all 7 sections (`Dashboard`, `Life Stack`, `Chat`, `Documents`, `Videos`, `Settings`, `Agents`) appear in order with `Dashboard` active and `Life Stack` + `Wife and Kids` expanded (`L2-005` AC1, AC3, `L2-043` AC3).
-- [ ] Given the `Life Stack` chevron is activated, then the 7 domains collapse and its `aria-label` updates to `"Expand Life Stack"` (`L2-005` AC2).
-- [ ] Given the `Recents` toggle is clicked, then conversation rows hide while the `Recents` header stays visible (`L2-006` AC3).
-- [ ] Given two routine confirmation toasts trigger within `3200ms`, then the dismiss timer resets (`role="status"`), concurrent toasts stack cleanly without overlap, and `danger` toasts expose `role="alert"` (`L2-007` AC1–AC3).
-- [ ] Given a `390px` viewport, then the rail operates as an off-canvas drawer that closes on link selection with `scrollWidth <= innerWidth` (`L2-030` AC1).
-- [ ] Given `GET /api/workspace` fails with HTTP `500`, when the shell loads, then `TuttiStateFrameComponent` renders an accessible error state with a working `Retry` button (`L2-037` AC2).
+- [x] Given `/`, when the app initializes, then `Dashboard` (`Daily HQ`) renders directly with `QB` avatar (`aria-label="Quinntyne Brown"`), sticky `56px` top bar, and zero login redirect (`L2-043` AC1, `L2-004` AC2, AC3).
+- [x] Given the operator clicks `TuttiHqLockup` in the top bar from any section or nested family view, then navigation returns to `Dashboard` on the default dashboard and clears domain/member selection (`L2-004` AC1).
+- [x] Given a desktop viewport (`>=992px`), when the rail renders, then all 7 sections (`Dashboard`, `Life Stack`, `Chat`, `Documents`, `Videos`, `Settings`, `Agents`) appear in order with `Dashboard` active and `Life Stack` + `Wife and Kids` expanded (`L2-005` AC1, AC3, `L2-043` AC3).
+- [x] Given the `Life Stack` chevron is activated, then the 7 domains collapse and its `aria-label` updates to `"Expand Life Stack"` (`L2-005` AC2).
+- [x] Given the `Recents` toggle is clicked, then conversation rows hide while the `Recents` header stays visible (`L2-006` AC3).
+- [x] Given two routine confirmation toasts trigger within `3200ms`, then the dismiss timer resets (`role="status"`), concurrent toasts stack cleanly without overlap, and `danger` toasts expose `role="alert"` (`L2-007` AC1–AC3).
+- [x] Given a `390px` viewport, then the rail operates as an off-canvas drawer that closes on link selection with `scrollWidth <= innerWidth` (`L2-030` AC1).
+- [x] Given `GET /api/workspace` fails with HTTP `500`, when the shell loads, then `TuttiStateFrameComponent` renders an accessible error state with a working `Retry` button (`L2-037` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`projects/tutti-ui`) updated with all shell, navigation, feedback, and data-display primitives (single source of truth; zero duplication in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`projects/tutti-ui`) updated with all shell, navigation, feedback, and data-display primitives (single source of truth; zero duplication in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

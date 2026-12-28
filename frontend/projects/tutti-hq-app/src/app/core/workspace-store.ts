@@ -1,0 +1,482 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { TuttiThemeService, TuttiToastService, clampColSpan } from '@tutti/ui';
+import { Observable, firstValueFrom } from 'rxjs';
+import {
+  Agent,
+  Approval,
+  Card,
+  CardKind,
+  Conversation,
+  Dashboard,
+  FamilyMember,
+  FileRef,
+  LifeArea,
+  Meeting,
+  ScheduledJob,
+  Task,
+  Video,
+  WorkspaceDocument,
+} from './models';
+import { WorkspaceApi, problemMessage } from './workspace-api';
+
+export type LoadStatus = 'loading' | 'ready' | 'error';
+export const MORNING_BRIEFING = 'Give me my morning briefing across consulting and photography.';
+const RECENTS_PAGE = 50;
+
+/**
+ * Client-side workspace state hydrated from the .NET API (system of record).
+ * Mutations are optimistic: state is snapshotted, updated, and rolled back with a
+ * danger toast when the API fails or times out (L2-037).
+ */
+@Injectable({ providedIn: 'root' })
+export class WorkspaceStore {
+  private readonly api = inject(WorkspaceApi);
+  private readonly toast = inject(TuttiToastService);
+  private readonly theme = inject(TuttiThemeService);
+  private readonly router = inject(Router);
+
+  readonly status = signal<LoadStatus>('loading');
+  readonly loadError = signal('');
+  readonly operatorName = signal('Quinntyne Brown');
+  readonly trustedFolders = signal<string[]>([]);
+  readonly dashboards = signal<Dashboard[]>([]);
+  readonly defaultDashboardId = signal('');
+  readonly activeDashboardId = signal('');
+  readonly editMode = signal(false);
+  readonly meetings = signal<Meeting[]>([]);
+  readonly approvals = signal<Approval[]>([]);
+  readonly jobs = signal<ScheduledJob[]>([]);
+  readonly telemetry = signal<{ label: string; value: string }[]>([]);
+  readonly lifeAreas = signal<LifeArea[]>([]);
+  readonly familyMembers = signal<FamilyMember[]>([]);
+  readonly agents = signal<Agent[]>([]);
+  readonly conversations = signal<Conversation[]>([]);
+  readonly conversationTotal = signal(0);
+  readonly documents = signal<WorkspaceDocument[]>([]);
+  readonly videos = signal<Video[]>([]);
+
+  readonly selectedAgentId = signal('tutti-bot');
+  readonly activeConversationId = signal<string | null>(null);
+  readonly sending = signal(false);
+
+  readonly activeDashboard = computed(
+    () => this.dashboards().find((d) => d.id === this.activeDashboardId()) ?? this.dashboards()[0] ?? null,
+  );
+  readonly activeConversation = computed(() => this.conversations().find((c) => c.id === this.activeConversationId()) ?? null);
+  readonly hasMoreRecents = computed(() => this.conversations().length < this.conversationTotal());
+
+  agent(id: string | null | undefined): Agent | undefined {
+    return this.agents().find((a) => a.id === id);
+  }
+
+  // ---------------------------------------------------------------- loading
+  async load(): Promise<void> {
+    this.status.set('loading');
+    try {
+      const s = await firstValueFrom(this.api.workspace());
+      this.operatorName.set(s.operator.name);
+      this.trustedFolders.set(s.settings.trustedFolders);
+      this.dashboards.set(s.dashboards);
+      this.defaultDashboardId.set(s.defaultDashboardId);
+      if (!s.dashboards.some((d) => d.id === this.activeDashboardId())) this.activeDashboardId.set(s.defaultDashboardId);
+      this.meetings.set(s.meetings);
+      this.approvals.set(s.approvals);
+      this.jobs.set(s.scheduledJobs);
+      this.telemetry.set(s.telemetry);
+      this.lifeAreas.set(s.lifeAreas);
+      this.familyMembers.set(s.familyMembers);
+      this.agents.set(s.agents);
+      this.conversations.set(s.conversations);
+      this.conversationTotal.set(s.conversationTotal);
+      this.documents.set(s.documents);
+      this.videos.set(s.videos);
+      if (s.settings.theme !== this.theme.theme()) this.theme.set(s.settings.theme);
+      this.status.set('ready');
+    } catch (err) {
+      this.loadError.set(problemMessage(err));
+      this.status.set('error');
+      this.toast.danger('Could not load your workspace', this.loadError());
+    }
+  }
+
+  async loadMoreRecents(): Promise<void> {
+    try {
+      const page = await firstValueFrom(this.api.conversations(this.conversations().length, RECENTS_PAGE));
+      const known = new Set(this.conversations().map((c) => c.id));
+      this.conversations.update((list) => [...list, ...page.items.filter((c) => !known.has(c.id))]);
+      this.conversationTotal.set(page.total);
+    } catch (err) {
+      this.toast.danger('Could not load more conversations', problemMessage(err));
+    }
+  }
+
+  // ---------------------------------------------------------------- helpers
+  private async optimistic<T>(apply: () => void, rollback: () => void, request: Observable<T>, failTitle: string): Promise<T | undefined> {
+    apply();
+    try {
+      return await firstValueFrom(request);
+    } catch (err) {
+      rollback();
+      this.toast.danger(failTitle, problemMessage(err));
+      return undefined;
+    }
+  }
+
+  private patchDashboard(id: string, fn: (d: Dashboard) => Dashboard): void {
+    this.dashboards.update((list) => list.map((d) => (d.id === id ? fn(d) : d)));
+  }
+
+  // ---------------------------------------------------------------- theme
+  async toggleTheme(): Promise<void> {
+    const prev = this.theme.theme();
+    const next = prev === 'dark' ? 'light' : 'dark';
+    await this.optimistic(
+      () => this.theme.set(next),
+      () => this.theme.set(prev),
+      this.api.setTheme(next),
+      'Could not save appearance',
+    );
+  }
+
+  // ---------------------------------------------------------------- dashboards
+  selectDashboard(id: string): void {
+    this.activeDashboardId.set(id);
+  }
+
+  goHome(): void {
+    this.activeDashboardId.set(this.defaultDashboardId());
+    this.editMode.set(false);
+  }
+
+  async createDashboard(name: string): Promise<Dashboard | undefined> {
+    try {
+      const d = await firstValueFrom(this.api.createDashboard(name));
+      this.dashboards.update((list) => [...list, d]);
+      this.activeDashboardId.set(d.id);
+      this.editMode.set(true);
+      this.toast.show(`Created dashboard "${d.name}"`);
+      return d;
+    } catch (err) {
+      this.toast.danger('Could not create dashboard', problemMessage(err));
+      throw err;
+    }
+  }
+
+  async renameDashboard(id: string, name: string): Promise<void> {
+    const prev = this.dashboards();
+    const ok = await this.optimistic(
+      () => this.patchDashboard(id, (d) => ({ ...d, name })),
+      () => this.dashboards.set(prev),
+      this.api.renameDashboard(id, name),
+      'Could not rename dashboard',
+    );
+    if (ok) this.toast.show(`Renamed dashboard to "${name}"`);
+  }
+
+  async deleteDashboard(id: string): Promise<void> {
+    const prev = { list: this.dashboards(), def: this.defaultDashboardId(), active: this.activeDashboardId() };
+    const target = prev.list.find((d) => d.id === id);
+    if (!target || prev.list.length <= 1) return;
+    const remaining = prev.list.filter((d) => d.id !== id);
+    const res = await this.optimistic(
+      () => {
+        this.dashboards.set(remaining);
+        if (prev.active === id) this.activeDashboardId.set(remaining[0].id);
+        if (prev.def === id) this.defaultDashboardId.set(remaining[0].id);
+      },
+      () => {
+        this.dashboards.set(prev.list);
+        this.defaultDashboardId.set(prev.def);
+        this.activeDashboardId.set(prev.active);
+      },
+      this.api.deleteDashboard(id),
+      `Could not delete "${target.name}"`,
+    );
+    if (res) {
+      this.defaultDashboardId.set(res.defaultDashboardId);
+      this.toast.show(`Deleted "${target.name}"`);
+    }
+  }
+
+  async setDefaultDashboard(id: string): Promise<void> {
+    const prev = this.defaultDashboardId();
+    const target = this.dashboards().find((d) => d.id === id);
+    const ok = await this.optimistic(
+      () => this.defaultDashboardId.set(id),
+      () => this.defaultDashboardId.set(prev),
+      this.api.setDefaultDashboard(id),
+      'Could not set default dashboard',
+    );
+    if (ok && target) this.toast.show(`Default dashboard set to "${target.name}"`);
+  }
+
+  async addCard(kind: CardKind, label: string): Promise<void> {
+    const dash = this.activeDashboard();
+    if (!dash) return;
+    try {
+      const card = await firstValueFrom(this.api.addCard(dash.id, kind));
+      this.patchDashboard(dash.id, (d) => ({ ...d, cards: [...d.cards, card] }));
+      this.toast.show(`Added ${label}`);
+    } catch (err) {
+      this.toast.danger(`Could not add ${label}`, problemMessage(err));
+    }
+  }
+
+  /** Local-only card edit (inline typing); call persistCard to save. */
+  editCardLocal(cardId: string, patch: Partial<Card>): void {
+    const dash = this.activeDashboard();
+    if (!dash) return;
+    this.patchDashboard(dash.id, (d) => ({ ...d, cards: d.cards.map((c) => (c.id === cardId ? { ...c, ...patch } : c)) }));
+  }
+
+  async persistCard(cardId: string, patch: Partial<Pick<Card, 'title' | 'noteBody' | 'colSpan'>>, rollbackTo?: Card): Promise<void> {
+    const dash = this.activeDashboard();
+    if (!dash) return;
+    try {
+      const saved = await firstValueFrom(this.api.updateCard(dash.id, cardId, patch));
+      this.patchDashboard(dash.id, (d) => ({ ...d, cards: d.cards.map((c) => (c.id === cardId ? { ...c, ...saved } : c)) }));
+    } catch (err) {
+      if (rollbackTo) this.editCardLocal(cardId, rollbackTo);
+      this.toast.danger('Could not save card', problemMessage(err));
+    }
+  }
+
+  async deleteCard(cardId: string): Promise<void> {
+    const dash = this.activeDashboard();
+    if (!dash) return;
+    const prev = dash.cards;
+    const card = prev.find((c) => c.id === cardId);
+    const ok = await this.optimistic(
+      () => this.patchDashboard(dash.id, (d) => ({ ...d, cards: d.cards.filter((c) => c.id !== cardId) })),
+      () => this.patchDashboard(dash.id, (d) => ({ ...d, cards: prev })),
+      this.api.deleteCard(dash.id, cardId),
+      'Could not delete card',
+    );
+    if (ok !== undefined && card) this.toast.show(`Deleted ${card.title}`);
+  }
+
+  moveCard(fromId: string, toId: string): Card[] | null {
+    const dash = this.activeDashboard();
+    if (!dash || fromId === toId) return null;
+    const cards = [...dash.cards];
+    const from = cards.findIndex((c) => c.id === fromId);
+    const to = cards.findIndex((c) => c.id === toId);
+    if (from < 0 || to < 0) return null;
+    const [moved] = cards.splice(from, 1);
+    cards.splice(to, 0, moved);
+    this.patchDashboard(dash.id, (d) => ({ ...d, cards }));
+    return cards;
+  }
+
+  resizeCardLocal(cardId: string, span: number): void {
+    this.editCardLocal(cardId, { colSpan: clampColSpan(span) });
+  }
+
+  async persistLayout(previous: Card[]): Promise<void> {
+    const dash = this.activeDashboard();
+    if (!dash) return;
+    try {
+      const saved = await firstValueFrom(this.api.saveLayout(dash.id, dash.cards.map((c) => ({ id: c.id, colSpan: c.colSpan }))));
+      this.patchDashboard(dash.id, (d) => ({ ...d, cards: saved.cards }));
+    } catch (err) {
+      this.patchDashboard(dash.id, (d) => ({ ...d, cards: previous }));
+      this.toast.danger('Could not save layout', problemMessage(err));
+    }
+  }
+
+  // ---------------------------------------------------------------- operational cards
+  async briefMeeting(m: Meeting): Promise<void> {
+    try {
+      const saved = await firstValueFrom(this.api.briefMeeting(m.id));
+      this.meetings.update((list) => list.map((x) => (x.id === m.id ? saved : x)));
+      this.toast.show('Prepared agenda brief');
+    } catch (err) {
+      this.toast.danger('Could not prepare brief', problemMessage(err));
+    }
+  }
+
+  async decide(a: Approval, decision: 'approve' | 'hold'): Promise<void> {
+    const prev = this.approvals();
+    const ok = await this.optimistic(
+      () => this.approvals.set(prev.filter((x) => x.id !== a.id)),
+      () => this.approvals.set(prev),
+      this.api.decideApproval(a.id, decision),
+      'Could not record decision',
+    );
+    if (ok !== undefined) this.toast.show(decision === 'approve' ? `Approved: ${a.title}` : `Held: ${a.title}`);
+  }
+
+  async runJob(job: ScheduledJob): Promise<void> {
+    const prev = this.jobs();
+    const saved = await this.optimistic(
+      () => this.jobs.set(prev.map((j) => (j.id === job.id ? { ...j, running: true } : j))),
+      () => this.jobs.set(prev),
+      this.api.runJob(job.id),
+      `Could not start ${job.title}`,
+    );
+    if (saved) {
+      this.jobs.update((list) => list.map((j) => (j.id === job.id ? saved : j)));
+      this.toast.show(`Started ${job.title}`);
+    }
+  }
+
+  async toggleJobPause(job: ScheduledJob): Promise<void> {
+    const prev = this.jobs();
+    const paused = !job.paused;
+    const saved = await this.optimistic(
+      () => this.jobs.set(prev.map((j) => (j.id === job.id ? { ...j, paused } : j))),
+      () => this.jobs.set(prev),
+      this.api.pauseJob(job.id, paused),
+      paused ? `Could not pause ${job.title}` : `Could not resume ${job.title}`,
+    );
+    if (saved) {
+      this.jobs.update((list) => list.map((j) => (j.id === job.id ? saved : j)));
+      this.toast.show(paused ? `Paused ${job.title}` : `Resumed ${job.title}`, 'info');
+    }
+  }
+
+  // ---------------------------------------------------------------- Life Stack tasks
+  async addAreaTask(area: LifeArea, text: string): Promise<boolean> {
+    try {
+      const task = await firstValueFrom(this.api.addTask('life-areas', area.id, text));
+      this.lifeAreas.update((list) => list.map((a) => (a.id === area.id ? { ...a, tasks: [task, ...a.tasks] } : a)));
+      this.toast.show(`Added task to ${area.name}`);
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not add task', problemMessage(err));
+      return false;
+    }
+  }
+
+  async toggleAreaTask(areaId: string, task: Task): Promise<void> {
+    const prev = this.lifeAreas();
+    const flip = (list: LifeArea[]) =>
+      list.map((a) => (a.id === areaId ? { ...a, tasks: a.tasks.map((t) => (t.id === task.id ? { ...t, done: !task.done } : t)) } : a));
+    await this.optimistic(
+      () => this.lifeAreas.set(flip(prev)),
+      () => this.lifeAreas.set(prev),
+      this.api.toggleTask('life-areas', areaId, task.id, !task.done),
+      'Could not update task',
+    );
+  }
+
+  async addMemberTask(member: FamilyMember, text: string): Promise<boolean> {
+    try {
+      const task = await firstValueFrom(this.api.addTask('family-members', member.id, text));
+      this.familyMembers.update((list) => list.map((m) => (m.id === member.id ? { ...m, tasks: [task, ...m.tasks] } : m)));
+      this.toast.show(`Added task for ${member.name.split(' ')[0]}`);
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not add task', problemMessage(err));
+      return false;
+    }
+  }
+
+  async toggleMemberTask(memberId: string, task: Task): Promise<void> {
+    const prev = this.familyMembers();
+    const flip = (list: FamilyMember[]) =>
+      list.map((m) => (m.id === memberId ? { ...m, tasks: m.tasks.map((t) => (t.id === task.id ? { ...t, done: !task.done } : t)) } : m));
+    await this.optimistic(
+      () => this.familyMembers.set(flip(prev)),
+      () => this.familyMembers.set(prev),
+      this.api.toggleTask('family-members', memberId, task.id, !task.done),
+      'Could not update task',
+    );
+  }
+
+  // ---------------------------------------------------------------- chat
+  /** Open Chat with an agent, optionally sending a first prompt as a new conversation. */
+  async openChatWith(agentId: string, prompt?: string, lifeArea?: string | null): Promise<void> {
+    this.selectedAgentId.set(agentId);
+    this.activeConversationId.set(null);
+    await this.router.navigate(['/chat']);
+    if (prompt) await this.send({ text: prompt, files: [], folder: null, lifeArea });
+  }
+
+  newChat(): void {
+    this.activeConversationId.set(null);
+  }
+
+  openConversation(id: string): void {
+    const conv = this.conversations().find((c) => c.id === id);
+    if (!conv) return;
+    this.activeConversationId.set(id);
+    this.selectedAgentId.set(conv.agentId);
+  }
+
+  async send(msg: { text: string; files: FileRef[]; folder: string | null; lifeArea?: string | null }): Promise<boolean> {
+    const agentId = this.selectedAgentId();
+    const active = this.activeConversation();
+    const fileIds = msg.files.map((f) => f.id);
+    this.sending.set(true);
+    const optimisticMsg = {
+      id: `pending-${Date.now()}`,
+      sender: 'user' as const,
+      text: msg.text,
+      time: 'Just now',
+      files: msg.files,
+      folder: msg.folder,
+    };
+    const prev = this.conversations();
+    const pendingId = active?.id ?? `pending-conv-${Date.now()}`;
+    if (active) {
+      this.conversations.set([
+        { ...active, time: 'Just now', messages: [...active.messages, optimisticMsg] },
+        ...prev.filter((c) => c.id !== active.id),
+      ]);
+    } else {
+      this.conversations.set([
+        { id: pendingId, title: (msg.text || msg.files[0]?.name || 'New conversation').slice(0, 44), agentId, time: 'Just now', folder: msg.folder, updatedAt: new Date().toISOString(), messages: [optimisticMsg] },
+        ...prev,
+      ]);
+      this.activeConversationId.set(pendingId);
+    }
+    try {
+      const conv = await firstValueFrom(
+        active
+          ? this.api.sendMessage(active.id, { agentId, text: msg.text, folder: msg.folder, fileIds })
+          : this.api.startConversation({ agentId, text: msg.text, folder: msg.folder, fileIds, lifeArea: msg.lifeArea ?? null }),
+      );
+      this.conversations.set([conv, ...prev.filter((c) => c.id !== conv.id)]);
+      if (!active) this.conversationTotal.update((n) => n + 1);
+      this.activeConversationId.set(conv.id);
+      return true;
+    } catch (err) {
+      this.conversations.set(prev);
+      this.activeConversationId.set(active?.id ?? null);
+      this.toast.danger('Message not sent', problemMessage(err));
+      return false;
+    } finally {
+      this.sending.set(false);
+    }
+  }
+
+  // ---------------------------------------------------------------- agents & settings
+  async createAgent(body: { name: string; specialty: string; domain: string }): Promise<Agent> {
+    const agent = await firstValueFrom(this.api.createAgent(body));
+    this.agents.update((list) => [...list, agent]);
+    this.toast.show(`Added agent ${agent.name} (${agent.specialty})`);
+    return agent;
+  }
+
+  async addTrustedFolder(path: string): Promise<void> {
+    const res = await firstValueFrom(this.api.addTrustedFolder(path));
+    this.trustedFolders.set(res.trustedFolders);
+    this.toast.show(`Added trusted folder: ${path}`);
+  }
+
+  async removeTrustedFolder(path: string): Promise<void> {
+    const prev = this.trustedFolders();
+    const res = await this.optimistic(
+      () => this.trustedFolders.set(prev.filter((p) => p !== path)),
+      () => this.trustedFolders.set(prev),
+      this.api.removeTrustedFolder(path),
+      `Could not remove ${path}`,
+    );
+    if (res) {
+      this.trustedFolders.set(res.trustedFolders);
+      this.toast.show(`Removed ${path}`);
+    }
+  }
+}
