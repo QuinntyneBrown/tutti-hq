@@ -16,15 +16,19 @@ import {
   FileRef,
   KidId,
   LifeArea,
+  LifeAreaEntry,
   Meeting,
+  NutritionDailyState,
   OggioForecastDay,
   OggioOuting,
   PaymentMethod,
   ScheduledJob,
+  SharedFamilyWeekEvent,
   Task,
   Video,
   WorkspaceDocument,
   computeRunningLedger,
+  formatBalanceCad,
   formatCad,
 } from './models';
 import { WorkspaceApi, problemMessage } from './workspace-api';
@@ -70,6 +74,14 @@ export class WorkspaceStore {
   readonly vanessaWeekForecast = signal<OggioForecastDay[]>([]);
   readonly vanessaBrowseOutings = signal<OggioOuting[]>([]);
   readonly vanessaSavedOutingIds = signal<string[]>([]);
+  readonly lifeAreaEntries = signal<LifeAreaEntry[]>([]);
+  readonly sharedFamilyWeek = signal<SharedFamilyWeekEvent[]>([]);
+  readonly nutritionState = signal<NutritionDailyState>({
+    waterLiters: 2.5,
+    waterGoalLiters: 3.0,
+    proteinGoalGrams: 185,
+    calorieGoal: 2450,
+  });
 
   readonly selectedAgentId = signal('tutti-bot');
   readonly activeConversationId = signal<string | null>(null);
@@ -85,6 +97,67 @@ export class WorkspaceStore {
     const rows = this.vanessaRunningLedger();
     return rows.length > 0 ? rows[0].runningBalance : 0;
   });
+
+  entriesForArea(areaId: string): LifeAreaEntry[] {
+    return this.lifeAreaEntries().filter((e) => e.areaId === areaId);
+  }
+
+  domainKpi(areaId: string): { metric: string; note: string } {
+    const area = this.lifeAreas().find((a) => a.id === areaId);
+    const active = this.entriesForArea(areaId);
+    switch (areaId) {
+      case 'wife-and-kids': {
+        return { metric: formatBalanceCad(this.vanessaDueToQBalance()), note: 'Vanessa balance · 4 weekly lessons' };
+      }
+      case 'photography': {
+        if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '$0.00', note: area?.headlineNote || '' };
+        const total = active.reduce((s, e) => s + e.numericValue, 0);
+        const due = active.reduce((s, e) => s + e.secondaryNumericValue, 0);
+        const editing = active.filter((e) => e.category.toLowerCase() === 'editing').length;
+        return {
+          metric: `$${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+          note: `${active.length} active shoots · ${editing} editing · $${Math.round(due).toLocaleString('en-US')} due`,
+        };
+      }
+      case 'software-consulting': {
+        if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '0 / 36h', note: area?.headlineNote || '' };
+        const hours = active.filter((e) => e.category === 'hours').reduce((s, e) => s + e.numericValue, 0);
+        const hStr = Number.isInteger(hours) ? `${hours}` : hours.toFixed(1);
+        return { metric: `${hStr} / 36h`, note: `PR #418 ready · $${Math.round(hours * 200).toLocaleString('en-US')} unbilled` };
+      }
+      case 'health': {
+        if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '0 / 5', note: area?.headlineNote || '' };
+        const done = active.filter((e) => e.checked && (e.category === 'cycling' || e.category === 'strength')).length;
+        return { metric: `${done} / 5`, note: '195m Zone 2 · 7h 42m sleep' };
+      }
+      case 'nutrition': {
+        if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '0 / 185g', note: area?.headlineNote || '' };
+        const ns = this.nutritionState();
+        const protein = active.filter((e) => e.category === 'today').reduce((s, e) => s + e.numericValue, 0);
+        return { metric: `${Math.round(protein)} / ${ns.proteinGoalGrams}g`, note: `Protein today · ${ns.waterLiters.toFixed(1)}L water` };
+      }
+      case 'shopping': {
+        if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '0 items', note: area?.headlineNote || '' };
+        const needed = active.filter((e) => !e.checked);
+        const stores = new Set(needed.map((e) => e.category).filter(Boolean)).size;
+        const est = Math.round(needed.reduce((s, e) => s + e.numericValue, 0));
+        return {
+          metric: `${needed.length} ${needed.length === 1 ? 'item' : 'items'}`,
+          note: `${stores} ${stores === 1 ? 'store' : 'stores'} · $${est.toLocaleString('en-US')} est.`,
+        };
+      }
+      case 'finance-and-saving': {
+        if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '34.2%', note: area?.headlineNote || '' };
+        const taxPending = active.filter((e) => e.category === 'tax' && !e.checked).reduce((s, e) => s + e.numericValue, 0);
+        return {
+          metric: '34.2%',
+          note: taxPending > 0 ? `$${Math.round(taxPending).toLocaleString('en-US')} Q4 tax reserve Dec 31` : 'Q4 tax reserve settled',
+        };
+      }
+      default:
+        return { metric: area?.headlineMetric || area?.highlightValue || '', note: area?.headlineNote || '' };
+    }
+  }
 
   agent(id: string | null | undefined): Agent | undefined {
     return this.agents().find((a) => a.id === id);
@@ -119,6 +192,9 @@ export class WorkspaceStore {
         this.vanessaBrowseOutings.set(s.vanessa.browseOutings);
         this.vanessaSavedOutingIds.set(s.vanessa.savedOutingIds);
       }
+      if (s.lifeAreaEntries) this.lifeAreaEntries.set(s.lifeAreaEntries);
+      if (s.sharedFamilyWeek) this.sharedFamilyWeek.set(s.sharedFamilyWeek);
+      if (s.nutritionState) this.nutritionState.set(s.nutritionState);
       if (s.settings.theme !== this.theme.theme()) this.theme.set(s.settings.theme);
       this.status.set('ready');
     } catch (err) {
@@ -631,5 +707,130 @@ export class WorkspaceStore {
       this.vanessaSavedOutingIds.set(res.savedOutingIds);
       this.toast.show(exists ? `Unsaved "${outing.title}"` : `Saved "${outing.title}"`);
     }
+  }
+
+  // ---------------------------------------------------------------- Life Stack v2 Entries & Shared Week
+  async addLifeAreaEntry(
+    areaId: string,
+    body: Partial<LifeAreaEntry> & { title: string; category: string },
+    toastMessage?: string,
+  ): Promise<LifeAreaEntry | undefined> {
+    try {
+      const created = await firstValueFrom(this.api.addLifeAreaEntry(areaId, body));
+      this.lifeAreaEntries.update((list) => [created, ...list]);
+      this.toast.show(toastMessage || `Added "${created.title}"`);
+      return created;
+    } catch (err) {
+      this.toast.danger('Could not add item', problemMessage(err));
+      return undefined;
+    }
+  }
+
+  async updateLifeAreaEntry(
+    areaId: string,
+    entry: LifeAreaEntry,
+    patch: Partial<LifeAreaEntry>,
+    toastMessage?: string,
+  ): Promise<LifeAreaEntry | undefined> {
+    const prev = this.lifeAreaEntries();
+    const updated = await this.optimistic(
+      () => this.lifeAreaEntries.set(prev.map((e) => (e.id === entry.id ? { ...e, ...patch } : e))),
+      () => this.lifeAreaEntries.set(prev),
+      this.api.updateLifeAreaEntry(areaId, entry.id, patch),
+      'Could not update item',
+    );
+    if (updated) {
+      this.lifeAreaEntries.update((list) => list.map((e) => (e.id === updated.id ? updated : e)));
+      if (toastMessage) this.toast.show(toastMessage);
+    }
+    return updated;
+  }
+
+  async deleteLifeAreaEntryWithUndo(areaId: string, entry: LifeAreaEntry): Promise<void> {
+    const prev = this.lifeAreaEntries();
+    const ok = await this.optimistic(
+      () => this.lifeAreaEntries.set(prev.filter((e) => e.id !== entry.id)),
+      () => this.lifeAreaEntries.set(prev),
+      this.api.deleteLifeAreaEntry(areaId, entry.id),
+      `Could not delete "${entry.title}"`,
+    );
+    if (ok !== undefined) {
+      this.toast.show(`Deleted "${entry.title}"`, 'success', undefined, {
+        label: 'Undo',
+        handler: async () => {
+          try {
+            const restored = await firstValueFrom(this.api.restoreLifeAreaEntry(areaId, entry.id));
+            this.lifeAreaEntries.update((list) => [...list, restored]);
+            this.toast.show(`Restored "${restored.title}"`);
+          } catch (err) {
+            this.toast.danger('Could not restore item', problemMessage(err));
+          }
+        },
+      });
+    }
+  }
+
+  async adjustWater(deltaLiters: number): Promise<void> {
+    const prev = this.nutritionState();
+    const nextWater = Math.max(0, Math.round((prev.waterLiters + deltaLiters) * 10) / 10);
+    const saved = await this.optimistic(
+      () => this.nutritionState.set({ ...prev, waterLiters: nextWater }),
+      () => this.nutritionState.set(prev),
+      this.api.adjustWater(deltaLiters),
+      'Could not update water intake',
+    );
+    if (saved) {
+      this.nutritionState.set(saved);
+      this.toast.show(`Water logged (${saved.waterLiters.toFixed(1)}L today)`);
+    }
+  }
+
+  async clearBoughtShopping(): Promise<void> {
+    const prev = this.lifeAreaEntries();
+    const boughtCount = prev.filter((e) => e.areaId === 'shopping' && e.checked).length;
+    if (boughtCount === 0) return;
+    const res = await this.optimistic(
+      () => this.lifeAreaEntries.set(prev.filter((e) => !(e.areaId === 'shopping' && e.checked))),
+      () => this.lifeAreaEntries.set(prev),
+      this.api.clearBoughtShopping(),
+      'Could not clear bought items',
+    );
+    if (res) {
+      this.toast.show(`Cleared ${res.clearedIds.length} bought ${res.clearedIds.length === 1 ? 'item' : 'items'}`, 'success', undefined, {
+        label: 'Undo',
+        handler: async () => {
+          try {
+            const restored = await firstValueFrom(this.api.restoreBoughtShopping(res.batchId));
+            this.lifeAreaEntries.update((list) => [...list.filter((e) => e.areaId !== 'shopping'), ...restored]);
+            this.toast.show(`Restored ${res.clearedIds.length} bought ${res.clearedIds.length === 1 ? 'item' : 'items'}`);
+          } catch (err) {
+            this.toast.danger('Could not restore bought items', problemMessage(err));
+          }
+        },
+      });
+    }
+  }
+
+  async addSharedWeekEvent(body: Omit<SharedFamilyWeekEvent, 'id'>): Promise<boolean> {
+    try {
+      const created = await firstValueFrom(this.api.addSharedWeekEvent(body));
+      this.sharedFamilyWeek.update((list) => [created, ...list]);
+      this.toast.show(`Added "${created.title}"`);
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not add family event', problemMessage(err));
+      return false;
+    }
+  }
+
+  async deleteSharedWeekEvent(event: SharedFamilyWeekEvent): Promise<void> {
+    const prev = this.sharedFamilyWeek();
+    const ok = await this.optimistic(
+      () => this.sharedFamilyWeek.set(prev.filter((e) => e.id !== event.id)),
+      () => this.sharedFamilyWeek.set(prev),
+      this.api.deleteSharedWeekEvent(event.id),
+      `Could not remove "${event.title}"`,
+    );
+    if (ok !== undefined) this.toast.show(`Removed "${event.title}"`);
   }
 }

@@ -148,7 +148,7 @@ export class ScheduledCardComponent {
       @for (a of areas(); track a.id) {
         <button class="hq-pulse-tile" type="button" (click)="open(a.id)">
           <div class="hq-pulse-tile__name">{{ a.name }}</div>
-          <div class="hq-pulse-tile__val truncate">{{ a.highlightValue }}</div>
+          <div class="hq-pulse-tile__val truncate">{{ store.domainKpi(a.id).metric || a.highlightValue }}</div>
         </button>
       }
     </div>
@@ -156,7 +156,7 @@ export class ScheduledCardComponent {
   styles: `.hq-pulse-tile { text-align: left; font: inherit; cursor: pointer; width: 100%; }`,
 })
 export class LifePulseCardComponent {
-  private readonly store = inject(WorkspaceStore);
+  protected readonly store = inject(WorkspaceStore);
   private readonly router = inject(Router);
   protected readonly areas = computed(() => this.store.lifeAreas().slice(0, 6));
   protected open(id: string): void {

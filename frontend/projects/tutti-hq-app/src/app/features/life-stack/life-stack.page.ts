@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { TuttiBadgeComponent, TuttiIconComponent, TuttiStateFrameComponent } from '@tutti/ui';
+import { TuttiIconComponent, TuttiStateFrameComponent } from '@tutti/ui';
 import { LIFE_AREA_ICONS, memberLink, memberTone } from '../../core/nav';
-import { Task } from '../../core/models';
 import { WorkspaceStore } from '../../core/workspace-store';
 
-/** Seven-domain Life Stack overview with live open priority counts and quick-jump family chips (L2-018, L2-020). */
+/** Metric-first seven-domain Life Stack overview with sibling overlay links and quick-jump family chips (L2-018, L2-020, L2-038). */
 @Component({
   selector: 'hq-life-stack-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, TuttiIconComponent, TuttiBadgeComponent, TuttiStateFrameComponent],
+  imports: [RouterLink, TuttiIconComponent, TuttiStateFrameComponent],
   template: `
-    <div class="stack stack--lg">
-      <h1>Life Stack</h1>
+    <div class="hq-stage-md stack stack--lg">
+      <h1 class="hq-screen-title">Life Stack</h1>
       @switch (store.status()) {
         @case ('loading') {
           <tutti-state-frame state="loading" loadingLabel="Loading Life Stack" [rows]="4" />
@@ -26,20 +25,26 @@ import { WorkspaceStore } from '../../core/workspace-store';
                                text="Add a Life Stack area to start tracking priorities."
                                actionLabel="Reload domains" (action)="store.load()" />
           } @else {
-          <div class="hq-cards-3" data-testid="life-stack-grid">
-            @for (area of store.lifeAreas(); track area.id) {
-              @if (area.id === 'wife-and-kids') {
-                <article class="hq-domain-card hq-domain-card--family" [attr.data-area]="area.id">
-                  <div class="stack stack--sm">
-                    <div class="cluster cluster--between">
-                      <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="iconFor(area.id)" /></span>
-                      <tutti-badge>{{ area.category }}</tutti-badge>
+            <div class="hq-domain-grid-v2" data-testid="life-stack-grid">
+              @for (area of store.lifeAreas(); track area.id) {
+                <article class="hq-domain-card-v2" [attr.data-area]="area.id">
+                  <a class="hq-domain-card-v2__overlay"
+                     [routerLink]="['/life-stack', area.id]"
+                     [attr.aria-label]="'Open ' + area.name"
+                     (keydown.space)="openArea($event, area.id)"></a>
+                  <div class="hq-domain-card-v2__body">
+                    <div class="hq-screen-bar">
+                      <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="iconFor(area.id)" size="sm" /></span>
+                      <span class="text-muted" aria-hidden="true"><tutti-icon name="chevron-right" size="sm" /></span>
                     </div>
-                    <h2 class="hq-card__title">
-                      <a class="hq-domain-card__link" [routerLink]="['/life-stack', area.id]" (keydown.space)="openArea($event, area.id)">{{ area.name }}</a>
-                    </h2>
-                    <p class="text-caption">{{ area.tagline }}</p>
-                    <div class="hq-member-chips" aria-label="Family members">
+                    <h2 class="hq-domain-card-v2__name">{{ area.name }}</h2>
+                    <div class="hq-domain-card-v2__metric" data-testid="domain-metric">{{ kpi(area.id).metric }}</div>
+                    @if (kpi(area.id).note) {
+                      <div class="hq-domain-card-v2__note">{{ kpi(area.id).note }}</div>
+                    }
+                  </div>
+                  @if (area.id === 'wife-and-kids') {
+                    <div class="hq-domain-card-v2__chips" aria-label="Family members">
                       @for (member of store.familyMembers(); track member.id) {
                         <a class="hq-member-chip" [routerLink]="memberLink(member.id)" [attr.data-member]="member.id"
                            [attr.aria-label]="member.age != null ? firstName(member.name) + ' ' + member.age : firstName(member.name)">
@@ -48,30 +53,10 @@ import { WorkspaceStore } from '../../core/workspace-store';
                         </a>
                       }
                     </div>
-                  </div>
-                  <div class="hq-domain-foot">
-                    <div class="cluster cluster--between text-caption"><span class="text-muted">{{ area.highlightLabel }}</span><strong>{{ area.highlightValue }}</strong></div>
-                    <div class="cluster cluster--end text-caption text-muted"><span class="mono" data-testid="open-count">{{ openCount(area.tasks) }} open</span></div>
-                  </div>
+                  }
                 </article>
-              } @else {
-                <a class="hq-domain-card" [routerLink]="['/life-stack', area.id]" [attr.data-area]="area.id" (keydown.space)="openArea($event, area.id)">
-                  <div class="stack stack--sm">
-                    <div class="cluster cluster--between">
-                      <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="iconFor(area.id)" /></span>
-                      <tutti-badge>{{ area.category }}</tutti-badge>
-                    </div>
-                    <h2 class="hq-card__title">{{ area.name }}</h2>
-                    <p class="text-caption">{{ area.tagline }}</p>
-                  </div>
-                  <div class="hq-domain-foot">
-                    <div class="cluster cluster--between text-caption"><span class="text-muted">{{ area.highlightLabel }}</span><strong>{{ area.highlightValue }}</strong></div>
-                    <div class="cluster cluster--end text-caption text-muted"><span class="mono" data-testid="open-count">{{ openCount(area.tasks) }} open</span></div>
-                  </div>
-                </a>
               }
-            }
-          </div>
+            </div>
           }
         }
       }
@@ -93,11 +78,11 @@ export class LifeStackPage {
     return LIFE_AREA_ICONS[id] ?? 'layers';
   }
 
-  protected firstName(full: string): string {
-    return full.split(' ')[0];
+  protected kpi(id: string) {
+    return this.store.domainKpi(id);
   }
 
-  protected openCount(tasks: Task[]): number {
-    return tasks.filter((t) => !t.done).length;
+  protected firstName(full: string): string {
+    return full.split(' ')[0];
   }
 }

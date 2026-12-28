@@ -3,7 +3,7 @@
 | J01 — Workspace Shell & Paper/Night Theming | Open as QB with nav rail, toasts, Paper and Night themes. | 100% | 0 |
 | J02 — Simulated Agent Chat & Recents | Chat with simulated specialists, quick starters, expandable turns, Copy/Retry, and 4 Recents. | 80% | 1 |
 | J03 — Operational Command Cards | Run Quick Chat, join Meetings, resolve Approvals, control Scheduled work. | 100% | 0 |
-| J04 — Life Stack Domains & Priorities | Browse metric-first seven-domain Life Stack overview with live KPIs and zero agent UI. | 60% | 1.5 |
+| J04 — Life Stack Domains & Priorities | Browse metric-first seven-domain Life Stack overview with live KPIs and zero agent UI. | 100% | 0 |
 | J05 — Wife and Kids Family Workspaces | Manage Vanessa (DueQ & Oggio), Shared Family Week, and Olivia (10) & Makayla (6) trackers. | 70% | 1.5 |
 | J06 — Chat File Attachments & Folder Picker | Attach files via picker or dropzone, bind trusted local folders. | 100% | 0 |
 | J07 — Named Dashboards Management | Switch, create, rename, delete, and set default named dashboards. | 100% | 0 |

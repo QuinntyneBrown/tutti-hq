@@ -263,3 +263,46 @@ public sealed class SavedOuting
     public string OutingId { get; set; } = "";
     public DateTime SavedAtUtc { get; set; }
 }
+
+/// <summary>Bespoke Life Stack domain or family-member tracker record (L2-018, L2-019, L2-021, L2-048).</summary>
+public sealed class LifeAreaEntry
+{
+    public string Id { get; set; } = "";
+    public string AreaId { get; set; } = "";
+    public string Category { get; set; } = "general";
+    public string Title { get; set; } = "";
+    public string Subtitle { get; set; } = "";
+    public string PrimaryMetric { get; set; } = "";
+    public string SecondaryMetric { get; set; } = "";
+    public decimal NumericValue { get; set; }
+    public decimal SecondaryNumericValue { get; set; }
+    public string Status { get; set; } = "";
+    public bool Checked { get; set; }
+    public string Detail { get; set; } = "";
+    public string DateLabel { get; set; } = "";
+    public int Position { get; set; }
+    public DateTime? DeletedAtUtc { get; set; }
+    public string? ClearedBatchId { get; set; }
+}
+
+/// <summary>Shared Family Week event under Wife and Kids (L2-020).</summary>
+public sealed class SharedFamilyWeekEvent
+{
+    public string Id { get; set; } = "";
+    public string TimeLabel { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Subtitle { get; set; } = "";
+    public string Category { get; set; } = "together"; // lessons | together
+    public string Detail { get; set; } = "";
+    public int Position { get; set; }
+}
+
+/// <summary>Daily nutrition hydration & macro goal state (L2-048).</summary>
+public sealed class NutritionDailyState
+{
+    public int Id { get; set; } = 1;
+    public decimal WaterLiters { get; set; } = 2.5m;
+    public decimal WaterGoalLiters { get; set; } = 3.0m;
+    public int ProteinGoalGrams { get; set; } = 185;
+    public int CalorieGoal { get; set; } = 2450;
+}

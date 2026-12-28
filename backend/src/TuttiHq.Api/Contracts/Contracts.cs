@@ -27,7 +27,39 @@ public sealed record TaskItemDto(string Id, string Text, bool Done, string? Due)
 
 public sealed record LifeAreaDto(
     string Id, string Name, string Tagline, string Category, string AgentId, string HighlightLabel, string HighlightValue,
-    string NextMilestone, IReadOnlyList<TaskItemDto> Tasks, IReadOnlyList<string> QuickPrompts);
+    string NextMilestone, IReadOnlyList<TaskItemDto> Tasks, IReadOnlyList<string> QuickPrompts,
+    string HeadlineMetric = "", string HeadlineNote = "");
+
+public sealed record LifeAreaEntryDto(
+    string Id,
+    string AreaId,
+    string Category,
+    string Title,
+    string Subtitle,
+    string PrimaryMetric,
+    string SecondaryMetric,
+    decimal NumericValue,
+    decimal SecondaryNumericValue,
+    string Status,
+    bool Checked,
+    string Detail,
+    string DateLabel);
+
+public sealed record SharedFamilyWeekEventDto(
+    string Id,
+    string TimeLabel,
+    string Title,
+    string Subtitle,
+    string Category,
+    string Detail);
+
+public sealed record NutritionDailyStateDto(
+    decimal WaterLiters,
+    decimal WaterGoalLiters,
+    int ProteinGoalGrams,
+    int CalorieGoal);
+
+public sealed record ClearBoughtResponse(string BatchId, IReadOnlyList<string> ClearedIds);
 
 public sealed record FamilyMemberDto(
     string Id, string Name, string RoleLabel, string ShortMeta, int? Age, string Initials, string Tint, string AgentId,
@@ -131,7 +163,10 @@ public sealed record WorkspaceSnapshotDto(
     int ConversationTotal,
     IReadOnlyList<DocumentDto> Documents,
     IReadOnlyList<VideoDto> Videos,
-    VanessaWorkspaceDto Vanessa);
+    VanessaWorkspaceDto Vanessa,
+    IReadOnlyList<LifeAreaEntryDto> LifeAreaEntries,
+    IReadOnlyList<SharedFamilyWeekEventDto> SharedFamilyWeek,
+    NutritionDailyStateDto NutritionState);
 
 public sealed record DeleteDashboardResponse(string DefaultDashboardId, IReadOnlyList<DashboardDto> Dashboards);
 
@@ -200,6 +235,42 @@ public sealed record SetSettledRequest(bool? Settled);
 
 public sealed record SetSavedOutingRequest(bool? Saved);
 
+public sealed record CreateLifeAreaEntryRequest(
+    string? Category,
+    string? Title,
+    string? Subtitle,
+    string? PrimaryMetric,
+    string? SecondaryMetric,
+    decimal? NumericValue,
+    decimal? SecondaryNumericValue,
+    string? Status,
+    bool? Checked,
+    string? Detail,
+    string? DateLabel);
+
+public sealed record PatchLifeAreaEntryRequest(
+    string? Category,
+    string? Title,
+    string? Subtitle,
+    string? PrimaryMetric,
+    string? SecondaryMetric,
+    decimal? NumericValue,
+    decimal? SecondaryNumericValue,
+    string? Status,
+    bool? Checked,
+    string? Detail);
+
+public sealed record AdjustWaterRequest(decimal? DeltaLiters);
+
+public sealed record RestoreBoughtRequest(string? BatchId);
+
+public sealed record CreateSharedWeekEventRequest(
+    string? TimeLabel,
+    string? Title,
+    string? Subtitle,
+    string? Category,
+    string? Detail);
+
 public static class Map
 {
     public static readonly OperatorDto Operator = new(AuditLogService.OperatorName, "QB");
@@ -219,9 +290,19 @@ public static class Map
 
     public static TaskItemDto ToDto(this WorkspaceTask t) => new(t.Id, t.Text, t.Done, t.Due);
 
-    public static LifeAreaDto ToDto(this LifeArea a, IEnumerable<WorkspaceTask> tasks) =>
+    public static LifeAreaDto ToDto(this LifeArea a, IEnumerable<WorkspaceTask> tasks, string headlineMetric = "", string headlineNote = "") =>
         new(a.Id, a.Name, a.Tagline, a.Category, a.AgentId, a.HighlightLabel, a.HighlightValue, a.NextMilestone,
-            OrderTasks(tasks), a.QuickPrompts);
+            OrderTasks(tasks), a.QuickPrompts, headlineMetric, headlineNote);
+
+    public static LifeAreaEntryDto ToDto(this LifeAreaEntry e) =>
+        new(e.Id, e.AreaId, e.Category, e.Title, e.Subtitle, e.PrimaryMetric, e.SecondaryMetric,
+            e.NumericValue, e.SecondaryNumericValue, e.Status, e.Checked, e.Detail, e.DateLabel);
+
+    public static SharedFamilyWeekEventDto ToDto(this SharedFamilyWeekEvent e) =>
+        new(e.Id, e.TimeLabel, e.Title, e.Subtitle, e.Category, e.Detail);
+
+    public static NutritionDailyStateDto ToDto(this NutritionDailyState s) =>
+        new(s.WaterLiters, s.WaterGoalLiters, s.ProteinGoalGrams, s.CalorieGoal);
 
     public static FamilyMemberDto ToDto(this FamilyMember m, IEnumerable<WorkspaceTask> tasks) =>
         new(m.Id, m.Name, m.RoleLabel, m.ShortMeta, m.Age, m.Initials, m.Tint, m.AgentId, m.HighlightLabel,

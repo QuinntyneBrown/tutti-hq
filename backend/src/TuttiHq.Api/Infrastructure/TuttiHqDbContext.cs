@@ -27,6 +27,9 @@ public sealed class TuttiHqDbContext(DbContextOptions<TuttiHqDbContext> options)
     public DbSet<DueQLedgerEntry> DueQEntries => Set<DueQLedgerEntry>();
     public DbSet<DueQRecurringRule> DueQRules => Set<DueQRecurringRule>();
     public DbSet<SavedOuting> SavedOutings => Set<SavedOuting>();
+    public DbSet<LifeAreaEntry> LifeAreaEntries => Set<LifeAreaEntry>();
+    public DbSet<SharedFamilyWeekEvent> SharedFamilyWeekEvents => Set<SharedFamilyWeekEvent>();
+    public DbSet<NutritionDailyState> NutritionDailyStates => Set<NutritionDailyState>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -98,6 +101,22 @@ public sealed class TuttiHqDbContext(DbContextOptions<TuttiHqDbContext> options)
             e.HasIndex(x => x.Position);
         });
         modelBuilder.Entity<SavedOuting>().HasKey(x => x.OutingId);
+
+        modelBuilder.Entity<LifeAreaEntry>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => new { x.AreaId, x.Position });
+        });
+        modelBuilder.Entity<SharedFamilyWeekEvent>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.Position);
+        });
+        modelBuilder.Entity<NutritionDailyState>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).ValueGeneratedNever();
+        });
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)

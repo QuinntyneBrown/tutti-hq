@@ -90,7 +90,7 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [030 — Align requirements specs and detailed software design documents](030-align-specs-and-detailed-designs.md) | Slice | J01 | 1 d | #029 | Completed |
 | [031 — Complete Magic Patterns v2 Application Parity](031-epic-magic-patterns-v2-parity.md) | Epic | n/a | 17.5 d | None | In progress |
 | [032 — Add @tutti/ui v2 primitives, dialogs, and Undo toasts](032-tutti-ui-v2-components-dialogs-and-undo-toasts.md) | Slice | J14 | 2 d | #030 | Completed |
-| [033 — Metric-first Life Stack overview, live KPIs, and domain entries API](033-life-stack-metric-overview-and-entries-api.md) | Slice | J04 | 1.5 d | #032 | Open |
+| [033 — Metric-first Life Stack overview, live KPIs, and domain entries API](033-life-stack-metric-overview-and-entries-api.md) | Slice | J04 | 1.5 d | #032 | Completed |
 | [034 — Wife and Kids Shared Family Week and Olivia/Makayla trackers](034-wife-and-kids-shared-week-and-kids-trackers.md) | Slice | J05 | 1.5 d | #033 | Open |
 | [035 — Photography bespoke shoot pipeline workspace](035-photography-bespoke-workspace.md) | Slice | J15 | 1.5 d | #033 | Open |
 | [036 — Software Consulting bespoke workspace](036-software-consulting-bespoke-workspace.md) | Slice | J16 | 1 d | #033 | Open |

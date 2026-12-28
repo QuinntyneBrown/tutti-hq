@@ -12,11 +12,14 @@ import {
   DueQRecurringRule,
   FileRef,
   KidId,
+  LifeAreaEntry,
   Meeting,
+  NutritionDailyState,
   Page,
   PaymentMethod,
   Problem,
   ScheduledJob,
+  SharedFamilyWeekEvent,
   Task,
   VanessaWorkspace,
   WorkspaceDocument,
@@ -168,6 +171,34 @@ export class WorkspaceApi {
   }
   setSavedOuting(outingId: string, saved: boolean): Observable<{ savedOutingIds: string[] }> {
     return this.t(this.http.put<{ savedOutingIds: string[] }>(`/api/vanessa/outings/${enc(outingId)}/saved`, { saved }));
+  }
+
+  addLifeAreaEntry(areaId: string, body: Partial<LifeAreaEntry> & { title: string; category: string }): Observable<LifeAreaEntry> {
+    return this.t(this.http.post<LifeAreaEntry>(`/api/life-areas/${enc(areaId)}/entries`, body));
+  }
+  updateLifeAreaEntry(areaId: string, entryId: string, body: Partial<LifeAreaEntry>): Observable<LifeAreaEntry> {
+    return this.t(this.http.patch<LifeAreaEntry>(`/api/life-areas/${enc(areaId)}/entries/${enc(entryId)}`, body));
+  }
+  deleteLifeAreaEntry(areaId: string, entryId: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/life-areas/${enc(areaId)}/entries/${enc(entryId)}`));
+  }
+  restoreLifeAreaEntry(areaId: string, entryId: string): Observable<LifeAreaEntry> {
+    return this.t(this.http.post<LifeAreaEntry>(`/api/life-areas/${enc(areaId)}/entries/${enc(entryId)}/restore`, {}));
+  }
+  adjustWater(deltaLiters: number): Observable<NutritionDailyState> {
+    return this.t(this.http.post<NutritionDailyState>('/api/life-areas/nutrition/water', { deltaLiters }));
+  }
+  clearBoughtShopping(): Observable<{ batchId: string; clearedIds: string[] }> {
+    return this.t(this.http.post<{ batchId: string; clearedIds: string[] }>('/api/life-areas/shopping/clear-bought', {}));
+  }
+  restoreBoughtShopping(batchId: string): Observable<LifeAreaEntry[]> {
+    return this.t(this.http.post<LifeAreaEntry[]>('/api/life-areas/shopping/restore-bought', { batchId }));
+  }
+  addSharedWeekEvent(body: Omit<SharedFamilyWeekEvent, 'id'>): Observable<SharedFamilyWeekEvent> {
+    return this.t(this.http.post<SharedFamilyWeekEvent>('/api/family-members/shared-week', body));
+  }
+  deleteSharedWeekEvent(eventId: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/family-members/shared-week/${enc(eventId)}`));
   }
 }
 

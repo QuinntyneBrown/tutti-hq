@@ -44,6 +44,10 @@ public static class WorkspaceEndpoints
         var documents = await db.Documents.AsNoTracking().OrderBy(d => d.Position).ToListAsync(ct);
         var videos = await db.Videos.AsNoTracking().OrderBy(v => v.Position).ToListAsync(ct);
         var vanessa = await VanessaEndpoints.BuildWorkspaceAsync(db, ct);
+        var entries = await db.LifeAreaEntries.AsNoTracking().Where(e => e.DeletedAtUtc == null).OrderBy(e => e.Position).ToListAsync(ct);
+        var sharedWeek = await db.SharedFamilyWeekEvents.AsNoTracking().OrderBy(e => e.Position).ToListAsync(ct);
+        var nutrition = await db.NutritionDailyStates.AsNoTracking().SingleOrDefaultAsync(s => s.Id == 1, ct)
+            ?? new NutritionDailyState { Id = 1 };
 
         var tasksByOwner = tasks.ToLookup(t => (t.OwnerKind, t.OwnerId));
 
@@ -56,14 +60,21 @@ public static class WorkspaceEndpoints
             approvals.Select(a => a.ToDto()).ToList(),
             jobs.Select(j => j.ToDto()).ToList(),
             telemetry.Select(t => new TelemetryDto(t.Label, t.Value)).ToList(),
-            areas.Select(a => a.ToDto(tasksByOwner[(TaskOwnerKinds.LifeArea, a.Id)])).ToList(),
+            areas.Select(a =>
+            {
+                var (metric, note) = LifeStackV2Catalog.ComputeHeadline(a.Id, entries, vanessa.Balance, nutrition);
+                return a.ToDto(tasksByOwner[(TaskOwnerKinds.LifeArea, a.Id)], metric, note);
+            }).ToList(),
             members.Select(m => m.ToDto(tasksByOwner[(TaskOwnerKinds.FamilyMember, m.Id)])).ToList(),
             agents.Select(a => a.ToDto()).ToList(),
             conversations,
             conversationTotal,
             documents.Select(d => d.ToDto()).ToList(),
             videos.Select(v => v.ToDto()).ToList(),
-            vanessa));
+            vanessa,
+            entries.Select(e => e.ToDto()).ToList(),
+            sharedWeek.Select(e => e.ToDto()).ToList(),
+            nutrition.ToDto()));
     }
 
     private static async Task<IResult> ListConversations(int? skip, int? take, TuttiHqDbContext db, CancellationToken ct)

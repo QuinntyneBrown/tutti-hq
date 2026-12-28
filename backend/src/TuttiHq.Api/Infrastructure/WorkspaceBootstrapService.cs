@@ -24,6 +24,7 @@ public sealed class WorkspaceBootstrapService(
         await db.Database.EnsureCreatedAsync(cancellationToken);
         var seeded = await MagicPatternsDataSeeder.SeedAsync(db, timeProvider.GetUtcNow().UtcDateTime, cancellationToken);
         await VanessaCatalog.EnsureSchemaAndSeedAsync(db, cancellationToken);
+        await LifeStackV2Catalog.EnsureSchemaAndSeedAsync(db, cancellationToken);
         logger.LogInformation("Workspace store ready (seeded: {Seeded})", seeded);
     }
 

@@ -93,6 +93,7 @@ app.MapWorkspaceEndpoints();
 app.MapDashboardEndpoints();
 app.MapOperationsEndpoints();
 app.MapLifeStackEndpoints();
+app.MapLifeStackV2Endpoints();
 app.MapVanessaEndpoints();
 app.MapChatEndpoints();
 app.MapAgentEndpoints();

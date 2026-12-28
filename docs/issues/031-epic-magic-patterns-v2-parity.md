@@ -9,7 +9,7 @@ Deliver 100% implementation parity between the running `.NET` + Angular Tutti HQ
 ## Child slices
 
 - [x] [032 — Add @tutti/ui v2 primitives, dialogs, and Undo toasts](032-tutti-ui-v2-components-dialogs-and-undo-toasts.md)
-- [ ] [033 — Metric-first Life Stack overview, live KPIs, and domain entries API](033-life-stack-metric-overview-and-entries-api.md)
+- [x] [033 — Metric-first Life Stack overview, live KPIs, and domain entries API](033-life-stack-metric-overview-and-entries-api.md)
 - [ ] [034 — Wife and Kids Shared Family Week and Olivia/Makayla trackers](034-wife-and-kids-shared-week-and-kids-trackers.md)
 - [ ] [035 — Photography bespoke shoot pipeline workspace](035-photography-bespoke-workspace.md)
 - [ ] [036 — Software Consulting bespoke workspace](036-software-consulting-bespoke-workspace.md)

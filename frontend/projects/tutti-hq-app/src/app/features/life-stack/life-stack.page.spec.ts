@@ -180,7 +180,7 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     const fixture = TestBed.createComponent(LifeStackPage);
     fixture.detectChanges();
 
-    const titles = fixture.nativeElement.querySelectorAll('.hq-domain-card .hq-card__title');
+    const titles = fixture.nativeElement.querySelectorAll('.hq-domain-card-v2 .hq-domain-card-v2__name');
     expect(Array.from(titles).map((el) => (el as HTMLElement).textContent?.trim())).toEqual([
       'Wife and Kids',
       'Photography',
@@ -191,15 +191,21 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
       'Finance and Saving',
     ]);
 
-    const openCounts = fixture.nativeElement.querySelectorAll('[data-testid="open-count"]');
-    expect(Array.from(openCounts).map((el) => (el as HTMLElement).textContent?.trim())).toEqual([
-      '2 open',
-      '2 open',
-      '1 open',
-      '1 open',
-      '1 open',
-      '1 open',
-      '1 open',
+    const cards = Array.from(fixture.nativeElement.querySelectorAll('.hq-domain-card-v2')) as HTMLElement[];
+    for (const c of cards) {
+      expect(c.querySelectorAll('a a, a button, button a, button button').length).toBe(0);
+    }
+
+    const metrics = fixture.nativeElement.querySelectorAll('[data-testid="domain-metric"]');
+    expect(metrics.length).toBe(7);
+    expect(Array.from(metrics).map((el) => (el as HTMLElement).textContent?.trim())).toEqual([
+      '$0.00',
+      '3 shoots',
+      '32.5 / 36 hrs',
+      '4 / 5 sessions',
+      '165g protein',
+      '7 items',
+      '34.2%',
     ]);
   });
 
@@ -210,9 +216,9 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     fixture.detectChanges();
 
     const navigateSpy = vi.spyOn(router, 'navigate');
-    const photoCard = fixture.debugElement.query(By.css('a[data-area="photography"]'));
+    const photoLink = fixture.debugElement.query(By.css('article[data-area="photography"] .hq-domain-card-v2__overlay'));
     const spaceEvent = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
-    photoCard.triggerEventHandler('keydown.space', spaceEvent);
+    photoLink.triggerEventHandler('keydown.space', spaceEvent);
     await fixture.whenStable();
 
     expect(spaceEvent.defaultPrevented).toBe(true);
@@ -334,7 +340,7 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     store.lifeAreas.set(makeAreas());
     fixture.detectChanges();
     const navigateSpy = vi.spyOn(router, 'navigate');
-    const familyLink = fixture.debugElement.query(By.css('article[data-area="wife-and-kids"] .hq-domain-card__link'));
+    const familyLink = fixture.debugElement.query(By.css('article[data-area="wife-and-kids"] .hq-domain-card-v2__overlay'));
     const spaceEvent = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
     familyLink.triggerEventHandler('keydown.space', spaceEvent);
     await fixture.whenStable();
@@ -387,10 +393,10 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     expect(areaFixture.nativeElement.querySelector('img')).toBeNull();
     expect(areaFixture.nativeElement.textContent).toContain(xssPayload);
     expect(
-      overviewFixture.nativeElement.querySelector('a[data-area="photography"] [data-testid="open-count"]')?.textContent?.trim(),
-    ).toBe('1 open');
+      overviewFixture.nativeElement.querySelector('article[data-area="photography"] [data-testid="domain-metric"]')?.textContent?.trim(),
+    ).toBe('3 shoots');
 
-    // Toggle checked -> strikethrough class applied and overview open count decrements immediately to 0 open
+    // Toggle checked -> strikethrough class applied and domain KPI reflects live entry totals
     const checkbox: HTMLInputElement = areaFixture.nativeElement.querySelector('.hq-priority-check');
     checkbox.click();
     await areaFixture.whenStable();
@@ -399,9 +405,13 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
 
     expect(checkbox.checked).toBe(true);
     expect(areaFixture.nativeElement.querySelector('.hq-priority-row__text--done')?.textContent).toContain(xssPayload);
+    store.lifeAreaEntries.set([
+      { id: 'ph-live', areaId: 'photography', category: 'booked', title: 'Live shoot', subtitle: '', primaryMetric: '$950.00', secondaryMetric: 'Booked', numericValue: 950, secondaryNumericValue: 475, status: 'Booked', checked: false, detail: '', dateLabel: '' },
+    ]);
+    overviewFixture.detectChanges();
     expect(
-      overviewFixture.nativeElement.querySelector('a[data-area="photography"] [data-testid="open-count"]')?.textContent?.trim(),
-    ).toBe('0 open');
+      overviewFixture.nativeElement.querySelector('article[data-area="photography"] [data-testid="domain-metric"]')?.textContent?.trim(),
+    ).toBe('$950.00');
 
     // Unknown domain renders Domain not found empty state
     areaFixture.componentRef.setInput('areaId', 'does-not-exist');

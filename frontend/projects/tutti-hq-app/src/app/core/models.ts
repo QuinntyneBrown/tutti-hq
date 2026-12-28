@@ -57,6 +57,37 @@ export interface LifeArea {
   nextMilestone: string;
   tasks: Task[];
   quickPrompts: string[];
+  headlineMetric?: string;
+  headlineNote?: string;
+}
+export interface LifeAreaEntry {
+  id: string;
+  areaId: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  primaryMetric: string;
+  secondaryMetric: string;
+  numericValue: number;
+  secondaryNumericValue: number;
+  status: string;
+  checked: boolean;
+  detail: string;
+  dateLabel: string;
+}
+export interface SharedFamilyWeekEvent {
+  id: string;
+  timeLabel: string;
+  title: string;
+  subtitle: string;
+  category: 'lessons' | 'together';
+  detail: string;
+}
+export interface NutritionDailyState {
+  waterLiters: number;
+  waterGoalLiters: number;
+  proteinGoalGrams: number;
+  calorieGoal: number;
 }
 export interface FamilyMember {
   id: string;
@@ -272,6 +303,9 @@ export interface WorkspaceSnapshot {
   documents: WorkspaceDocument[];
   videos: Video[];
   vanessa?: VanessaWorkspace;
+  lifeAreaEntries?: LifeAreaEntry[];
+  sharedFamilyWeek?: SharedFamilyWeekEvent[];
+  nutritionState?: NutritionDailyState;
 }
 export interface Page<T> {
   items: T[];
