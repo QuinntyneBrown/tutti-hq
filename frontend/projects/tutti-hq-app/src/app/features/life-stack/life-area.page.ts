@@ -12,6 +12,7 @@ import {
 import { LIFE_AREA_ICONS, memberLink, memberTone } from '../../core/nav';
 import { SharedFamilyWeekEvent, formatBalanceCad } from '../../core/models';
 import { WorkspaceStore } from '../../core/workspace-store';
+import { PhotographyWorkspaceComponent } from './photography-workspace/photography-workspace.component';
 
 const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
   { id: 'all', label: 'All' },
@@ -31,6 +32,7 @@ const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
     TuttiMemberAvatarComponent,
     TuttiPriorityListComponent,
     TuttiStateFrameComponent,
+    PhotographyWorkspaceComponent,
   ],
   template: `
     @switch (store.status()) {
@@ -155,6 +157,17 @@ const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
                 }
               </tutti-disclosure-list>
             </div>
+          } @else if (a.id === 'photography') {
+            <div class="hq-stage-sm stack stack--lg">
+              <div>
+                <tutti-breadcrumb [crumbs]="[{ label: 'Life Stack', link: '/life-stack' }]" />
+                <div class="hq-title-row hq-domain-title-row">
+                  <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="iconFor(a.id)" size="sm" /></span>
+                  <h1 class="hq-screen-title">{{ a.name }}</h1>
+                </div>
+              </div>
+              <hq-photography-workspace />
+            </div>
           } @else {
             <div class="stack stack--lg">
               <div class="stack stack--xs hq-detail-head">
@@ -190,6 +203,7 @@ const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
   styles: `
     .hq-detail-head { align-items: flex-start; }
     .hq-detail-title { margin-top: var(--space-1); }
+    .hq-domain-title-row { margin-top: var(--space-2); }
     .hq-sfw-time { width: 4.75rem; flex: none; }
     .hq-del-btn { color: var(--color-danger-fg); }
   `,

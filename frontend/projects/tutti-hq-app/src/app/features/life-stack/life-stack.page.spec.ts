@@ -229,10 +229,10 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
   it('prepends new Photography priority, clears input, shows toast, and rejects blank or >500-char inputs (L2-019 AC1, AC2, L2-032 AC3)', async () => {
     const { store, toast, apiMock } = setup();
     const fixture = TestBed.createComponent(LifeAreaPage);
-    fixture.componentRef.setInput('areaId', 'photography');
+    fixture.componentRef.setInput('areaId', 'software-consulting');
     fixture.detectChanges();
 
-    const input: HTMLInputElement = fixture.nativeElement.querySelector('#area-task-photography');
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#area-task-software-consulting');
     const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
 
     // Blank rejected with inline error
@@ -260,10 +260,10 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(apiMock.addTask).toHaveBeenCalledWith('life-areas', 'photography', taskText);
-    expect(store.lifeAreas().find((a) => a.id === 'photography')?.tasks[0].text).toBe(taskText);
+    expect(apiMock.addTask).toHaveBeenCalledWith('life-areas', 'software-consulting', taskText);
+    expect(store.lifeAreas().find((a) => a.id === 'software-consulting')?.tasks[0].text).toBe(taskText);
     expect(input.value).toBe('');
-    expect(toast.toasts().some((t) => t.title === 'Added task to Photography')).toBe(true);
+    expect(toast.toasts().some((t) => t.title === 'Added task to Software Consulting')).toBe(true);
   });
 
   // Traces to: L2-018, L2-019
@@ -274,12 +274,12 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     expect(overviewFixture.nativeElement.textContent).not.toContain('Agent: ');
 
     const areaFixture = TestBed.createComponent(LifeAreaPage);
-    areaFixture.componentRef.setInput('areaId', 'photography');
+    areaFixture.componentRef.setInput('areaId', 'software-consulting');
     areaFixture.detectChanges();
 
-    expect(areaFixture.nativeElement.textContent).not.toContain('Chat with Luma');
+    expect(areaFixture.nativeElement.textContent).not.toContain('Chat with Atlas');
     expect(areaFixture.nativeElement.textContent).not.toContain('Dedicated agent');
-    expect(areaFixture.nativeElement.textContent).not.toContain('Ask Luma');
+    expect(areaFixture.nativeElement.textContent).not.toContain('Ask Atlas');
     expect(areaFixture.nativeElement.querySelector('.hq-prompt-btn')).toBeNull();
     expect(areaFixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
 
@@ -288,8 +288,8 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     await areaFixture.whenStable();
     areaFixture.detectChanges();
 
-    expect(apiMock.toggleTask).toHaveBeenCalledWith('life-areas', 'photography', 'ph1', true);
-    expect(store.lifeAreas().find((a) => a.id === 'photography')?.tasks.filter((t) => !t.done).length).toBe(1);
+    expect(apiMock.toggleTask).toHaveBeenCalledWith('life-areas', 'software-consulting', 'sc1', true);
+    expect(store.lifeAreas().find((a) => a.id === 'software-consulting')?.tasks.filter((t) => !t.done).length).toBe(0);
   });
 
   // Traces to: L2-037
@@ -354,7 +354,7 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     const loadSpy = vi.spyOn(store, 'load').mockResolvedValue();
     const overviewFixture = TestBed.createComponent(LifeStackPage);
     const areaFixture = TestBed.createComponent(LifeAreaPage);
-    areaFixture.componentRef.setInput('areaId', 'photography');
+    areaFixture.componentRef.setInput('areaId', 'software-consulting');
 
     // Loading state
     store.status.set('loading');
@@ -372,7 +372,7 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     // Empty priorities list state
     store.status.set('ready');
     store.lifeAreas.update((areas) =>
-      areas.map((a) => (a.id === 'photography' ? { ...a, tasks: [] } : a)),
+      areas.map((a) => (a.id === 'software-consulting' ? { ...a, tasks: [] } : a)),
     );
     areaFixture.detectChanges();
     expect(areaFixture.nativeElement.querySelector('[data-testid="priority-empty"]')?.textContent).toContain('No priorities yet');
@@ -381,8 +381,8 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     const xssPayload = '<script>window.__xss=1</script><img src=x onerror=alert(1)>';
     store.lifeAreas.update((areas) =>
       areas.map((a) =>
-        a.id === 'photography'
-          ? { ...a, tasks: [{ id: 'ph-xss', text: xssPayload, done: false, due: 'Thu' }] }
+        a.id === 'software-consulting'
+          ? { ...a, tasks: [{ id: 'sc-xss', text: xssPayload, done: false, due: 'Thu' }] }
           : a,
       ),
     );
