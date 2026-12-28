@@ -119,17 +119,19 @@ export interface TuttiSegmentItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TuttiIconComponent],
   template: `
-    <div class="hq-segment" role="tablist" [attr.aria-label]="label()" (keydown)="onKey($event)">
-      @for (item of items(); track item.id) {
-        <button class="hq-segment__item" type="button" role="tab" [attr.aria-selected]="item.id === selectedId()"
-                [attr.tabindex]="item.id === selectedId() ? 0 : -1" [attr.data-id]="item.id" (click)="select.emit(item.id)">
-          @if (item.starred) {
-            <svg class="hq-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z" /></svg>
-            <span class="visually-hidden">Default:</span>
-          }
-          <span>{{ item.label }}</span>
-        </button>
-      }
+    <div class="hq-segment">
+      <div class="hq-segment__tabs" role="tablist" [attr.aria-label]="label()" (keydown)="onKey($event)">
+        @for (item of items(); track item.id) {
+          <button class="hq-segment__item" type="button" role="tab" [attr.aria-selected]="item.id === selectedId()"
+                  [attr.tabindex]="item.id === selectedId() ? 0 : -1" [attr.data-id]="item.id" (click)="select.emit(item.id)">
+            @if (item.starred) {
+              <svg class="hq-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z" /></svg>
+              <span class="visually-hidden">Default:</span>
+            }
+            <span>{{ item.label }}</span>
+          </button>
+        }
+      </div>
       @if (addLabel()) {
         <button class="hq-segment__item" type="button" [attr.aria-label]="addLabel()" (click)="add.emit()"><tutti-icon name="plus" size="sm" /></button>
       }

@@ -68,3 +68,9 @@ Mark steps that do not apply as `N/A — <reason>`.
 - **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
 - **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
 - **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Audit verification (2026-12-28):** Added dedicated Playwright + `axe-core` + static architecture suite (`frontend/e2e/audit-025.spec.ts`, **7/7 passed** in `33.0s`). Fixed 4 genuine WCAG 2.2 AA defects uncovered during the audit:
+  1. `TuttiSegmentTabsComponent`: moved the `New dashboard` `+` button outside `role="tablist"` (`aria-required-children`).
+  2. `.hq-pulse-tile`: added explicit `background: transparent` so Night Dark tile text no longer renders on browser default light `buttonface` (`color-contrast`).
+  3. `TuttiFileUploadComponent`: added `[attr.aria-label]="buttonLabel()"` on the visually hidden file input (`label`).
+  4. `LifeStackPage`: added a non-breaking space inside the family quick-jump chip label span so visible text (`Olivia 10`, `Makayla 6`) matches `aria-label` (`label-content-name-mismatch`).
+- **Measured budgets:** Cold-load `FCP=84.0ms` (`<= 1000ms`), `LCP=152.0ms` (`<= 2000ms`), 20 nav transitions `p95=47.7ms` / `median=26.2ms` (`<= 100ms`), Edit-mode resize rAF `avg=15.1ms` (`~66fps`). All suites passing: `npm test` (4/4), `dotnet test` (128/128), `@tutti/ui` Vitest (20/20), `tutti-hq-app` Vitest (85/85), Playwright Slice 025 audit (7/7).

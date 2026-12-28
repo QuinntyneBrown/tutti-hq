@@ -39,8 +39,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
                         <a class="hq-member-chip" [routerLink]="memberLink(member.id)" [attr.data-member]="member.id"
                            [attr.aria-label]="member.age != null ? firstName(member.name) + ' ' + member.age : firstName(member.name)">
                           <span [class]="'hq-rail__member-dot hq-rail__member-dot--' + memberTone(member.id)" aria-hidden="true"></span>
-                          <span>{{ firstName(member.name) }}</span>
-                          @if (member.age != null) {<span class="hq-member-chip__age">{{ member.age }}</span>}
+                          <span>{{ firstName(member.name) }}@if (member.age != null) {&#160;<span class="hq-member-chip__age">{{ member.age }}</span>}</span>
                         </a>
                       }
                     </div>

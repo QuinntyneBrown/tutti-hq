@@ -94,7 +94,7 @@ export function tuttiValidateFiles(
     }
 
     @if (showTrigger()) {
-      <input #fileInput type="file" multiple class="visually-hidden" [disabled]="disabled()" (change)="onPicked($event)" />
+      <input #fileInput type="file" multiple class="visually-hidden" [attr.aria-label]="buttonLabel()" [disabled]="disabled()" (change)="onPicked($event)" />
       <button class="btn btn--sm" type="button" [disabled]="disabled()" (click)="openPicker()">
         <tutti-icon name="paperclip" size="sm" /><span>{{ buttonLabel() }}</span>
       </button>
