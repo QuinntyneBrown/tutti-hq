@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TuttiBadgeComponent, TuttiIconComponent, TuttiStateFrameComponent } from '@tutti/ui';
 import { LIFE_AREA_ICONS, memberLink, memberTone } from '../../core/nav';
-import { LifeArea, Task } from '../../core/models';
+import { Task } from '../../core/models';
 import { WorkspaceStore } from '../../core/workspace-store';
 
 /** Seven-domain Life Stack overview with live open priority counts and quick-jump family chips (L2-018, L2-020). */
@@ -46,7 +46,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
                   </div>
                   <div class="hq-domain-foot">
                     <div class="cluster cluster--between text-caption"><span class="text-muted">{{ area.highlightLabel }}</span><strong>{{ area.highlightValue }}</strong></div>
-                    <div class="cluster cluster--between text-caption text-muted"><span>Agent: {{ agentName(area) }}</span><span class="mono" data-testid="open-count">{{ openCount(area.tasks) }} open</span></div>
+                    <div class="cluster cluster--end text-caption text-muted"><span class="mono" data-testid="open-count">{{ openCount(area.tasks) }} open</span></div>
                   </div>
                 </article>
               } @else {
@@ -61,7 +61,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
                   </div>
                   <div class="hq-domain-foot">
                     <div class="cluster cluster--between text-caption"><span class="text-muted">{{ area.highlightLabel }}</span><strong>{{ area.highlightValue }}</strong></div>
-                    <div class="cluster cluster--between text-caption text-muted"><span>Agent: {{ agentName(area) }}</span><span class="mono" data-testid="open-count">{{ openCount(area.tasks) }} open</span></div>
+                    <div class="cluster cluster--end text-caption text-muted"><span class="mono" data-testid="open-count">{{ openCount(area.tasks) }} open</span></div>
                   </div>
                 </a>
               }
@@ -85,10 +85,6 @@ export class LifeStackPage {
 
   protected iconFor(id: string) {
     return LIFE_AREA_ICONS[id] ?? 'layers';
-  }
-
-  protected agentName(area: LifeArea): string {
-    return this.store.agent(area.agentId)?.name ?? area.agentId;
   }
 
   protected firstName(full: string): string {

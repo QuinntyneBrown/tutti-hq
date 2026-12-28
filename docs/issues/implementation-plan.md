@@ -24,6 +24,7 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 | 18 | [docs/issues/023-documents-library-and-search.md](023-documents-library-and-search.md) — Documents library with live search | J12 | 1 d | #005 |
 | 19 | [docs/issues/024-videos-gallery-and-playback.md](024-videos-gallery-and-playback.md) — Videos gallery and playback | J13 | 1 d | #005 |
 | 20 | [docs/issues/025-responsive-accessibility-and-performance-audit.md](025-responsive-accessibility-and-performance-audit.md) — Responsive, accessibility and performance acceptance audit | n/a | 1.5 d | #011, #012, #013, #014, #017, #019, #021, #022, #023, #024 |
+| 21 | [docs/issues/026-remove-dedicated-agent-chat-from-life-stack.md](026-remove-dedicated-agent-chat-from-life-stack.md) — Remove dedicated agent and chat UI from Life Stack | J04–J05 | 1 d | #016, #017 |
 
 ## Ordered paths
 
@@ -47,6 +48,7 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 18. docs/issues/023-documents-library-and-search.md
 19. docs/issues/024-videos-gallery-and-playback.md
 20. docs/issues/025-responsive-accessibility-and-performance-audit.md
+21. docs/issues/026-remove-dedicated-agent-chat-from-life-stack.md
 
 ## Coverage
 

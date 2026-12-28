@@ -212,8 +212,8 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     ]);
   });
 
-  // L2-021 AC1
-  it('renders Makayla Brown breadcrumb, header, role/age subtitle, and Clara CTA', () => {
+  // L2-021 AC1, AC3
+  it('renders Makayla Brown breadcrumb, header, and role/age subtitle without Clara agent or chat UI', () => {
     const fixture = TestBed.createComponent(FamilyMemberPage);
     fixture.componentRef.setInput('memberId', 'makayla-brown');
     fixture.detectChanges();
@@ -222,7 +222,10 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     expect(crumbs.map((a) => a.textContent?.trim())).toEqual(['Life Stack', 'Wife and Kids']);
     expect(fixture.nativeElement.querySelector('h1')?.textContent?.trim()).toBe('Makayla Brown');
     expect(fixture.nativeElement.textContent).toContain('Daughter · 6 years old');
-    expect(fixture.nativeElement.textContent).toContain('Chat with Clara');
+    expect(fixture.nativeElement.textContent).not.toContain('Chat with Clara');
+    expect(fixture.nativeElement.textContent).not.toContain('Dedicated agent');
+    expect(fixture.nativeElement.textContent).not.toContain('Ask Clara');
+    expect(fixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
   });
 
   // L2-021 AC2, L2-037 AC1
@@ -255,45 +258,19 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
   });
 
   // L2-021 AC3
-  it('opens Chat with Clara and sends member-scoped quick prompt', async () => {
-    const fixture = TestBed.createComponent(FamilyMemberPage);
-    fixture.componentRef.setInput('memberId', 'olivia-brown');
-    fixture.detectChanges();
+  it('renders no Chat with Clara, Dedicated agent card, or Ask Clara prompts on Vanessa, Olivia, or Makayla pages', () => {
+    for (const memberId of ['vanessa-brown', 'olivia-brown', 'makayla-brown']) {
+      const fixture = TestBed.createComponent(FamilyMemberPage);
+      fixture.componentRef.setInput('memberId', memberId);
+      fixture.detectChanges();
 
-    const promptBtn = fixture.nativeElement.querySelector('.hq-prompt-btn') as HTMLButtonElement;
-    expect(promptBtn.textContent?.trim()).toBe('Recommend 5 chapter books');
-    promptBtn.click();
-    await flushMicrotasks();
-
-    expect(router.url).toBe('/chat');
-    expect(store.selectedAgentId()).toBe('clara');
-
-    const req = httpMock.expectOne('/api/conversations');
-    expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({
-      agentId: 'clara',
-      text: 'Recommend 5 chapter books',
-      folder: null,
-      fileIds: [],
-      lifeArea: 'wife-and-kids',
-    });
-    const conv: Conversation = {
-      id: 'c-clara',
-      title: 'Recommend 5 chapter books',
-      agentId: 'clara',
-      time: 'Just now',
-      folder: null,
-      updatedAt: new Date().toISOString(),
-      messages: [
-        { id: 'm1', sender: 'user', text: 'Recommend 5 chapter books', time: 'Just now', files: [] },
-        { id: 'm2', sender: 'agent', agentId: 'clara', text: 'Here are 5 chapter books for Olivia.', time: 'Just now', files: [] },
-      ],
-    };
-    req.flush(conv);
-    await flushMicrotasks();
-
-    expect(store.activeConversation()?.agentId).toBe('clara');
-    expect(store.activeConversation()?.messages.length).toBe(2);
+      expect(fixture.nativeElement.textContent).not.toContain('Chat with Clara');
+      expect(fixture.nativeElement.textContent).not.toContain('Dedicated agent');
+      expect(fixture.nativeElement.textContent).not.toContain('Ask Clara');
+      expect(fixture.nativeElement.querySelector('.hq-prompt-btn')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('.hq-split-15')).toBeNull();
+    }
   });
 
   // L2-037

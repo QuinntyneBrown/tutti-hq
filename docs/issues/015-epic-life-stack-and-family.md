@@ -1,6 +1,6 @@
 # 015 — Life Stack domains and Wife and Kids family workspaces
 
-**Status:** Completed · **Type:** Epic · **Journey:** J04–J05 · **Effort:** 4.5 days (sum of slices) · **Depends on:** None
+**Status:** Completed · **Type:** Epic · **Journey:** J04–J05 · **Effort:** 5.5 days (sum of slices) · **Depends on:** None
 
 ## Goal
 
@@ -10,6 +10,7 @@ The operator manages all seven Life Stack domains and dedicated nested family wo
 
 - [x] [016 — Life Stack overview, domain detail and interactive priorities](016-life-stack-overview-and-domain-priorities.md) · J04 · 2.5 d
 - [x] [017 — Wife and Kids nested family member workspaces](017-wife-and-kids-family-member-workspaces.md) · J05 · 2 d
+- [x] [026 — Remove dedicated agent and chat UI from Life Stack](026-remove-dedicated-agent-chat-from-life-stack.md) · J04–J05 · 1 d
 
 ## Notes
 

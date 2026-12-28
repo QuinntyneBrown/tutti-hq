@@ -261,11 +261,21 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
   });
 
   // Traces to: L2-018, L2-019
-  it('toggles priority checked, decrements open count, and opens Chat with deterministic Ask <Agent> prompt (L2-018 AC2, L2-019 AC3, AC4)', async () => {
-    const { store, router, apiMock } = setup();
+  it('omits Agent labels on overview cards, toggles priority checked, decrements open count, and renders no dedicated agent or chat UI (L2-018 AC1, AC2, L2-019 AC3, AC4)', async () => {
+    const { store, apiMock } = setup();
+    const overviewFixture = TestBed.createComponent(LifeStackPage);
+    overviewFixture.detectChanges();
+    expect(overviewFixture.nativeElement.textContent).not.toContain('Agent: ');
+
     const areaFixture = TestBed.createComponent(LifeAreaPage);
     areaFixture.componentRef.setInput('areaId', 'photography');
     areaFixture.detectChanges();
+
+    expect(areaFixture.nativeElement.textContent).not.toContain('Chat with Luma');
+    expect(areaFixture.nativeElement.textContent).not.toContain('Dedicated agent');
+    expect(areaFixture.nativeElement.textContent).not.toContain('Ask Luma');
+    expect(areaFixture.nativeElement.querySelector('.hq-prompt-btn')).toBeNull();
+    expect(areaFixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
 
     const firstCheckbox: HTMLInputElement = areaFixture.nativeElement.querySelector('.hq-priority-check');
     firstCheckbox.click();
@@ -274,22 +284,6 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
 
     expect(apiMock.toggleTask).toHaveBeenCalledWith('life-areas', 'photography', 'ph1', true);
     expect(store.lifeAreas().find((a) => a.id === 'photography')?.tasks.filter((t) => !t.done).length).toBe(1);
-
-    // Click Ask Luma prompt
-    const promptBtn: HTMLButtonElement = areaFixture.nativeElement.querySelector('.hq-prompt-btn');
-    promptBtn.click();
-    await areaFixture.whenStable();
-
-    expect(router.url).toBe('/chat');
-    expect(store.selectedAgentId()).toBe('luma');
-    expect(apiMock.startConversation).toHaveBeenCalledWith(
-      expect.objectContaining({
-        agentId: 'luma',
-        text: 'Write a warm gallery delivery email',
-        lifeArea: 'photography',
-      }),
-    );
-    expect(store.activeConversation()?.messages[1].text).toContain('Luma');
   });
 
   // Traces to: L2-037
