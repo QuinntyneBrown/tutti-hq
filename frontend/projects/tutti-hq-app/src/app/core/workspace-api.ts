@@ -3,10 +3,12 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, timeout } from 'rxjs';
 import {
   Agent,
+  AggregateIssuesResponse,
   BillingCycle,
   Card,
   CardKind,
   Conversation,
+  CreateProjectPayload,
   Dashboard,
   DueQLedgerEntry,
   DueQRecurringRule,
@@ -18,9 +20,13 @@ import {
   Page,
   PaymentMethod,
   Problem,
+  ProjectDoc,
+  ProjectIssuesResponse,
+  ProjectItem,
   ScheduledJob,
   SharedFamilyWeekEvent,
   Task,
+  UpdateProjectPayload,
   VanessaWorkspace,
   WorkspaceDocument,
   WorkspaceSnapshot,
@@ -214,6 +220,35 @@ export class WorkspaceApi {
   }
   deleteSharedWeekEvent(eventId: string): Observable<void> {
     return this.t(this.http.delete<void>(`/api/family-members/shared-week/${enc(eventId)}`));
+  }
+
+  listProjects(): Observable<ProjectItem[]> {
+    return this.t(this.http.get<ProjectItem[]>('/api/projects'));
+  }
+  createProject(body: CreateProjectPayload): Observable<ProjectItem> {
+    return this.t(this.http.post<ProjectItem>('/api/projects', body));
+  }
+  updateProject(id: string, body: UpdateProjectPayload): Observable<ProjectItem> {
+    return this.t(this.http.patch<ProjectItem>(`/api/projects/${enc(id)}`, body));
+  }
+  deleteProject(id: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/projects/${enc(id)}`));
+  }
+  getAggregateIssues(params: { project?: string; status?: string; type?: string; q?: string; skip?: number; take?: number } = {}): Observable<AggregateIssuesResponse> {
+    const query: Record<string, string | number> = {};
+    if (params.project && params.project !== 'all') query['project'] = params.project;
+    if (params.status && params.status !== 'all') query['status'] = params.status;
+    if (params.type && params.type !== 'all') query['type'] = params.type;
+    if (params.q?.trim()) query['q'] = params.q.trim();
+    if (params.skip != null) query['skip'] = params.skip;
+    if (params.take != null) query['take'] = params.take;
+    return this.t(this.http.get<AggregateIssuesResponse>('/api/projects/issues', { params: query }));
+  }
+  getProjectIssues(projectId: string): Observable<ProjectIssuesResponse> {
+    return this.t(this.http.get<ProjectIssuesResponse>(`/api/projects/${enc(projectId)}/issues`));
+  }
+  getProjectDoc(projectId: string, path: string): Observable<ProjectDoc> {
+    return this.t(this.http.get<ProjectDoc>(`/api/projects/${enc(projectId)}/doc`, { params: { path } }));
   }
 }
 

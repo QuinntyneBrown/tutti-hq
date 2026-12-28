@@ -9,6 +9,7 @@ import {
   Card,
   CardKind,
   Conversation,
+  CreateProjectPayload,
   Dashboard,
   DueQLedgerEntry,
   DueQRecurringRule,
@@ -22,9 +23,11 @@ import {
   OggioForecastDay,
   OggioOuting,
   PaymentMethod,
+  ProjectItem,
   ScheduledJob,
   SharedFamilyWeekEvent,
   Task,
+  UpdateProjectPayload,
   Video,
   WorkspaceDocument,
   computeRunningLedger,
@@ -62,6 +65,7 @@ export class WorkspaceStore {
   readonly jobs = signal<ScheduledJob[]>([]);
   readonly telemetry = signal<{ label: string; value: string }[]>([]);
   readonly lifeAreas = signal<LifeArea[]>([]);
+  readonly projects = signal<ProjectItem[]>([]);
   readonly familyMembers = signal<FamilyMember[]>([]);
   readonly agents = signal<Agent[]>([]);
   readonly conversations = signal<Conversation[]>([]);
@@ -108,6 +112,14 @@ export class WorkspaceStore {
     switch (areaId) {
       case 'wife-and-kids': {
         return { metric: formatBalanceCad(this.vanessaDueToQBalance()), note: 'Vanessa balance · 4 weekly lessons' };
+      }
+      case 'projects': {
+        const list = this.projects();
+        const openTotal = list.reduce((s, p) => s + p.openCount + p.inProgressCount, 0);
+        return {
+          metric: `${list.length} ${list.length === 1 ? 'repo' : 'repos'}`,
+          note: `${openTotal} open ${openTotal === 1 ? 'issue' : 'issues'}`,
+        };
       }
       case 'photography': {
         if (active.length === 0) return { metric: area?.headlineMetric || area?.highlightValue || '$0.00', note: area?.headlineNote || '' };
@@ -195,6 +207,7 @@ export class WorkspaceStore {
       if (s.lifeAreaEntries) this.lifeAreaEntries.set(s.lifeAreaEntries);
       if (s.sharedFamilyWeek) this.sharedFamilyWeek.set(s.sharedFamilyWeek);
       if (s.nutritionState) this.nutritionState.set(s.nutritionState);
+      if (s.projects) this.projects.set(s.projects);
       if (s.settings.theme !== this.theme.theme()) this.theme.set(s.settings.theme);
       this.status.set('ready');
     } catch (err) {
@@ -907,5 +920,54 @@ export class WorkspaceStore {
       `Could not remove "${event.title}"`,
     );
     if (ok !== undefined) this.toast.show(`Removed "${event.title}"`);
+  }
+
+  // ---------------------------------------------------------------- Projects
+  async refreshProjects(): Promise<void> {
+    try {
+      const list = await firstValueFrom(this.api.listProjects());
+      this.projects.set(list);
+    } catch (err) {
+      this.toast.danger('Could not refresh projects', problemMessage(err));
+    }
+  }
+
+  async createProject(payload: CreateProjectPayload): Promise<ProjectItem | undefined> {
+    try {
+      const created = await firstValueFrom(this.api.createProject(payload));
+      this.projects.update((list) => [...list, created]);
+      this.toast.show(`Added project "${created.name}"`);
+      return created;
+    } catch (err) {
+      this.toast.danger('Could not add project', problemMessage(err));
+      return undefined;
+    }
+  }
+
+  async updateProject(id: string, payload: UpdateProjectPayload): Promise<ProjectItem | undefined> {
+    try {
+      const updated = await firstValueFrom(this.api.updateProject(id, payload));
+      this.projects.update((list) => list.map((p) => (p.id === updated.id ? updated : p)));
+      this.toast.show(`Updated "${updated.name}"`);
+      return updated;
+    } catch (err) {
+      this.toast.danger('Could not update project', problemMessage(err));
+      return undefined;
+    }
+  }
+
+  async deleteProject(project: ProjectItem): Promise<boolean> {
+    const prev = this.projects();
+    const ok = await this.optimistic(
+      () => this.projects.set(prev.filter((p) => p.id !== project.id)),
+      () => this.projects.set(prev),
+      this.api.deleteProject(project.id),
+      `Could not delete "${project.name}"`,
+    );
+    if (ok !== undefined) {
+      this.toast.show(`Deleted "${project.name}"`);
+      return true;
+    }
+    return false;
   }
 }

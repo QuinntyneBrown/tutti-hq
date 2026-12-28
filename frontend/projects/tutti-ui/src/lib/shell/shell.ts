@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuttiHqLockupComponent } from '../brand/brand';
 import { TuttiIconComponent, TuttiIconName } from '../icon/icon';
@@ -77,6 +77,8 @@ export interface TuttiNavItem {
   meta?: string;
   /** Member dot modifier (e.g. "vanessa") for nested leaf items. */
   dot?: string;
+  /** Optional hint to render this collapsible group closed initially until clicked or navigated into. */
+  collapsedByDefault?: boolean;
   children?: TuttiNavItem[];
 }
 
@@ -131,14 +133,48 @@ export interface TuttiRecentItem {
                     </div>
                     <div class="hq-rail__nested" [id]="'rail-' + sub.id" [hidden]="!isOpen(sub.id)">
                       @for (leaf of sub.children; track leaf.id) {
-                        <a class="hq-rail__member" [routerLink]="leaf.link" [attr.aria-current]="leaf.id === activeId() ? 'page' : null"
-                           (click)="navigated.emit(leaf)">
-                          <span class="hq-rail__member-left">
-                            <span class="hq-rail__member-dot" [class]="'hq-rail__member-dot hq-rail__member-dot--' + leaf.dot" aria-hidden="true"></span>
-                            <span class="truncate">{{ leaf.label }}</span>
-                          </span>
-                          @if (leaf.meta) {<span class="hq-rail__member-meta">{{ leaf.meta }}</span>}
-                        </a>
+                        @if (leaf.children?.length) {
+                          <div>
+                            <div class="hq-rail__nestedrow">
+                              <a class="hq-rail__member hq-rail__member--branch" [routerLink]="leaf.link"
+                                 [attr.aria-current]="leaf.id === activeId() ? 'page' : null"
+                                 [attr.data-ancestor]="isAncestor(leaf) ? 'true' : null" (click)="navigated.emit(leaf)">
+                                <span class="hq-rail__member-left">
+                                  @if (leaf.icon) {<tutti-icon [name]="leaf.icon" size="sm" />}
+                                  <span class="truncate">{{ leaf.label }}</span>
+                                </span>
+                                @if (leaf.meta) {<span class="hq-rail__member-meta">{{ leaf.meta }}</span>}
+                              </a>
+                              <button class="hq-rail__nestedchevron" type="button" [attr.aria-expanded]="isOpen(leaf.id)"
+                                      [attr.aria-controls]="'rail-' + leaf.id" [attr.aria-label]="(isOpen(leaf.id) ? 'Collapse ' : 'Expand ') + leaf.label"
+                                      (click)="toggle(leaf.id)">
+                                <tutti-icon [name]="isOpen(leaf.id) ? 'chevron-down' : 'chevron-right'" size="sm" />
+                              </button>
+                            </div>
+                            <div class="hq-rail__deep" [id]="'rail-' + leaf.id" [hidden]="!isOpen(leaf.id)">
+                              @for (deep of leaf.children; track deep.id) {
+                                <a class="hq-rail__member" [routerLink]="deep.link"
+                                   [attr.aria-current]="deep.id === activeId() ? 'page' : null" (click)="navigated.emit(deep)">
+                                  <span class="hq-rail__member-left">
+                                    @if (deep.dot) {<span [class]="'hq-rail__member-dot hq-rail__member-dot--' + deep.dot" aria-hidden="true"></span>}
+                                    <span class="truncate">{{ deep.label }}</span>
+                                  </span>
+                                  @if (deep.meta) {<span class="hq-rail__member-meta">{{ deep.meta }}</span>}
+                                </a>
+                              }
+                            </div>
+                          </div>
+                        } @else {
+                          <a class="hq-rail__member" [routerLink]="leaf.link" [attr.aria-current]="leaf.id === activeId() ? 'page' : null"
+                             (click)="navigated.emit(leaf)">
+                            <span class="hq-rail__member-left">
+                              @if (leaf.dot) {<span [class]="'hq-rail__member-dot hq-rail__member-dot--' + leaf.dot" aria-hidden="true"></span>}
+                              @if (leaf.icon) {<tutti-icon [name]="leaf.icon" size="sm" />}
+                              <span class="truncate">{{ leaf.label }}</span>
+                            </span>
+                            @if (leaf.meta) {<span class="hq-rail__member-meta">{{ leaf.meta }}</span>}
+                          </a>
+                        }
                       }
                     </div>
                   </div>
@@ -199,26 +235,73 @@ export class TuttiNavRailComponent {
   readonly closed = output<void>();
 
   protected readonly recentsOpen = signal(true);
-  private readonly collapsed = signal<ReadonlySet<string>>(new Set());
+  private readonly overrides = signal<ReadonlyMap<string, boolean>>(new Map());
+  private readonly defaultClosed = computed(() => {
+    const ids = new Set<string>();
+    const walk = (list: TuttiNavItem[]) => {
+      for (const item of list) {
+        if (item.collapsedByDefault) ids.add(item.id);
+        if (item.children?.length) walk(item.children);
+      }
+    };
+    walk(this.items());
+    return ids;
+  });
+
+  constructor() {
+    effect(() => {
+      const active = this.activeId();
+      if (!active) return;
+      const toExpand: string[] = [];
+      const walk = (list: TuttiNavItem[]): boolean => {
+        let found = false;
+        for (const item of list) {
+          if (item.id === active) {
+            found = true;
+          } else if (item.children?.length && walk(item.children)) {
+            toExpand.push(item.id);
+            found = true;
+          }
+        }
+        return found;
+      };
+      walk(this.items());
+      if (toExpand.length > 0) {
+        this.overrides.update((prev) => {
+          let changed = false;
+          const next = new Map(prev);
+          for (const id of toExpand) {
+            if (next.get(id) !== true) {
+              next.set(id, true);
+              changed = true;
+            }
+          }
+          return changed ? next : prev;
+        });
+      }
+    });
+  }
 
   protected isOpen(id: string): boolean {
-    return !this.collapsed().has(id);
+    const override = this.overrides().get(id);
+    if (override !== undefined) return override;
+    return !this.defaultClosed().has(id);
   }
 
   /** Expand a group programmatically (e.g. when navigating into it). */
   expand(id: string): void {
-    this.collapsed.update((s) => {
-      const next = new Set(s);
-      next.delete(id);
+    this.overrides.update((prev) => {
+      const next = new Map(prev);
+      next.set(id, true);
       return next;
     });
   }
 
   protected toggle(id: string): void {
-    this.collapsed.update((s) => {
-      const next = new Set(s);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+    const nextOpen = !this.isOpen(id);
+    this.overrides.update((prev) => {
+      const next = new Map(prev);
+      next.set(id, nextOpen);
       return next;
     });
   }

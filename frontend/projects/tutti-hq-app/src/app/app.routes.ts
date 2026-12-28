@@ -9,6 +9,21 @@ export const routes: Routes = [
   { path: 'dashboard', title: 'Dashboard · Tutti HQ', loadComponent: () => import('./features/dashboard/dashboard.page').then((m) => m.DashboardPage) },
   { path: 'life-stack', title: 'Life Stack · Tutti HQ', loadComponent: () => import('./features/life-stack/life-stack.page').then((m) => m.LifeStackPage) },
   {
+    path: 'life-stack/projects/issues/:projectId',
+    title: 'Project Issues · Tutti HQ',
+    loadComponent: () => import('./features/life-stack/projects/issues-viewer.page').then((m) => m.IssuesViewerPage),
+  },
+  {
+    path: 'life-stack/projects/issues',
+    title: 'Issues · Tutti HQ',
+    loadComponent: () => import('./features/life-stack/projects/issues-viewer.page').then((m) => m.IssuesViewerPage),
+  },
+  {
+    path: 'life-stack/projects',
+    title: 'Projects · Tutti HQ',
+    loadComponent: () => import('./features/life-stack/projects/projects.page').then((m) => m.ProjectsPage),
+  },
+  {
     path: 'life-stack/wife-and-kids/:memberId',
     title: 'Wife and Kids · Tutti HQ',
     loadComponent: () => import('./features/life-stack/family-member.page').then((m) => m.FamilyMemberPage),

@@ -268,4 +268,64 @@ describe('@tutti/ui workspace shell primitives (slice 005)', () => {
     const results = await axe.run(frame.nativeElement as HTMLElement);
     expect(results.violations).toEqual([]);
   });
+
+  it('supports 4-level collapsible hierarchy with ancestor highlighting and single aria-current (L2-051)', () => {
+    const deepNav: TuttiNavItem[] = [
+      {
+        id: 'life-stack',
+        label: 'Life Stack',
+        link: '/life-stack',
+        icon: 'layers',
+        children: [
+          {
+            id: 'area:projects',
+            label: 'Projects',
+            link: '/life-stack/projects',
+            icon: 'git-branch',
+            children: [
+              {
+                id: 'issues:projects',
+                label: 'Issues',
+                link: '/life-stack/projects/issues',
+                icon: 'list-checks',
+                collapsedByDefault: true,
+                children: [
+                  { id: 'project-issues:tutti-hq', label: 'Tutti HQ', link: '/life-stack/projects/issues/tutti-hq', meta: '0' },
+                  { id: 'project-issues:christian-fitness', label: 'Christian Fitness', link: '/life-stack/projects/issues/christian-fitness', meta: '—' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    const fixture = TestBed.createComponent(TuttiNavRailComponent);
+    fixture.componentRef.setInput('items', deepNav);
+    fixture.componentRef.setInput('activeId', 'life-stack');
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const issuesList = el.querySelector<HTMLElement>('#rail-issues\\:projects')!;
+    expect(issuesList.hidden).toBe(true);
+
+    // Manually expand Issues
+    const issuesChevron = el.querySelector<HTMLButtonElement>('button[aria-controls="rail-issues:projects"]')!;
+    issuesChevron.click();
+    fixture.detectChanges();
+    expect(issuesList.hidden).toBe(false);
+
+    // Navigate deep: single aria-current, all 3 ancestors highlighted
+    fixture.componentRef.setInput('activeId', 'project-issues:tutti-hq');
+    fixture.detectChanges();
+
+    const currentLinks = el.querySelectorAll('[aria-current="page"]');
+    expect(currentLinks.length).toBe(1);
+    expect(currentLinks[0].textContent).toContain('Tutti HQ');
+
+    const ancestors = Array.from(el.querySelectorAll('[data-ancestor="true"]')).map((a) => a.textContent?.trim());
+    expect(ancestors.some((t) => t?.includes('Life Stack'))).toBe(true);
+    expect(ancestors.some((t) => t?.includes('Projects'))).toBe(true);
+    expect(ancestors.some((t) => t?.includes('Issues'))).toBe(true);
+  });
 });

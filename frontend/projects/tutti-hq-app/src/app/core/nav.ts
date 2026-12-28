@@ -1,8 +1,9 @@
 import { TuttiIconName, TuttiNavItem } from '@tutti/ui';
-import { FamilyMember, LifeArea } from './models';
+import { FamilyMember, LifeArea, ProjectItem } from './models';
 
 export const LIFE_AREA_ICONS: Record<string, TuttiIconName> = {
   'wife-and-kids': 'heart',
+  projects: 'git-branch',
   photography: 'camera',
   'software-consulting': 'code',
   health: 'activity',
@@ -13,6 +14,7 @@ export const LIFE_AREA_ICONS: Record<string, TuttiIconName> = {
 
 export const LIFE_AREA_ORDER = [
   'wife-and-kids',
+  'projects',
   'photography',
   'software-consulting',
   'health',
@@ -30,8 +32,12 @@ export function memberLink(memberId: string): string {
   return `/life-stack/wife-and-kids/${memberId}`;
 }
 
-/** The seven Magic Patterns sections in fixed order with nested Life Stack → Wife and Kids → members (L2-005). */
-export function buildNav(areas: LifeArea[], members: FamilyMember[]): TuttiNavItem[] {
+/**
+ * The seven top-level Magic Patterns sections in fixed order with nested hierarchies:
+ * - Life Stack → Wife and Kids → Family members
+ * - Life Stack → Projects → Issues → Projects (4-level collapsible nav, L2-051)
+ */
+export function buildNav(areas: LifeArea[], members: FamilyMember[], projects: ProjectItem[] = []): TuttiNavItem[] {
   const memberItems: TuttiNavItem[] = members.map((m) => ({
     id: `member:${m.id}`,
     label: m.name,
@@ -39,13 +45,38 @@ export function buildNav(areas: LifeArea[], members: FamilyMember[]): TuttiNavIt
     meta: m.shortMeta,
     dot: memberTone(m.id),
   }));
+
+  const projectIssueChildren: TuttiNavItem[] = projects.map((p) => ({
+    id: `project-issues:${p.id}`,
+    label: p.name,
+    link: `/life-stack/projects/issues/${p.id}`,
+    meta: p.hasViewer ? String(p.openCount + p.inProgressCount) : '—',
+  }));
+
+  const projectsChildren: TuttiNavItem[] = [
+    {
+      id: 'issues:projects',
+      label: 'Issues',
+      link: '/life-stack/projects/issues',
+      icon: 'list-checks',
+      collapsedByDefault: true,
+      children: projectIssueChildren.length > 0 ? projectIssueChildren : undefined,
+    },
+  ];
+
   const areaItems: TuttiNavItem[] = areas.map((a) => ({
     id: `area:${a.id}`,
     label: a.name,
     link: `/life-stack/${a.id}`,
     icon: LIFE_AREA_ICONS[a.id] ?? 'layers',
-    children: a.id === 'wife-and-kids' ? memberItems : undefined,
+    children:
+      a.id === 'wife-and-kids'
+        ? memberItems
+        : a.id === 'projects'
+          ? projectsChildren
+          : undefined,
   }));
+
   return [
     { id: 'dashboard', label: 'Dashboard', link: '/dashboard', icon: 'dashboard' },
     { id: 'life-stack', label: 'Life Stack', link: '/life-stack', icon: 'layers', children: areaItems },
@@ -63,6 +94,11 @@ export function activeNavId(url: string): string {
   const parts = path.split('/').filter(Boolean);
   if (parts[0] === 'life-stack') {
     if (parts[1] === 'wife-and-kids' && parts[2]) return `member:${parts[2]}`;
+    if (parts[1] === 'projects') {
+      if (parts[2] === 'issues' && parts[3]) return `project-issues:${parts[3]}`;
+      if (parts[2] === 'issues') return 'issues:projects';
+      return 'area:projects';
+    }
     if (parts[1]) return `area:${parts[1]}`;
     return 'life-stack';
   }

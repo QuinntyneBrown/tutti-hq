@@ -1,6 +1,6 @@
 # 048 — 4-level nav rail and Projects workspace
 
-**Status:** Open · **Type:** Slice · **Journey:** J21 · **Effort:** 1 day · **Depends on:** #047
+**Status:** Completed · **Type:** Slice · **Journey:** J21 · **Effort:** 1 day · **Depends on:** #047
 **Epic:** [046 — Projects and Issues Viewer under Life Stack](046-epic-projects-and-issues-viewer.md)
 
 ## Goal
@@ -23,11 +23,11 @@ Upgrade `@tutti/ui` `TuttiNavRailComponent` to support 4 collapsible levels (`Li
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements confirmed
-- [ ] 2. `docs/journeys.md` updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A (reuses `@tutti/ui` tokens & restraint rules)
-- [ ] 4. HTML mocks stylesheet kept byte-identical (`components.css`)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) updated
+- [x] 1. L1/L2 requirements confirmed
+- [x] 2. `docs/journeys.md` updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — N/A (reuses `@tutti/ui` tokens & restraint rules)
+- [x] 4. HTML mocks stylesheet kept byte-identical (`components.css`)
+- [x] 5. Shared Angular components library (`@tutti/ui`) updated
 - [ ] 6. Detailed design or notes updated (deferred to `#050`)
-- [ ] 7. Automated unit tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (`J21` -> `100%`), pushed to `main`
+- [x] 7. Automated unit tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (`J21` -> `100%`), pushed to `main`

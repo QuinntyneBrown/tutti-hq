@@ -89,6 +89,91 @@ export interface NutritionDailyState {
   proteinGoalGrams: number;
   calorieGoal: number;
 }
+export interface ProjectItem {
+  id: string;
+  name: string;
+  gitHubUrl: string;
+  localPath: string;
+  category: string;
+  description: string;
+  position: number;
+  hasViewer: boolean;
+  openCount: number;
+  inProgressCount: number;
+  completedCount: number;
+  totalCount: number;
+  remainingEffortDays: number;
+}
+export interface ProjectIssueDependency {
+  number: string;
+  title: string;
+  status: string;
+  fileName?: string | null;
+  resolved: boolean;
+}
+export interface ProjectIssue {
+  projectId: string;
+  projectName: string;
+  number: string;
+  fileName: string;
+  title: string;
+  status: 'open' | 'in-progress' | 'completed';
+  statusLabel: string;
+  type: string;
+  journey: string;
+  effortDays: number;
+  dependsOn: string[];
+  blockedBy: string[];
+  dependencies: ProjectIssueDependency[];
+  checkedCount: number;
+  totalChecks: number;
+  content: string;
+}
+export interface IssuesSummary {
+  total: number;
+  open: number;
+  inProgress: number;
+  completed: number;
+  blocked: number;
+  remainingEffortDays: number;
+  indexedProjects: number;
+  projectsWithViewer: number;
+}
+export interface ProjectIssuesResponse {
+  project: ProjectItem;
+  hasViewer: boolean;
+  overviewMarkdown?: string | null;
+  summary: IssuesSummary;
+  issues: ProjectIssue[];
+}
+export interface AggregateIssuesResponse {
+  summary: IssuesSummary;
+  totalMatched: number;
+  skip: number;
+  take: number;
+  issues: ProjectIssue[];
+}
+export interface ProjectDoc {
+  projectId: string;
+  path: string;
+  title: string;
+  content: string;
+}
+export interface CreateProjectPayload {
+  id?: string;
+  name: string;
+  gitHubUrl: string;
+  localPath?: string;
+  category?: string;
+  description?: string;
+}
+export interface UpdateProjectPayload {
+  name?: string;
+  gitHubUrl?: string;
+  localPath?: string;
+  category?: string;
+  description?: string;
+}
 export interface FamilyMember {
   id: string;
   name: string;
@@ -317,6 +402,7 @@ export interface WorkspaceSnapshot {
   lifeAreaEntries?: LifeAreaEntry[];
   sharedFamilyWeek?: SharedFamilyWeekEvent[];
   nutritionState?: NutritionDailyState;
+  projects?: ProjectItem[];
 }
 export interface Page<T> {
   items: T[];

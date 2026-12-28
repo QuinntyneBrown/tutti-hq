@@ -53,7 +53,7 @@ export class App {
     { initialValue: this.router.url },
   );
 
-  protected readonly nav = computed(() => buildNav(this.store.lifeAreas(), this.store.familyMembers()));
+  protected readonly nav = computed(() => buildNav(this.store.lifeAreas(), this.store.familyMembers(), this.store.projects()));
   protected readonly activeId = computed(() => activeNavId(this.url()));
   protected readonly recents = computed(() => this.store.conversations().map((c) => ({ id: c.id, title: c.title, time: c.time })));
   protected readonly activeRecentId = computed(() => (this.activeId() === 'chat' ? this.store.activeConversationId() : null));

@@ -9,7 +9,7 @@ Make open-source GitHub projects and their Markdown issues first-class citizens 
 ## Child slices
 
 - [x] [047 — Projects domain and issues viewer API](047-projects-domain-and-issues-api.md) (1 day)
-- [ ] [048 — 4-level nav rail and Projects workspace](048-projects-nav-rail-and-workspace.md) (1 day)
+- [x] [048 — 4-level nav rail and Projects workspace](048-projects-nav-rail-and-workspace.md) (1 day)
 - [ ] [049 — Aggregate and per-project issues viewer](049-aggregate-and-project-issues-viewer.md) (1.5 days)
 - [ ] [050 — Projects and issues E2E audit, docs, and close epic](050-projects-and-issues-e2e-audit-and-close-epic.md) (0.5 days)
 

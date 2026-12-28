@@ -20,5 +20,5 @@
 | J18 — Nutrition Macros, Hydration & Dinners | Track protein and calories, increment water +0.5L, log meals, and filter Today/Weeknight dinners. | 100% | 0 |
 | J19 — Shopping Store Checklist & Bulk Clear | Manage checkable store checklist, add items, filter by status/store, and Clear bought with Undo. | 100% | 0 |
 | J20 — Finance, Tax Reserves & Subscriptions | Track Q4 savings rate, tax reserves and subscriptions, record transfers, and settle entries. | 100% | 0 |
-| J21 — Open-Source Projects Workspace | Manage seeded GitHub open-source projects under Life Stack with live issue counts and CRUD. | 50% | 1 |
+| J21 — Open-Source Projects Workspace | Manage seeded GitHub open-source projects under Life Stack with live issue counts and CRUD. | 100% | 0 |
 | J22 — Project & Aggregate Issues Viewer | Browse aggregate and per-project Markdown issues under Projects > Issues > Project. | 25% | 1.5 |
