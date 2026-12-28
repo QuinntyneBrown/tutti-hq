@@ -100,6 +100,14 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 | `docs/mocks/assets/ui.css` (z-index & motion) | Raw `z-index: 1` / `2` on `.hq-domain-card__link::after` / `.hq-member-chips` and raw `0.8s` / `1.4s` animation durations. | Replaced with `var(--z-raised)` / `calc(var(--z-raised) + 1)` and semantic `--duration-spin` (800ms) / `--duration-shimmer` (1400ms). |
 | `docs/mocks/pages/*` (close the loop) | Mocks originally linked local `docs/mocks/assets/tokens.css` and `ui.css`. | Repointed all 69 mocks and `docs/mocks/index.html` to consume `docs/design-system/tokens/tokens.css` and `docs/design-system/assets/components.css` directly. |
 
+## Changelog
+
+| Date | Change |
+|---|---|
+| 2026-12-28 | Initial extraction from the 69 synced mocks. |
+| 2026-12-28 | `tokens/tokens.css`: every `:root` block now also matches `[data-theme="light"]`, so nested Paper Light previews ("Both themes" panels, light token-table swatches, light-only contrast pairs) resolve Paper values while the page is in Night Dark. Before this, they inherited Night values and `foundations/color.html` showed two false live-contrast failures (`--color-fg-on-solid` on `--color-success-solid` / `--color-warning-solid`, 1.77:1 / 1.69:1) in Night Dark. No token values changed; `tokens.json` is identical. |
+| 2026-12-28 | `assets/ds.css`: `.ds-card span` narrowed to `.ds-card > span` so index preview buttons (`Chat`, `Approve`) keep their own label colours instead of the muted caption colour. |
+
 ## Verification
 
 - `python .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/design-system/tokens/tokens.css` — **144 passed, 0 failed, 0 unresolved** across Paper Light and Night Dark.
@@ -107,3 +115,4 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 - `python .agents/skills/extracting-design-systems/scripts/check_design_system.py docs/design-system` — **61 pages (40 components, 8 patterns, 12 foundations + index), 0 errors, 0 warnings**.
 - `python .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks` — **16 screens, 69 mocks, 0 errors, 0 warnings** after repointing mocks to the design system stylesheets.
 - Headless Chromium visual & layout audit at **360×800** and **1280×800** in both **Paper Light** and **Night Dark** across `index.html`, `foundations/color.html`, `components/button.html`, `components/card.html`, `components/sidebar-navigation.html`, `components/dialog.html`, and synced mocks (`pages/dashboard/default.html`, `pages/wife-and-kids/default.html`): **0 horizontal overflows, 0 JS console errors, 0 failed live contrast ratios**, and visually reviewed screenshots.
+- Re-audit after the changelog fixes: headless Chromium across **all 61 design-system pages** at **360×800** and **1280×800** in **Paper Light** and **Night Dark** (244 renders) — **0 horizontal page overflows, 0 JS/console errors, 0 failed live contrast ratios**; screenshots of `index.html`, `foundations/color.html`, `components/button.html`, `components/card.html`, `components/dialog.html` and `components/sidebar-navigation.html` reviewed in both themes at both widths.
