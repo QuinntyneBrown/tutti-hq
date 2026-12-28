@@ -1,6 +1,6 @@
 # 007 — Simulated agent chat with Recents sync
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days · **Depends on:** #005
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days · **Depends on:** #005
 
 **Epic:** [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md)
 
@@ -35,26 +35,26 @@ The operator selects any specialist agent, conducts multi-turn conversations pow
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `Chat` opens with no active conversation, then `TuttiHqMark` and `"What are we working on?"` render above the composer (`L2-022` AC1).
-- [ ] Given the operator types a message and presses `Ctrl+Enter` / `Cmd+Enter` (or clicks `Send`), then the user bubble and a deterministic simulated agent reply (with agent name and `JetBrains Mono` timestamp) append, the composer resets, and `Recents` prepends the conversation with `"Just now"` (`L2-022` AC2, `L2-006` AC2).
-- [ ] Given both composer textarea and attached files are empty, then `Send` is `disabled` and submitting sends no empty message (`L2-022` AC3).
-- [ ] Given each of the 8 seeded specialists (`Tutti Bot`, `Atlas`, `Luma`, `Clara`, `Nora`, `Penn`, `Vera`, `Milo`), when messaged with external network egress disabled, then the `.NET` `SimulatedAgentEngine` returns HTTP `200 OK` with a deterministic persona-consistent reply and persists both messages (`L2-040` AC1).
-- [ ] Given a `Recents` entry is clicked, then `Chat` opens that conversation with its message history and agent restored and highlights that `Recents` entry (`L2-006` AC1).
-- [ ] Given a message exceeding `32,000` characters or containing `<script>alert(1)</script>`, then over-limit returns HTTP `400 Bad Request` with field errors and HTML renders strictly as escaped text (`L2-032` AC1, AC3).
-- [ ] Given 500 conversations exist, when `Recents` renders, then paginated/virtualized rendering completes in `<= 100ms` (`L2-036` AC2).
+- [x] Given `Chat` opens with no active conversation, then `TuttiHqMark` and `"What are we working on?"` render above the composer (`L2-022` AC1).
+- [x] Given the operator types a message and presses `Ctrl+Enter` / `Cmd+Enter` (or clicks `Send`), then the user bubble and a deterministic simulated agent reply (with agent name and `JetBrains Mono` timestamp) append, the composer resets, and `Recents` prepends the conversation with `"Just now"` (`L2-022` AC2, `L2-006` AC2).
+- [x] Given both composer textarea and attached files are empty, then `Send` is `disabled` and submitting sends no empty message (`L2-022` AC3).
+- [x] Given each of the 8 seeded specialists (`Tutti Bot`, `Atlas`, `Luma`, `Clara`, `Nora`, `Penn`, `Vera`, `Milo`), when messaged with external network egress disabled, then the `.NET` `SimulatedAgentEngine` returns HTTP `200 OK` with a deterministic persona-consistent reply and persists both messages (`L2-040` AC1).
+- [x] Given a `Recents` entry is clicked, then `Chat` opens that conversation with its message history and agent restored and highlights that `Recents` entry (`L2-006` AC1).
+- [x] Given a message exceeding `32,000` characters or containing `<script>alert(1)</script>`, then over-limit returns HTTP `400 Bad Request` with field errors and HTML renders strictly as escaped text (`L2-032` AC1, AC3).
+- [x] Given 500 conversations exist, when `Recents` renders, then paginated/virtualized rendering completes in `<= 100ms` (`L2-036` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J02` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J02` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
