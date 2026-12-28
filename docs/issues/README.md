@@ -66,10 +66,10 @@ Implementation order (20 slices in user-value and dependency order, 5 epic conta
 | [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md) | Epic | J02, J06 | 7 d | None | Open |
 | [007 — Simulated agent chat with Recents sync](007-simulated-agent-chat-and-recents.md) | Slice | J02 | 3 d | #005 | Open |
 | [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md) | Epic | J03, J07–J09 | 10 d | None | Open |
-| [009 — Named dashboards: switch, create, rename, delete, set default](009-named-dashboards-management.md) | Slice | J07 | 2 d | #005 | Open |
-| [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md) | Slice | J08 | 2.5 d | #009 | Open |
+| [009 — Named dashboards: switch, create, rename, delete, set default](009-named-dashboards-management.md) | Slice | J07 | 2 d | #005 | Completed |
+| [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md) | Slice | J08 | 2.5 d | #009 | Completed |
 | [011 — Direct drag-to-reorder and drag-to-resize cards](011-dashboard-drag-reorder-and-resize.md) | Slice | J08 | 1.5 d | #010 | Open |
-| [012 — Ask Tutti Bot, Meetings and Approvals cards](012-ask-tutti-bot-meetings-and-approvals-cards.md) | Slice | J03 | 2 d | #007, #010 | Open |
+| [012 — Ask Tutti Bot, Meetings and Approvals cards](012-ask-tutti-bot-meetings-and-approvals-cards.md) | Slice | J03 | 2 d | #007, #010 | Completed |
 | [013 — Scheduled work card: run, pause and resume](013-scheduled-work-card.md) | Slice | J03 | 1 d | #010 | Open |
 | [014 — Life Stack pulse, Agents, Telemetry and Note cards](014-pulse-agents-telemetry-and-note-cards.md) | Slice | J09 | 1 d | #010 | Open |
 | [015 — Life Stack domains and Wife and Kids family workspaces](015-epic-life-stack-and-family.md) | Epic | J04–J05 | 4.5 d | None | Open |

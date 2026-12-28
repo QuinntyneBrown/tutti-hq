@@ -1,6 +1,6 @@
 # 012 — Ask Tutti Bot, Meetings and Approvals cards
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 2 days · **Depends on:** #007, #010
+**Status:** Completed · **Type:** Slice · **Journey:** J03 · **Effort:** 2 days · **Depends on:** #007, #010
 
 **Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
@@ -34,24 +34,24 @@ The operator launches quick chats from `Ask Tutti Bot`, joins active meetings or
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given the operator types `"Review today's consulting milestones"` in `Ask Tutti Bot` and clicks `Chat`, then `Chat` opens with `Tutti Bot`, creates a conversation with a deterministic simulated reply, prepends to `Recents`, and clears the card input (`L2-015` AC1, `L2-040` AC1).
-- [ ] Given the `Ask Tutti Bot` input is empty, when `Chat` is clicked, then `Chat` launches with `Tutti Bot` and submits `"Give me my morning briefing across consulting and photography."` (`L2-015` AC2).
-- [ ] Given active meeting `"Morning architecture triage"` (`Atlas`, `Vera`, `12:40`), when `Join` is clicked, then `Chat` opens with `Atlas` and submits `"Joining Morning architecture triage — summarize the retry cap decision."` for a deterministic reply (`L2-016` AC1).
-- [ ] Given upcoming meeting `"Release readiness check"` (`Tutti Bot`, `Milo`, `14:00`), when `Brief` is clicked, then the `.NET` API records the brief action and shows toast `"Prepared agenda brief"` (`L2-016` AC2).
-- [ ] Given seeded approvals (`"Merge PR #418 into main"` by `Atlas` and `"Transfer $4,620 to Q4 tax reserve"` by `Penn`), when `Approve` and `Hold` are clicked, then each decision persists via `.NET` API, writes an audit log record, shows confirmation toasts, and renders `"All clear"` with a Forest check icon once zero remain (`L2-016` AC3, `L2-039` AC1).
+- [x] Given the operator types `"Review today's consulting milestones"` in `Ask Tutti Bot` and clicks `Chat`, then `Chat` opens with `Tutti Bot`, creates a conversation with a deterministic simulated reply, prepends to `Recents`, and clears the card input (`L2-015` AC1, `L2-040` AC1).
+- [x] Given the `Ask Tutti Bot` input is empty, when `Chat` is clicked, then `Chat` launches with `Tutti Bot` and submits `"Give me my morning briefing across consulting and photography."` (`L2-015` AC2).
+- [x] Given active meeting `"Morning architecture triage"` (`Atlas`, `Vera`, `12:40`), when `Join` is clicked, then `Chat` opens with `Atlas` and submits `"Joining Morning architecture triage — summarize the retry cap decision."` for a deterministic reply (`L2-016` AC1).
+- [x] Given upcoming meeting `"Release readiness check"` (`Tutti Bot`, `Milo`, `14:00`), when `Brief` is clicked, then the `.NET` API records the brief action and shows toast `"Prepared agenda brief"` (`L2-016` AC2).
+- [x] Given seeded approvals (`"Merge PR #418 into main"` by `Atlas` and `"Transfer $4,620 to Q4 tax reserve"` by `Penn`), when `Approve` and `Hold` are clicked, then each decision persists via `.NET` API, writes an audit log record, shows confirmation toasts, and renders `"All clear"` with a Forest check icon once zero remain (`L2-016` AC3, `L2-039` AC1).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J03` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J03` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
