@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat composer — Tutti HQ design system</title>
+<meta name="description" content="Message bubbles with progressive turn disclosure, quick-starter empty canvas, and a bordered composer with removable working-folder chips.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html" aria-label="Tutti HQ Design System home"><svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Tutti HQ mark">
+  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9.5" fill="var(--color-brand-signal)"/>
+</svg><span>Tutti HQ DS</span></a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Night</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/segmented-control.html">Segmented control</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/chat-composer.html">Chat composer</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/stat-hero.html">Stat / KPI hero</a></li>
+      <li><a href="../components/disclosure-list.html">Disclosure list</a></li>
+      <li><a href="../components/video-card.html">Video card</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/popover.html">Popover</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/brand-mark.html">Brand mark</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback-and-loading.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation-and-page-structure.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs-and-overlays.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/data-tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content-and-tone.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Inputs</p>
+      <h1>Chat composer</h1>
+      <p class="ds-lead">Message bubbles with progressive turn disclosure, quick-starter empty canvas, and a bordered composer with removable working-folder chips.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>.hq-composer / .hq-msg</code></span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don&#x27;t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Drives Tutti HQ's simulated specialist chat workspace: pairs an inverse operator bubble with surface-bordered specialist bubbles, reveals turn context/timestamps and Copy actions on demand, and anchors the stage with a single clean composer supporting file attachments and allowlisted local folders.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="hq-composer" style="width:100%; max-width:34rem;">
+  <div class="hq-composer__chips">
+    <span class="hq-folder-chip"><span>C:\projects\tutti-hq</span><button class="btn btn--ghost btn--icon" type="button" aria-label="Clear folder" style="min-width:1.5rem; min-height:1.5rem; padding:0;">×</button></span>
+  </div>
+  <label class="visually-hidden" for="anatomy-chat-in">Message Atlas</label>
+  <textarea class="hq-composer__textarea" id="anatomy-chat-in" rows="2" placeholder="Message Atlas…" style="min-height:4.5rem;"></textarea>
+  <div class="hq-composer__bar">
+    <div class="cluster"><button class="btn btn--sm" type="button">Files</button><button class="btn btn--sm" type="button">Folder</button></div>
+    <button class="btn btn--primary btn--icon" type="button" aria-label="Send message">↑</button>
+  </div>
+</div>
+          <span class="ds-callout" style="left: 10%; top: 8%;" aria-hidden="true">1</span><span class="ds-callout" style="left: 10%; top: 48%;" aria-hidden="true">2</span><span class="ds-callout" style="left: 10%; top: 90%;" aria-hidden="true">3</span><span class="ds-callout" style="left: 94%; top: 90%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Context chip strip</b><small><code>.hq-composer__chips</code> displaying the active trusted folder (<code>.hq-folder-chip</code>) and attached files.</small></div></li>
+          <li><div><b>Prompt textarea</b><small>Borderless auto-sizing input inside the composer shell; focus highlights the outer composer border.</small></div></li>
+          <li><div><b>Attachment bar</b><small>Quiet <code>Files</code> and <code>Folder</code> triggers aligned left.</small></div></li>
+          <li><div><b>Send trigger</b><small>Circular/square Signal send button aligned right.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--canvas"><div class="stack" style="width:100%;">
+  <div class="hq-chat__messages">
+    <div class="hq-msg hq-msg--user"><div class="hq-msg__bubble">Verify PR #418 dead-letter retry backoff.</div></div>
+    <div class="hq-msg hq-msg--agent"><div class="hq-msg__bubble"><p>Only exponential backoff and dead-letter tagging changed (+148 / −32). All 42 tests pass.</p><div class="hq-screen-bar" style="margin-top:var(--space-2); padding-top:var(--space-2); border-top:var(--border-width-hairline) solid var(--color-border-default);"><span class="mono text-caption text-muted">08:16 · src/queue/retry.ts</span><button class="btn btn--ghost btn--sm" type="button">Copy</button></div></div></div>
+  </div>
+</div></div>
+        <div class="ds-example__caption"><span>Operator inverse bubble paired with a specialist bubble showing progressive turn disclosure.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;form class=&quot;hq-composer&quot; aria-label=&quot;Send message&quot;&gt;
+  &lt;div class=&quot;hq-composer__chips&quot;&gt;&lt;span class=&quot;hq-folder-chip&quot;&gt;C:\projects	utti-hq&lt;/span&gt;&lt;/div&gt;
+  &lt;label class=&quot;visually-hidden&quot; for=&quot;chat-in&quot;&gt;Message Atlas&lt;/label&gt;
+  &lt;textarea class=&quot;hq-composer__textarea&quot; id=&quot;chat-in&quot; rows=&quot;3&quot; placeholder=&quot;Message Atlas…&quot;&gt;&lt;/textarea&gt;
+  &lt;div class=&quot;hq-composer__bar&quot;&gt;…&lt;/div&gt;
+&lt;/form&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="The chat stage caps at 48rem centered width with one composer size across all viewports."><h2><a href="#sizes">Sizes</a></h2><p class="ds-na">The chat stage caps at 48rem centered width with one composer size across all viewports.</p></section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Interactive states are demonstrated statically with <code>data-state</code> alongside native ARIA attributes so every combination can be audited in Paper Light and Night Dark.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">State</th><th scope="col">Default</th><th scope="col">Focused</th><th scope="col">Disabled</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Composer</th><td><div class="hq-composer" style="min-width:12rem; padding:var(--space-2) var(--space-3);"><span class="text-caption text-muted">Message Atlas…</span></div></td><td><div class="hq-composer" data-state="focus" style="min-width:12rem; padding:var(--space-2) var(--space-3);"><span class="text-caption">Ready to send</span></div></td><td><div class="hq-composer" style="min-width:12rem; padding:var(--space-2) var(--space-3); opacity:0.55;"><span class="text-caption text-muted">Reconnecting…</span></div></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="stack stack--sm"><div class="hq-msg hq-msg--user"><div class="hq-msg__bubble">Draft merge note for VP Eng.</div></div><div class="hq-msg hq-msg--agent"><div class="hq-msg__bubble">Caps retry storms at 5 attempts with jittered backoff.</div></div></div></div>
+        <div data-theme="dark"><div class="stack stack--sm"><div class="hq-msg hq-msg--user"><div class="hq-msg__bubble">Draft merge note for VP Eng.</div></div><div class="hq-msg hq-msg--agent"><div class="hq-msg__bubble">Caps retry storms at 5 attempts with jittered backoff.</div></div></div></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul><li>Message bubbles cap at <code>max-width: 88%</code> so operator and specialist turns remain visually distinct on 360px phones.</li><li>Composer action bar wraps cleanly via <code>flex-wrap: wrap</code> if multiple attachment chips are present.</li></ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Operator bubbles use <code>--color-bg-inverse</code> / <code>--color-fg-inverse</code>; specialist bubbles and composer sit on <code>--color-bg-surface</code>; folder chips tint with <code>--color-accent-subtle</code>.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Composer wraps a labelled <code>&lt;textarea&gt;</code>; icon-only Send and Clear-folder controls provide explicit <code>aria-label</code> attributes.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Enter</kbd></td><td>Submits the prompt (with <kbd>Shift</kbd>+<kbd>Enter</kbd> inserting a newline).</td></tr>
+        <tr><td><kbd>Tab</kbd></td><td>Moves cleanly through removable context chips, textarea, Files, Folder, and Send.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Focusing the textarea highlights the full <code>.hq-composer</code> border with <code>--color-accent</code>.</p>
+      <h3>Labelling</h3>
+      <p>Associate a visually hidden <code>&lt;label for="..."&gt;</code> with the prompt textarea naming the active specialist.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>User bubble text on inverse ground</span><span class="ds-pair__ratio" data-contrast="--color-fg-inverse|--color-bg-inverse" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Agent bubble text on surface</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Folder chip text on accent subtle</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-accent-subtle" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Composer focus border transitions over <code>--duration-fast</code> (120ms).</p>
+      <h3>Touch</h3>
+      <p>All chip dismiss buttons, Files/Folder triggers, and Send button meet <code>--target-min</code> (24px+) or <code>--control-height-sm</code> (32px).</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul><li>Empty chat displays the Tutti mark, active specialist name, and three short domain quick-starters — zero marketing paragraphs.</li></ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="hq-folder-chip">C:\projects\tutti-hq</span></div><figcaption>Show the active allowlisted folder directly inside the composer chip bar.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><span class="text-caption text-muted">Folder context enabled</span></div><figcaption>Hide which local directory the agent can read.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="badge badge--success">Context on click</span></div><figcaption>Keep timestamps and file citations inside expandable turn disclosure.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><span class="badge badge--danger">5 badges per bubble</span></div><figcaption>Clutter every message bubble with model, token, and latency tags.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Paper Light</th><th scope="col">Night Dark</th></tr></thead>
+        <tbody><tr><td>Composer & agent surface</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr><tr><td>User bubble ground</td><td><code>--color-bg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-inverse" data-swatch></i><span data-token="--color-bg-inverse"></span></span></td></tr><tr><td>User bubble text</td><td><code>--color-fg-inverse</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-inverse" data-swatch></i><span data-token="--color-fg-inverse"></span></span></td></tr><tr><td>Folder chip ground</td><td><code>--color-accent-subtle</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent-subtle" data-swatch></i><span data-token="--color-accent-subtle"></span></span></td></tr><tr><td>Focus border accent</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr><tr><td>Composer radius</td><td><code>--radius-xl</code></td><td colspan="2"><span data-token="--radius-xl"></span></td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;hq-msg hq-msg--user&quot;&gt;
+  &lt;div class=&quot;hq-msg__bubble&quot;&gt;Draft a 3-bullet merge note.&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead>
+        <tbody><tr><td><code>.hq-chat / .hq-chat__head / .hq-chat__messages</code></td><td>Centered 48rem chat stage, specialist header, and turn stream.</td></tr><tr><td><code>.hq-msg--user / .hq-msg--agent</code></td><td>Right-aligned inverse operator bubble and left-aligned specialist bubble.</td></tr><tr><td><code>.hq-composer / __chips / __textarea / __bar</code></td><td>Bordered prompt composer with folder/file chip tray.</td></tr><tr><td><code>.hq-chat-starter-wrap</code></td><td>Centered empty-thread mark and quick-starter chips.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these synced Tutti HQ mocks:</p>
+      <ul><li><a href="../../mocks/pages/chat/default.html">pages/chat/default — Active Atlas PR #418 conversation</a></li><li><a href="../../mocks/pages/chat/empty.html">pages/chat/empty — Empty chat with TuttiHqMark and 3 quick starters</a></li><li><a href="../../mocks/pages/chat/drag-drop.html">pages/chat/drag-drop — Full-canvas drag-and-drop overlay</a></li><li><a href="../../mocks/dialogs/folder-picker/default.html">dialogs/folder-picker/default — Working folder picker modal</a></li></ul>
+      <p><strong>Drift fixed during extraction:</strong> Unified chip dismiss buttons to <code>--target-min</code> and synchronized <code>.hq-chat</code> starter and composer tokens with Magic Patterns v2.</p>
+    </section>
+    <footer class="ds-footer"><span>Tutti HQ design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-28</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

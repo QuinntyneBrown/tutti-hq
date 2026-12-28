@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video card — Tutti HQ design system</title>
+<meta name="description" content="16:9 dark media stages with format pills, Signal play/pause controls, live playback progress tracks, and expandable chapter lists.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html" aria-label="Tutti HQ Design System home"><svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Tutti HQ mark">
+  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9.5" fill="var(--color-brand-signal)"/>
+</svg><span>Tutti HQ DS</span></a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Night</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/segmented-control.html">Segmented control</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/chat-composer.html">Chat composer</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/stat-hero.html">Stat / KPI hero</a></li>
+      <li><a href="../components/disclosure-list.html">Disclosure list</a></li>
+      <li><a href="../components/video-card.html">Video card</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/popover.html">Popover</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/brand-mark.html">Brand mark</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback-and-loading.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation-and-page-structure.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs-and-overlays.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/data-tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content-and-tone.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Data display</p>
+      <h1>Video card</h1>
+      <p class="ds-lead">16:9 dark media stages with format pills, Signal play/pause controls, live playback progress tracks, and expandable chapter lists.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>.hq-video-card-v2</code></span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don&#x27;t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Powers the Videos gallery across consulting walkthroughs, graded photography reels, and narrated HQ digests. Keeps media surfaces intentionally dark in both Paper Light and Night Dark while adapting card chrome and chapter rows to the active theme.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <article class="hq-video-card-v2" style="width:100%; max-width:26rem;">
+  <div class="hq-video-stage">
+    <div class="hq-video-stage__top"><span class="hq-video-pill">1080p · Captioned</span><span>Today 08:05</span></div>
+    <button class="hq-video-play" type="button" aria-label="Pause walkthrough"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></svg></button>
+    <div>
+      <div class="hq-video-progress" aria-hidden="true"><div class="hq-video-progress__bar" style="width:40%;"></div></div>
+      <div class="hq-video-stage__foot"><span>01:42</span><span>04:18</span></div>
+    </div>
+  </div>
+  <div class="hq-screen-bar" style="padding: var(--space-3) var(--space-4);">
+    <strong class="hq-dueq-row__title truncate">Dead-Letter Queue Cutover Walkthrough</strong>
+    <span class="mono text-caption text-muted">3 chapters</span>
+  </div>
+</article>
+          <span class="ds-callout" style="left: 14%; top: 6%;" aria-hidden="true">1</span><span class="ds-callout" style="left: 58%; top: 36%;" aria-hidden="true">2</span><span class="ds-callout" style="left: 50%; top: 66%;" aria-hidden="true">3</span><span class="ds-callout" style="left: 14%; top: 92%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Format pill & timestamp</b><small>Glass badge on <code>--color-bg-media-pill</code> paired with mono creation time.</small></div></li>
+          <li><div><b>Play / Pause trigger</b><small>44×44px (<code>--target-comfortable</code>) Signal circular button.</small></div></li>
+          <li><div><b>Progress track & timestamps</b><small>4px track on <code>--color-bg-media-track</code> with Signal progress fill.</small></div></li>
+          <li><div><b>Title & chapter disclosure</b><small>Card footer with chapter count; expands into clickable chapter timestamps when playing.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--canvas"><div class="hq-video-grid-v2" style="width:100%;">
+  <article class="hq-video-card-v2">
+    <div class="hq-video-stage">
+      <div class="hq-video-stage__top"><span class="hq-video-pill">4K · Graded</span><span>Yesterday</span></div>
+      <button class="hq-video-play" type="button" aria-label="Play Chen Family Reel"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></button>
+      <div class="hq-video-stage__foot"><span>Photography</span><span>01:12</span></div>
+    </div>
+    <div class="hq-screen-bar" style="padding: var(--space-3) var(--space-4);"><strong class="hq-dueq-row__title truncate">Chen Family Golden-Hour Reel</strong><span class="mono text-caption text-muted">2 chapters</span></div>
+  </article>
+  <article class="hq-video-card-v2">
+    <div class="hq-video-stage">
+      <div class="hq-video-stage__top"><span class="hq-video-pill">1080p · Captioned</span><span>Today 08:05</span></div>
+      <button class="hq-video-play" type="button" aria-label="Pause Cutover Walkthrough"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></svg></button>
+      <div><div class="hq-video-progress" aria-hidden="true"><div class="hq-video-progress__bar" style="width:40%;"></div></div><div class="hq-video-stage__foot"><span>01:42</span><span>04:18</span></div></div>
+    </div>
+    <div class="hq-screen-bar" style="padding: var(--space-3) var(--space-4);"><strong class="hq-dueq-row__title truncate">Dead-Letter Queue Cutover</strong><span class="mono text-caption text-muted">3 chapters</span></div>
+    <div class="hq-video-chapters">
+      <button class="hq-video-chapter" type="button"><span>Retry storm baseline</span><span class="mono text-muted">00:00</span></button>
+      <button class="hq-video-chapter" type="button"><span>Jittered backoff diff</span><span class="mono text-muted">01:42</span></button>
+    </div>
+  </article>
+</div></div>
+        <div class="ds-example__caption"><span>Resting 16:9 media card (left) beside active playback state with progress bar and chapter list (right).</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;article class=&quot;hq-video-card-v2&quot;&gt;
+  &lt;div class=&quot;hq-video-stage&quot;&gt;
+    &lt;div class=&quot;hq-video-stage__top&quot;&gt;&lt;span class=&quot;hq-video-pill&quot;&gt;1080p · Captioned&lt;/span&gt;&lt;span&gt;Today 08:05&lt;/span&gt;&lt;/div&gt;
+    &lt;button class=&quot;hq-video-play&quot; type=&quot;button&quot; aria-label=&quot;Play video&quot;&gt;…&lt;/button&gt;
+    &lt;div class=&quot;hq-video-stage__foot&quot;&gt;&lt;span&gt;Consulting&lt;/span&gt;&lt;span&gt;04:18&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hq-screen-bar&quot; style=&quot;padding: var(--space-3) var(--space-4);&quot;&gt;…&lt;/div&gt;
+&lt;/article&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Video cards enforce a 16:9 aspect ratio inside the 1-to-2-column .hq-video-grid-v2 layout."><h2><a href="#sizes">Sizes</a></h2><p class="ds-na">Video cards enforce a 16:9 aspect ratio inside the 1-to-2-column .hq-video-grid-v2 layout.</p></section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Interactive states are demonstrated statically with <code>data-state</code> alongside native ARIA attributes so every combination can be audited in Paper Light and Night Dark.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Play button</th><td><button class="hq-video-play" type="button" aria-label="Play default" style="margin:0;"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></button></td><td><button class="hq-video-play" type="button" data-state="hover" aria-label="Play hover" style="margin:0;"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></button></td><td><button class="hq-video-play" type="button" data-state="focus" aria-label="Play focus" style="margin:0;"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></button></td></tr>
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><article class="hq-video-card-v2"><div class="hq-video-stage"><div class="hq-video-stage__top"><span class="hq-video-pill">Narrated deck</span><span>Dec 27</span></div><button class="hq-video-play" type="button" aria-label="Play digest"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></button><div class="hq-video-stage__foot"><span>Briefings</span><span>03:05</span></div></div><div class="hq-screen-bar" style="padding: var(--space-3) var(--space-4);"><strong class="hq-dueq-row__title">Weekly HQ Digest</strong><span class="mono text-caption text-muted">2 chapters</span></div></article></div>
+        <div data-theme="dark"><article class="hq-video-card-v2"><div class="hq-video-stage"><div class="hq-video-stage__top"><span class="hq-video-pill">Narrated deck</span><span>Dec 27</span></div><button class="hq-video-play" type="button" aria-label="Play digest"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></button><div class="hq-video-stage__foot"><span>Briefings</span><span>03:05</span></div></div><div class="hq-screen-bar" style="padding: var(--space-3) var(--space-4);"><strong class="hq-dueq-row__title">Weekly HQ Digest</strong><span class="mono text-caption text-muted">2 chapters</span></div></article></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul><li>Stacks into 1 column below <code>576px</code> (<code>36rem</code>) and expands to 2 equal columns from <code>576px</code> upward.</li><li><code>aspect-ratio: 16 / 9</code> preserves consistent video geometry across every viewport.</li></ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Media stage stays dark (<code>--color-bg-media</code> with <code>--color-fg-on-media</code>) in both themes; footer and chapter drawers adapt via <code>--color-bg-surface</code> and <code>--color-border-default</code>.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Play/Pause buttons carry an explicit <code>aria-label</code> naming the video and current action; chapter markers are native <code>&lt;button&gt;</code> controls.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Moves from Play/Pause to each chapter jump button when expanded.</td></tr>
+        <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Toggles playback or seeks to the selected chapter timestamp.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Play button and chapter buttons display the standard 2px <code>--color-focus-ring</code>.</p>
+      <h3>Labelling</h3>
+      <p>Include the video title in the play button's accessible name (e.g. <code>aria-label="Play Chen Family Golden-Hour Reel"</code>).</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Media overlay text on dark stage</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-media|--color-bg-media" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Play icon on accent fill</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Play button scales subtly (<code>1.05</code>) over <code>--duration-fast</code>; disabled under <code>prefers-reduced-motion</code>.</p>
+      <h3>Touch</h3>
+      <p>Play control uses <code>--target-comfortable</code> (44×44px) for effortless touch playback.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul><li>Show format/caption status in the top-left pill (<code>1080p · Captioned</code>, <code>4K · Graded</code>) and duration in <code>MM:SS</code> tabular monospace.</li></ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="mono">01:42 / 04:18</span></div><figcaption>Pair playback progress with exact elapsed and total duration.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><span class="text-caption text-muted">Playing…</span></div><figcaption>Show an indeterminate label with no timestamp.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="badge badge--success">Chapters on play</span></div><figcaption>Expand chapter markers only on the active video card.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><span class="badge badge--danger">All chapters open</span></div><figcaption>Stack chapter lists permanently beneath every card in the grid.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Paper Light</th><th scope="col">Night Dark</th></tr></thead>
+        <tbody><tr><td>Media backdrop</td><td><code>--color-bg-media</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-media" data-swatch></i><span data-token="--color-bg-media"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-media" data-swatch></i><span data-token="--color-bg-media"></span></span></td></tr><tr><td>Media foreground</td><td><code>--color-fg-on-media</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-media" data-swatch></i><span data-token="--color-fg-on-media"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-media" data-swatch></i><span data-token="--color-fg-on-media"></span></span></td></tr><tr><td>Glass pill fill</td><td><code>--color-bg-media-pill</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-media-pill" data-swatch></i><span data-token="--color-bg-media-pill"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-media-pill" data-swatch></i><span data-token="--color-bg-media-pill"></span></span></td></tr><tr><td>Progress track</td><td><code>--color-bg-media-track</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-media-track" data-swatch></i><span data-token="--color-bg-media-track"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-media-track" data-swatch></i><span data-token="--color-bg-media-track"></span></span></td></tr><tr><td>Play button fill</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr><tr><td>Play button size</td><td><code>--target-comfortable</code></td><td colspan="2"><span data-token="--target-comfortable"></span></td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;div class=&quot;hq-video-progress&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;div class=&quot;hq-video-progress__bar&quot; style=&quot;width: 40%;&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead>
+        <tbody><tr><td><code>.hq-video-grid-v2</code></td><td>Responsive 1-to-2-column gallery grid.</td></tr><tr><td><code>.hq-video-card-v2 / .hq-video-stage</code></td><td>16:9 dark media card and stage container.</td></tr><tr><td><code>.hq-video-play / .hq-video-progress</code></td><td>44px Signal play/pause button and progress bar.</td></tr><tr><td><code>.hq-video-chapters / .hq-video-chapter</code></td><td>Expandable chapter jump list below the card title.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these synced Tutti HQ mocks:</p>
+      <ul><li><a href="../../mocks/pages/videos/default.html">pages/videos/default — 4-card Videos gallery</a></li><li><a href="../../mocks/pages/videos/playing.html">pages/videos/playing — Active playback with progress bar and chapters</a></li></ul>
+      <p><strong>Drift fixed during extraction:</strong> Eliminated raw <code>rgba(255, 255, 255, 0.22)</code> progress track literal by promoting <code>--palette-media-track</code> / <code>--color-bg-media-track</code>, snapped <code>.hq-video-pill</code> to <code>--font-size-xs</code>, and switched <code>.hq-video-play</code> from <code>--palette-signal-600</code> to semantic <code>--color-accent</code>.</p>
+    </section>
+    <footer class="ds-footer"><span>Tutti HQ design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-28</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Tutti HQ design system
 
-Extracted from [docs/mocks](../mocks/README.md) (16 screens, 69 mocks synced with Magic Patterns `o23nt8cjBzPcRRCSzVuSa8`) on **2026-12-28**. Open [index.html](index.html) locally in any browser (press `t` to toggle **Paper Light** and **Night Dark**).
+Extracted from [docs/mocks](../mocks/README.md) (23 screens, 102 mocks synced with Magic Patterns `o23nt8cjBzPcRRCSzVuSa8`) on **2026-12-28**. Open [index.html](index.html) locally in any browser (press `t` to toggle **Paper Light** and **Night Dark**).
 
 This design system is the single source of truth for the **Tutti HQ** Angular shared components library and `.NET` workspace UI. Strict MVP scope applies: zero sign-in/authentication surfaces and simulated specialist agent interactions.
 
@@ -21,7 +21,7 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 | [Accessibility](foundations/accessibility.html) | WCAG 2.2 AA commitments across Perceivable, Operable, Understandable, and Robust criteria plus audit procedure. |
 | [Content](foundations/content.html) | Calm operational voice, AGENTS.md UI restraint rules, sentence case, numbers/dates, error formulas, and microcopy. |
 
-## Components (40)
+## Components (44)
 
 | Component | Category | Covers |
 |---|---|---|
@@ -44,6 +44,10 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 | [Breadcrumb](components/breadcrumb.html) | Navigation | Hierarchical location trail for Life Stack domains and Wife and Kids family workspaces. |
 | [Pagination](components/pagination.html) | Navigation | Numbered and prev/next pagination controls for multi-page datasets. |
 | [Skip link](components/skip-link.html) | Navigation | Keyboard-first bypass link jumping straight to the #main landmark. |
+| [Chat composer](components/chat-composer.html) | Inputs | Operator/specialist bubbles, turn disclosure, quick starters, and bordered working-folder composer. |
+| [Stat / KPI hero](components/stat-hero.html) | Data display | Monospace hero metrics, compact weekly rhythm cards, and metric-first Life Stack domain cards. |
+| [Disclosure list](components/disclosure-list.html) | Data display | Filterable, paginated hairline rows with progressive disclosure, 50/50 split bars, checks, and rosters. |
+| [Video card](components/video-card.html) | Data display | 16:9 dark media stages with format pills, Signal play/pause, playback progress bars, and chapters. |
 | [Card](components/card.html) | Containers | Operational dashboard cards (Live/Edit drag & resize), Life Stack domain cards, family cards, and video cards. |
 | [Dialog](components/dialog.html) | Containers | Modal dialogs for dashboard/card actions, folder picker, new specialist agent, and destructive confirmations. |
 | [Popover](components/popover.html) | Containers | Contextual floating surfaces for FAB card templates and local filesystem folder selection. |
@@ -82,8 +86,8 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 ## Tokens
 
 - [`tokens/tokens.css`](tokens/tokens.css) — three-tier CSS custom properties (primitives, semantic Paper Light & Night Dark themes, responsive layout tokens, `prefers-reduced-motion`, `prefers-contrast`, and `forced-colors`).
-- [`tokens/tokens.json`](tokens/tokens.json) — W3C Design Tokens (DTCG) export (306 tokens with Paper Light defaults and Night Dark overrides under `$extensions["com.agent-toolkit"].themes.dark`).
-- [`tokens/contrast-pairs.json`](tokens/contrast-pairs.json) — 75 declared foreground/background pairs verified across Paper Light and Night Dark (144 theme-pair checks).
+- [`tokens/tokens.json`](tokens/tokens.json) — W3C Design Tokens (DTCG) export (315 tokens with Paper Light defaults and Night Dark overrides under `$extensions["com.agent-toolkit"].themes.dark`).
+- [`tokens/contrast-pairs.json`](tokens/contrast-pairs.json) — 78 declared foreground/background pairs verified across Paper Light and Night Dark (150 theme-pair checks).
 - [`assets/components.css`](assets/components.css) — 100% token-driven product stylesheet consumed directly by both `docs/design-system/` and `docs/mocks/`.
 
 ## Drift found in the mocks & resolved during extraction
@@ -100,6 +104,9 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 | `docs/mocks/assets/ui.css` (z-index & motion) | Raw `z-index: 1` / `2` on `.hq-domain-card__link::after` / `.hq-member-chips` and raw `0.8s` / `1.4s` animation durations. | Replaced with `var(--z-raised)` / `calc(var(--z-raised) + 1)` and semantic `--duration-spin` (800ms) / `--duration-shimmer` (1400ms). |
 | `docs/mocks/pages/*` (close the loop) | Mocks originally linked local `docs/mocks/assets/tokens.css` and `ui.css`. | Repointed all 69 mocks and `docs/mocks/index.html` to consume `docs/design-system/tokens/tokens.css` and `docs/design-system/assets/components.css` directly. |
 
+| `docs/mocks/assets/ui.css` (DueQ loan icon & video progress) | Raw color literals `#f49b8d` and `rgba(255, 255, 255, 0.22)` plus direct `--palette-*` references in `.hq-video-play`, `.hq-shop-check`, and `.toast .btn--ghost`. | Promoted `--palette-member-vanessa-light`, `--palette-media-track`, and semantic `--color-loan-fg`, `--color-bg-media-track`, `--color-toast-action`, and `--color-toast-action-hover`; verified all 3 new pairs in `contrast-pairs.json` (150/150). |
+| `docs/mocks/assets/ui.css` (v2 typography, radii & z-index) | Off-grid `0.6875rem` (11px) metadata/pills, `1.375rem` compact hero title, `2.625rem` desktop KPI size, and raw z-indexes `0`/`1`/`2` on `.hq-domain-card-v2`. | Snapped typography to `--font-size-xs`, `--font-size-2xl`, and on-grid `2.5rem`; replaced raw z-indexes with `--z-base` / `--z-raised`; fixed `.hq-dueq-split-bar` class in `vanessa-drawer.html` and resynced `docs/mocks/assets/tokens.css`. |
+
 ## Changelog
 
 | Date | Change |
@@ -108,11 +115,12 @@ This design system is the single source of truth for the **Tutti HQ** Angular sh
 | 2026-12-28 | `tokens/tokens.css`: every `:root` block now also matches `[data-theme="light"]`, so nested Paper Light previews ("Both themes" panels, light token-table swatches, light-only contrast pairs) resolve Paper values while the page is in Night Dark. Before this, they inherited Night values and `foundations/color.html` showed two false live-contrast failures (`--color-fg-on-solid` on `--color-success-solid` / `--color-warning-solid`, 1.77:1 / 1.69:1) in Night Dark. No token values changed; `tokens.json` is identical. |
 | 2026-12-28 | `assets/ds.css`: `.ds-card span` narrowed to `.ds-card > span` so index preview buttons (`Chat`, `Approve`) keep their own label colours instead of the muted caption colour. |
 
+| 2026-12-28 | Re-extracted from all 23 screens / 102 mocks (18 redesigned Magic Patterns screens): added 4 new component pages (`stat-hero`, `disclosure-list`, `video-card`, `chat-composer`) for 44 components / 65 pages total, added semantic `--color-loan-fg`, `--color-bg-media-track`, `--color-toast-action`, and `--color-toast-action-hover` tokens (315 DTCG tokens, 150/150 WCAG 2.2 AA contrast pairs), eliminated all raw colour literals in `assets/components.css`, and synced `tokens.css` & `components.css` across `docs/design-system/`, `frontend/projects/tutti-ui/styles/`, and `docs/mocks/assets/`. |
+
 ## Verification
 
-- `python .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/design-system/tokens/tokens.css` — **144 passed, 0 failed, 0 unresolved** across Paper Light and Night Dark.
-- `python .agents/skills/extracting-design-systems/scripts/tokens_to_json.py docs/design-system/tokens/tokens.css` — exported **306 DTCG tokens** to `tokens/tokens.json`.
-- `python .agents/skills/extracting-design-systems/scripts/check_design_system.py docs/design-system` — **61 pages (40 components, 8 patterns, 12 foundations + index), 0 errors, 0 warnings**.
-- `python .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks` — **16 screens, 69 mocks, 0 errors, 0 warnings** after repointing mocks to the design system stylesheets.
-- Headless Chromium visual & layout audit at **360×800** and **1280×800** in both **Paper Light** and **Night Dark** across `index.html`, `foundations/color.html`, `components/button.html`, `components/card.html`, `components/sidebar-navigation.html`, `components/dialog.html`, and synced mocks (`pages/dashboard/default.html`, `pages/wife-and-kids/default.html`): **0 horizontal overflows, 0 JS console errors, 0 failed live contrast ratios**, and visually reviewed screenshots.
-- Re-audit after the changelog fixes: headless Chromium across **all 61 design-system pages** at **360×800** and **1280×800** in **Paper Light** and **Night Dark** (244 renders) — **0 horizontal page overflows, 0 JS/console errors, 0 failed live contrast ratios**; screenshots of `index.html`, `foundations/color.html`, `components/button.html`, `components/card.html`, `components/dialog.html` and `components/sidebar-navigation.html` reviewed in both themes at both widths.
+- `python3 .agents/skills/extracting-design-systems/scripts/check_contrast.py docs/design-system/tokens/tokens.css` — **150 passed, 0 failed, 0 unresolved** across Paper Light and Night Dark.
+- `python3 .agents/skills/extracting-design-systems/scripts/tokens_to_json.py docs/design-system/tokens/tokens.css` — exported **315 DTCG tokens** to `tokens/tokens.json`.
+- `python3 .agents/skills/extracting-design-systems/scripts/check_design_system.py docs/design-system` — **65 pages (44 components, 8 patterns, 12 foundations + index), 0 errors, 0 warnings**.
+- `python3 .agents/skills/writing-html-mocks/scripts/check_mocks.py docs/mocks` — **23 screens, 102 mocks, 0 errors, 0 warnings** after syncing tokens & component CSS.
+- Headless Chromium visual, contrast & layout audit across **all 65 design-system pages** at **360×800** and **1280×800** in **Paper Light** and **Night Dark** (260 renders) — **0 horizontal page overflows, 0 JS/console errors, 0 failed live contrast ratios**; screenshots of `index.html`, `foundations/color.html`, and new component pages (`stat-hero.html`, `disclosure-list.html`, `video-card.html`, `chat-composer.html`) visually reviewed in both themes and viewports.

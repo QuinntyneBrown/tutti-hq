@@ -105,6 +105,7 @@
 
   /* Family member avatar & dot tints */
   --palette-member-vanessa: #b84a39;
+  --palette-member-vanessa-light: #f49b8d;
   --palette-member-olivia: #3d5a6c;
   --palette-member-makayla: #1e7a56;
 
@@ -113,6 +114,7 @@
   --palette-scrim-dark: rgba(0, 0, 0, 0.65);
   --palette-media-scrim: rgba(14, 13, 18, 0.8);
   --palette-media-pill: rgba(255, 255, 255, 0.16);
+  --palette-media-track: rgba(255, 255, 255, 0.22);
   --palette-guide-light: rgba(22, 21, 26, 0.032);
   --palette-guide-dark: rgba(246, 243, 238, 0.035);
 
@@ -157,6 +159,7 @@
   --color-bg-media: var(--palette-warm-925);
   --color-bg-media-scrim: var(--palette-media-scrim);
   --color-bg-media-pill: var(--palette-media-pill);
+  --color-bg-media-track: var(--palette-media-track);
 
   --color-fg-default: var(--palette-warm-925);
   --color-fg-muted: var(--palette-warm-600);
@@ -210,11 +213,14 @@
   --color-danger-solid-hover: var(--palette-red-700);
   --color-fg-on-danger: var(--palette-white);
 
-  /* Semantic toast icon tints (sit on --color-bg-inverse) */
+  /* Semantic toast icon & action tints (sit on --color-bg-inverse) */
   --color-toast-info-icon: var(--palette-warm-300);
   --color-toast-success-icon: var(--palette-green-300);
   --color-toast-warning-icon: var(--palette-amber-300);
   --color-toast-danger-icon: var(--palette-red-300);
+  --color-toast-action: var(--palette-signal-300);
+  --color-toast-action-hover: var(--palette-signal-200);
+  --color-loan-fg: var(--palette-member-vanessa);
 
   /* Semantic agent & family avatar backgrounds */
   --color-agent-tutti: var(--palette-agent-tutti);
@@ -412,11 +418,14 @@
   --color-danger-solid-hover: var(--palette-red-100);
   --color-fg-on-danger: var(--palette-red-950);
 
-  /* Toast icons sit on --color-bg-inverse (light Paper in dark mode) */
+  /* Toast icons & actions sit on --color-bg-inverse (light Paper in dark mode) */
   --color-toast-info-icon: var(--palette-warm-700);
   --color-toast-success-icon: var(--palette-green-700);
   --color-toast-warning-icon: var(--palette-amber-700);
   --color-toast-danger-icon: var(--palette-red-700);
+  --color-toast-action: var(--palette-signal-700);
+  --color-toast-action-hover: var(--palette-signal-800);
+  --color-loan-fg: var(--palette-member-vanessa-light);
 
   --shadow-color: 0 0 0;
   --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.4);
@@ -484,6 +493,9 @@
     --color-toast-success-icon: var(--palette-green-700);
     --color-toast-warning-icon: var(--palette-amber-700);
     --color-toast-danger-icon: var(--palette-red-700);
+    --color-toast-action: var(--palette-signal-700);
+    --color-toast-action-hover: var(--palette-signal-800);
+    --color-loan-fg: var(--palette-member-vanessa-light);
     --shadow-color: 0 0 0;
     --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 0.4);
     --shadow-2: 0 2px 6px rgb(var(--shadow-color) / 0.45), 0 1px 2px rgb(var(--shadow-color) / 0.3);
