@@ -1,0 +1,13 @@
+/*
+ * @tutti/ui global stylesheet. tokens.css and components.css are byte-identical copies of
+ * docs/design-system/tokens/tokens.css and docs/design-system/assets/components.css
+ * (verified by `npm run check:tokens`). Fonts are self-hosted (CSP: font-src 'self').
+ */
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "./tokens.css";
+@import "./components.css";

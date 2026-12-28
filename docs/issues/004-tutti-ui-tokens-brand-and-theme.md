@@ -1,6 +1,6 @@
 # 004 — @tutti/ui tokens, brand vectors, theme service and core primitives
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #002
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #002
 
 **Epic:** [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md)
 
@@ -39,25 +39,25 @@ Implement the Tutti HQ design system foundations and core reusable UI primitives
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (Vitest + Angular TestBed + `axe-core` for `@tutti/ui`).
 
-- [ ] Given Paper Light mode, when `TuttiHqLockupComponent` renders, then it exposes `role="img"` and `aria-label="tutti hq"` with ink `#16151A` and Signal `#E8432A` (`L2-001` AC1).
-- [ ] Given Night Dark mode, when `TuttiHqLockupComponent` renders, then ink strokes use `#F6F3EE` and Signal `#E8432A` (`L2-001` AC2).
-- [ ] Given `TuttiHqMarkComponent` renders at `16px`, `24px`, `32px`, and `64px` on Paper and Night surfaces, then chamber path, corner pin, and central Signal core all render distinctly (`L2-001` AC3).
-- [ ] Given the operator selects Night Dark mode, when the app reloads, then `data-theme="dark"` applies before first paint without flashing Paper Light (`L2-002` AC1, AC2).
-- [ ] Given monospace metadata and numeric metrics render via `@tutti/ui` tokens, then `JetBrains Mono` with `font-variant-numeric: tabular-nums` is applied (`L2-002` AC3).
-- [ ] Given all core `@tutti/ui` primitives (buttons, inputs, menus, cards, dialogs, popovers, badges, chips, avatars) are audited with `axe-core` in Paper and Night, then zero WCAG 2.2 AA violations or nested interactive controls occur (`L2-038` AC1–AC3, `L2-042` AC3).
+- [x] Given Paper Light mode, when `TuttiHqLockupComponent` renders, then it exposes `role="img"` and `aria-label="tutti hq"` with ink `#16151A` and Signal `#E8432A` (`L2-001` AC1).
+- [x] Given Night Dark mode, when `TuttiHqLockupComponent` renders, then ink strokes use `#F6F3EE` and Signal `#E8432A` (`L2-001` AC2).
+- [x] Given `TuttiHqMarkComponent` renders at `16px`, `24px`, `32px`, and `64px` on Paper and Night surfaces, then chamber path, corner pin, and central Signal core all render distinctly (`L2-001` AC3).
+- [x] Given the operator selects Night Dark mode, when the app reloads, then `data-theme="dark"` applies before first paint without flashing Paper Light (`L2-002` AC1, AC2).
+- [x] Given monospace metadata and numeric metrics render via `@tutti/ui` tokens, then `JetBrains Mono` with `font-variant-numeric: tabular-nums` is applied (`L2-002` AC3).
+- [x] Given all core `@tutti/ui` primitives (buttons, inputs, menus, cards, dialogs, popovers, badges, chips, avatars) are audited with `axe-core` in Paper and Night, then zero WCAG 2.2 AA violations or nested interactive controls occur (`L2-038` AC1–AC3, `L2-042` AC3).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (Logo Sheet and Dashboard tokens)
-- [ ] 4. HTML mocks match the design (tokens and component CSS parity verified against `docs/design-system/`)
-- [ ] 5. Shared Angular components library (`projects/tutti-ui`) updated and exported via `@tutti/ui` public API (single source of truth; zero duplication)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — N/A (existing `L2-001`, `L2-002`, `L2-003`, `L2-038`, `L2-042` verified unchanged)
+- [x] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
+- [x] 3. Magic Patterns design confirmed (Logo Sheet and Dashboard tokens)
+- [x] 4. HTML mocks match the design (tokens and component CSS parity verified against `docs/design-system/`)
+- [x] 5. Shared Angular components library (`projects/tutti-ui`) updated and exported via `@tutti/ui` public API (single source of truth; zero duplication)
+- [x] 6. Detailed design or notes updated — N/A (existing design notes cover all tokens and primitives)
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

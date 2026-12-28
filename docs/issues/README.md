@@ -61,8 +61,8 @@ Implementation order (20 slices in user-value and dependency order, 5 epic conta
 | [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md) | Epic | J01 | 10 d | None | Open |
 | [002 — Scaffold .NET solution and Angular workspace with @tutti/ui library](002-scaffold-dotnet-and-angular-workspaces.md) | Slice | J01 | 1.5 d | None | Open |
 | [003 — Workspace API, Magic Patterns seed, ProblemDetails and audit log](003-workspace-api-seed-and-observability.md) | Slice | J01 | 2.5 d | #002 | Completed |
-| [004 — @tutti/ui tokens, brand vectors, theme service and core primitives](004-tutti-ui-tokens-brand-and-theme.md) | Slice | J01 | 3 d | #002 | Open |
-| [005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame](005-workspace-shell-nav-recents-and-toasts.md) | Slice | J01 | 3 d | #003, #004 | Open |
+| [004 — @tutti/ui tokens, brand vectors, theme service and core primitives](004-tutti-ui-tokens-brand-and-theme.md) | Slice | J01 | 3 d | #002 | Completed |
+| [005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame](005-workspace-shell-nav-recents-and-toasts.md) | Slice | J01 | 3 d | #003, #004 | Completed |
 | [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md) | Epic | J02, J06 | 7 d | None | Open |
 | [007 — Simulated agent chat with Recents sync](007-simulated-agent-chat-and-recents.md) | Slice | J02 | 3 d | #005 | Completed |
 | [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md) | Epic | J03, J07–J09 | 10 d | None | Open |
