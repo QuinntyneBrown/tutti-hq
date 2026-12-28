@@ -7,15 +7,14 @@
 <meta name="mock:kind" content="notification">
 <meta name="mock:screen" content="hq-toast">
 <meta name="mock:state" content="stacked">
-<meta name="mock:requirements" content="L2-007, L2-037, L2-038">
-<meta name="description" content="Three simultaneous toasts stacked in arrival order.">
+<meta name="mock:requirements" content="L2-007, L2-037, L2-038, L2-046">
+<meta name="description" content="Three stacked workspace toasts (info, success with Undo, warning).">
 <link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
 <link rel="stylesheet" href="../../../design-system/assets/components.css">
 <link rel="stylesheet" href="../../assets/mock.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
 
 <div class="hq-app">
   <header class="hq-topbar">
@@ -78,11 +77,11 @@
             </div>
           </div>
           <a class="hq-rail__sublink" href="../../pages/life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="truncate">Photography</span></a>
-          <a class="hq-rail__sublink" href="../../pages/life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="truncate">Software Consulting</span></a>
-          <a class="hq-rail__sublink" href="../../pages/life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="truncate">Health</span></a>
-          <a class="hq-rail__sublink" href="../../pages/life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7c-3.5-2-7 1-7 5.5S8 21 12 20c4 1 7-3 7-7.5S15.5 5 12 7zM12 7c0-2 1.5-3.5 3-4"/></svg><span class="truncate">Nutrition</span></a>
-          <a class="hq-rail__sublink" href="../../pages/life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="truncate">Shopping</span></a>
-          <a class="hq-rail__sublink" href="../../pages/life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h4"/></svg><span class="truncate">Finance and Saving</span></a>
+          <a class="hq-rail__sublink" href="../../pages/software-consulting/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="truncate">Software Consulting</span></a>
+          <a class="hq-rail__sublink" href="../../pages/health/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="truncate">Health</span></a>
+          <a class="hq-rail__sublink" href="../../pages/nutrition/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7c-3.5-2-7 1-7 5.5S8 21 12 20c4 1 7-3 7-7.5S15.5 5 12 7zM12 7c0-2 1.5-3.5 3-4"/></svg><span class="truncate">Nutrition</span></a>
+          <a class="hq-rail__sublink" href="../../pages/shopping/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="truncate">Shopping</span></a>
+          <a class="hq-rail__sublink" href="../../pages/finance-and-saving/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h4"/></svg><span class="truncate">Finance and Saving</span></a>
         </div>
       </div>
 
@@ -95,17 +94,16 @@
       <div class="hq-rail__recents">
         <button class="hq-rail__recents-toggle" type="button" data-collapse-target="rail-recents" data-collapse-label="Recents" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span>Recents</span></button>
         <div class="stack stack--xs hq-rail__recents-list" id="rail-recents" style="margin-top: var(--space-1);">
-          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Overnight brief &amp; today’s priorities</span><span class="hq-rail__recent-time">08:15</span></a>
-          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">PR #418 dead-letter retry backoff</span><span class="hq-rail__recent-time">07:58</span></a>
-          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Chen family gallery delivery &amp; selects</span><span class="hq-rail__recent-time">Yesterday</span></a>
-          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Q4 consulting &amp; photo tax reserve</span><span class="hq-rail__recent-time">Dec 26</span></a>
-          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Weeknight high-protein family dinners</span><span class="hq-rail__recent-time">Dec 25</span></a>
+          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">PR #418 dead-letter retry backoff</span><span class="hq-rail__recent-time">08:18</span></a>
+          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Chen family 65 selects &amp; delivery</span><span class="hq-rail__recent-time">Yesterday</span></a>
+          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Q4 tax reserve calculation ($4,620)</span><span class="hq-rail__recent-time">Dec 26</span></a>
+          <a class="hq-rail__recent-item" href="../../pages/chat/default.html"><span class="truncate">Weeknight high-protein dinners</span><span class="hq-rail__recent-time">Dec 25</span></a>
         </div>
       </div>
     </nav>
 
     <main id="main" class="hq-main">
-      <div class="hq-dash-bar">
+<div class="hq-dash-bar">
   <div class="cluster">
     <div class="hq-segment" role="tablist" aria-label="Named dashboards">
       <a class="hq-segment__item" href="../../pages/dashboard/default.html" role="tab" aria-selected="true" aria-current="page"><svg class="hq-star" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg><span>Daily HQ</span></a>
@@ -115,24 +113,22 @@
     </div>
     <div style="position: relative;">
       <button class="btn btn--ghost btn--icon" type="button" aria-label="Dashboard options" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-      
     </div>
   </div>
   <div class="hq-segment" role="group" aria-label="Dashboard mode">
     <a class="hq-segment__item" href="../../pages/dashboard/default.html" aria-pressed="true">Live</a>
     <a class="hq-segment__item hq-segment__item--accent" href="../../pages/dashboard/edit.html" aria-pressed="false">Edit</a>
   </div>
-</div><h1 class="hq-dash-title">Daily HQ</h1><div class="hq-grid-stage">
+</div>
+<h1 class="hq-dash-title">Daily HQ</h1>
+<div class="hq-grid-stage">
   
   <div class="hq-grid-12">
     <section class="hq-card hq-span-12" aria-label="Ask Tutti Bot">
       <div class="hq-card__head">
-      <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Ask Tutti Bot</h2></div>
-      <div style="position: relative;">
+        <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Ask Tutti Bot</h2></div>
         <button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Ask Tutti Bot menu" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-        
       </div>
-    </div>
       <div class="hq-card__body">
         <form class="form-row">
           <label class="visually-hidden" for="dash-prompt">Ask Tutti Bot</label>
@@ -145,12 +141,11 @@
 
     <section class="hq-card hq-span-7" aria-label="Meetings">
       <div class="hq-card__head">
-      <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Meetings</h2></div>
-      <div style="position: relative;">
-        <button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Meetings menu" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-        
+        <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Meetings</h2></div>
+        <div style="position: relative;">
+          <button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Meetings menu" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
+        </div>
       </div>
-    </div>
       <div class="hq-card__body stack stack--md">
         <div class="hq-meeting hq-meeting--live">
           <div>
@@ -172,12 +167,9 @@
 
     <section class="hq-card hq-span-5" aria-label="Needs your sign-off">
       <div class="hq-card__head">
-      <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Needs your sign-off</h2></div>
-      <div style="position: relative;">
+        <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Needs your sign-off</h2></div>
         <button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Needs your sign-off menu" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-        
       </div>
-    </div>
       <div class="hq-card__body stack stack--md">
         <div class="hq-approval">
           <div class="hq-approval__meta"><strong>Atlas</strong><span class="mono text-muted">PR #418</span></div>
@@ -203,24 +195,21 @@
 
     <section class="hq-card hq-span-7" aria-label="Scheduled work">
       <div class="hq-card__head">
-      <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Scheduled work</h2></div>
-      <div style="position: relative;">
+        <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Scheduled work</h2></div>
         <button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Scheduled work menu" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-        
       </div>
-    </div>
       <div class="hq-card__body hq-sched-list">
         <div class="hq-sched-row">
           <div><div class="hq-sched-row__title">Morning standup brief</div><div class="hq-sched-row__meta"><span>Tutti Bot</span><span class="mono">Weekdays 08:30</span></div></div>
-          <div class="cluster"><button class="btn btn--sm" type="button">Run</button><button class="btn btn--icon" type="button" aria-label="Pause Morning standup brief"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
+          <div class="cluster"><button class="btn btn--sm" type="button">Run</button><button class="btn btn--icon" type="button" aria-label="Pause Morning standup brief"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></svg></button></div>
         </div>
         <div class="hq-sched-row">
           <div><div class="hq-sched-row__title">Dependency &amp; security audit</div><div class="hq-sched-row__meta"><span>Atlas</span><span class="mono">Every 6h</span></div></div>
-          <div class="cluster"><button class="btn btn--sm" type="button">Run</button><button class="btn btn--icon" type="button" aria-label="Pause Dependency and security audit"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
+          <div class="cluster"><button class="btn btn--sm" type="button">Run</button><button class="btn btn--icon" type="button" aria-label="Pause Dependency and security audit"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></svg></button></div>
         </div>
         <div class="hq-sched-row">
           <div><div class="hq-sched-row__title">NAS photo backup verify</div><div class="hq-sched-row__meta"><span>Milo</span><span class="mono">Daily 22:00</span></div></div>
-          <div class="cluster"><button class="btn btn--sm" type="button">Run</button><button class="btn btn--icon" type="button" aria-label="Pause NAS photo backup verify"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
+          <div class="cluster"><button class="btn btn--sm" type="button">Run</button><button class="btn btn--icon" type="button" aria-label="Pause NAS photo backup verify"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></svg></button></div>
         </div>
       </div>
       
@@ -228,19 +217,16 @@
 
     <section class="hq-card hq-span-5" aria-label="Life Stack pulse">
       <div class="hq-card__head">
-      <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Life Stack pulse</h2></div>
-      <div style="position: relative;">
+        <div class="hq-card__title-wrap"><h2 class="hq-card__title truncate">Life Stack pulse</h2></div>
         <button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Life Stack pulse menu" aria-expanded="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-        
       </div>
-    </div>
       <div class="hq-card__body hq-pulse-grid">
-        <a class="hq-pulse-tile" href="../../pages/wife-and-kids/default.html"><div class="hq-pulse-tile__name">Wife and Kids</div><div class="hq-pulse-tile__val truncate">Skating + Sunday brunch</div></a>
-        <a class="hq-pulse-tile" href="../../pages/life-domain/default.html"><div class="hq-pulse-tile__name">Photography</div><div class="hq-pulse-tile__val truncate">3 shoots · 1 gallery due</div></a>
-        <a class="hq-pulse-tile" href="../../pages/life-domain/default.html"><div class="hq-pulse-tile__name">Software Consulting</div><div class="hq-pulse-tile__val truncate">32.5 / 36 hrs</div></a>
-        <a class="hq-pulse-tile" href="../../pages/life-domain/default.html"><div class="hq-pulse-tile__name">Health</div><div class="hq-pulse-tile__val truncate">4 / 5 sessions</div></a>
-        <a class="hq-pulse-tile" href="../../pages/life-domain/default.html"><div class="hq-pulse-tile__name">Nutrition</div><div class="hq-pulse-tile__val truncate">165g protein · 2.4L water</div></a>
-        <a class="hq-pulse-tile" href="../../pages/life-domain/default.html"><div class="hq-pulse-tile__name">Shopping</div><div class="hq-pulse-tile__val truncate">7 items · 2 stores</div></a>
+        <a class="hq-pulse-tile" href="../../pages/wife-and-kids/default.html"><div class="hq-pulse-tile__name">Wife and Kids</div><div class="hq-pulse-tile__val truncate">$528.00 · 4 weekly lessons</div></a>
+        <a class="hq-pulse-tile" href="../../pages/life-domain/default.html"><div class="hq-pulse-tile__name">Photography</div><div class="hq-pulse-tile__val truncate">$3,850.00 · Chen due Wed</div></a>
+        <a class="hq-pulse-tile" href="../../pages/software-consulting/default.html"><div class="hq-pulse-tile__name">Software Consulting</div><div class="hq-pulse-tile__val truncate">32.5 / 36h · $6,500 unbilled</div></a>
+        <a class="hq-pulse-tile" href="../../pages/health/default.html"><div class="hq-pulse-tile__name">Health</div><div class="hq-pulse-tile__val truncate">4 / 5 · 195m Zone 2</div></a>
+        <a class="hq-pulse-tile" href="../../pages/nutrition/default.html"><div class="hq-pulse-tile__name">Nutrition</div><div class="hq-pulse-tile__val truncate">165 / 185g · 2.5L water</div></a>
+        <a class="hq-pulse-tile" href="../../pages/shopping/default.html"><div class="hq-pulse-tile__name">Shopping</div><div class="hq-pulse-tile__val truncate">7 items · 3 stores</div></a>
       </div>
       
     </section>
@@ -250,25 +236,28 @@
   </div>
 </div>
 
-
-<div class="hq-fab-wrap">
-  
-  <button class="hq-fab" type="button" aria-label="Add card" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-</div>
-<div class="toast-region" role="status" aria-live="polite"><div class="toast toast--success">
-    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-    <div class="toast__body"><div class="toast__title">Approved PR #418</div><div class="toast__text">Atlas is merging into main.</div></div>
-    <button class="close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div><div class="toast toast--info">
+<div class="hq-fab-wrap"><button class="hq-fab" type="button" aria-label="Add card" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="toast-region" role="status" aria-live="polite">
+  <div class="toast toast--info">
     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
-    <div class="toast__body"><div class="toast__title">Default dashboard updated</div><div class="toast__text">Daily HQ is set as your home dashboard.</div></div>
+    <div class="toast__body"><div class="toast__title">Saved “Evergreen Brick Works”</div><div class="toast__text">Added to Saturday family outings.</div></div>
+    
     <button class="close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div><div class="toast toast--warning">
-    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-    <div class="toast__body"><div class="toast__title">NAS photo backup pending</div><div class="toast__text">Drive reconnects at 22:00.</div></div>
+  </div>
+  <div class="toast toast--success">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+    <div class="toast__body"><div class="toast__title">Logged +$42.00 Gymnastics debit</div><div class="toast__text">Bi-weekly auto-debit applied to Vanessa’s ledger.</div></div>
+    <button class="btn btn--ghost btn--sm" type="button">Undo</button>
     <button class="close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div></div>
-
+  </div>
+  <div class="toast toast--warning">
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>
+    <div class="toast__body"><div class="toast__title">Q4 tax reserve due in 3 days</div><div class="toast__text">$4,620.00 transfer scheduled for Dec 31.</div></div>
+    
+    <button class="close" type="button" aria-label="Dismiss"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+</div>
+<p class="mock-note" style="bottom: 9rem; right: 1.5rem;">Auto-dismisses after 3.2 s; pauses on hover or keyboard focus.</p>
 
 <nav class="mock-bar" aria-label="Mock navigation">
   <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>

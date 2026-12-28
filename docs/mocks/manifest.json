@@ -1,9 +1,23 @@
 {
   "project": "Tutti HQ",
   "required_states": {
-    "page": ["default", "loading", "empty", "error"],
-    "dialog": ["default", "busy", "invalid"],
-    "notification": ["info", "success", "warning", "danger"]
+    "page": [
+      "default",
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dialog": [
+      "default",
+      "busy",
+      "invalid"
+    ],
+    "notification": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+    ]
   },
   "screens": [
     {
@@ -12,11 +26,31 @@
       "title": "Dashboard",
       "route": "/dashboard",
       "requirements": [
-        "L2-001", "L2-002", "L2-003", "L2-004", "L2-005", "L2-006",
-        "L2-008", "L2-011", "L2-014", "L2-015", "L2-016", "L2-017",
-        "L2-030", "L2-037", "L2-038", "L2-043"
+        "L2-001",
+        "L2-002",
+        "L2-003",
+        "L2-004",
+        "L2-005",
+        "L2-006",
+        "L2-008",
+        "L2-011",
+        "L2-014",
+        "L2-015",
+        "L2-016",
+        "L2-017",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-043",
+        "L2-046"
       ],
-      "states": ["default", "edit", "loading", "empty", "error"],
+      "states": [
+        "default",
+        "edit",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
@@ -25,10 +59,24 @@
       "title": "Life Stack",
       "route": "/life-stack",
       "requirements": [
-        "L2-001", "L2-002", "L2-004", "L2-005", "L2-018", "L2-020",
-        "L2-030", "L2-037", "L2-038", "L2-043"
+        "L2-001",
+        "L2-002",
+        "L2-004",
+        "L2-005",
+        "L2-018",
+        "L2-020",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-043",
+        "L2-046"
       ],
-      "states": ["default", "loading", "empty", "error"],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
@@ -37,9 +85,22 @@
       "title": "Wife and Kids",
       "route": "/life-stack/wife-and-kids",
       "requirements": [
-        "L2-004", "L2-005", "L2-019", "L2-020", "L2-030", "L2-037", "L2-038", "L2-040"
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-020",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-040",
+        "L2-046"
       ],
-      "states": ["default", "loading", "empty", "error"],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
@@ -48,20 +109,160 @@
       "title": "Family member",
       "route": "/life-stack/wife-and-kids/:member",
       "requirements": [
-        "L2-004", "L2-005", "L2-020", "L2-021", "L2-030", "L2-037", "L2-038", "L2-040"
+        "L2-004",
+        "L2-005",
+        "L2-020",
+        "L2-021",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-044",
+        "L2-045",
+        "L2-046"
       ],
-      "states": ["default", "olivia", "makayla", "loading", "empty", "error"],
+      "states": [
+        "default",
+        "vanessa-drawer",
+        "olivia",
+        "makayla",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
       "id": "life-domain",
       "kind": "page",
-      "title": "Life Stack domain",
+      "title": "Photography",
       "route": "/life-stack/photography",
       "requirements": [
-        "L2-004", "L2-005", "L2-019", "L2-030", "L2-037", "L2-038", "L2-040"
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-040",
+        "L2-046"
       ],
-      "states": ["default", "loading", "empty", "error"],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "software-consulting",
+      "kind": "page",
+      "title": "Software Consulting",
+      "route": "/life-stack/software-consulting",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "health",
+      "kind": "page",
+      "title": "Health",
+      "route": "/life-stack/health",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "nutrition",
+      "kind": "page",
+      "title": "Nutrition",
+      "route": "/life-stack/nutrition",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "shopping",
+      "kind": "page",
+      "title": "Shopping",
+      "route": "/life-stack/shopping",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "no-results"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "finance-and-saving",
+      "kind": "page",
+      "title": "Finance and Saving",
+      "route": "/life-stack/finance-and-saving",
+      "requirements": [
+        "L2-004",
+        "L2-005",
+        "L2-019",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
@@ -70,10 +271,27 @@
       "title": "Chat",
       "route": "/chat",
       "requirements": [
-        "L2-001", "L2-004", "L2-005", "L2-006", "L2-022", "L2-023",
-        "L2-024", "L2-030", "L2-032", "L2-037", "L2-038", "L2-040"
+        "L2-001",
+        "L2-004",
+        "L2-005",
+        "L2-006",
+        "L2-022",
+        "L2-023",
+        "L2-024",
+        "L2-030",
+        "L2-032",
+        "L2-037",
+        "L2-038",
+        "L2-040",
+        "L2-046"
       ],
-      "states": ["default", "empty", "loading", "error", "drag-drop"],
+      "states": [
+        "default",
+        "empty",
+        "loading",
+        "error",
+        "drag-drop"
+      ],
       "not_applicable": {}
     },
     {
@@ -82,9 +300,23 @@
       "title": "Documents",
       "route": "/documents",
       "requirements": [
-        "L2-004", "L2-005", "L2-027", "L2-030", "L2-036", "L2-037", "L2-038"
+        "L2-004",
+        "L2-005",
+        "L2-027",
+        "L2-030",
+        "L2-036",
+        "L2-037",
+        "L2-038",
+        "L2-046"
       ],
-      "states": ["default", "loading", "empty", "error", "no-results"],
+      "states": [
+        "default",
+        "expanded",
+        "loading",
+        "empty",
+        "error",
+        "no-results"
+      ],
       "not_applicable": {}
     },
     {
@@ -93,9 +325,21 @@
       "title": "Videos",
       "route": "/videos",
       "requirements": [
-        "L2-004", "L2-005", "L2-028", "L2-030", "L2-037", "L2-038"
+        "L2-004",
+        "L2-005",
+        "L2-028",
+        "L2-030",
+        "L2-037",
+        "L2-038",
+        "L2-046"
       ],
-      "states": ["default", "loading", "empty", "error"],
+      "states": [
+        "default",
+        "playing",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
@@ -104,12 +348,27 @@
       "title": "Settings",
       "route": "/settings",
       "requirements": [
-        "L2-002", "L2-004", "L2-005", "L2-029", "L2-030", "L2-032",
-        "L2-033", "L2-037", "L2-038"
+        "L2-002",
+        "L2-004",
+        "L2-005",
+        "L2-029",
+        "L2-030",
+        "L2-032",
+        "L2-033",
+        "L2-037",
+        "L2-038",
+        "L2-046"
       ],
-      "states": ["default", "loading", "error", "invalid", "submitting", "success"],
+      "states": [
+        "default",
+        "loading",
+        "error",
+        "invalid",
+        "submitting",
+        "success"
+      ],
       "not_applicable": {
-        "empty": "Settings always has appearance and default workspace preferences."
+        "empty": "Settings always renders appearance and default trusted-folder preferences."
       }
     },
     {
@@ -118,10 +377,51 @@
       "title": "Agents",
       "route": "/agents",
       "requirements": [
-        "L2-004", "L2-005", "L2-025", "L2-026", "L2-030", "L2-036",
-        "L2-037", "L2-038", "L2-040"
+        "L2-004",
+        "L2-005",
+        "L2-025",
+        "L2-026",
+        "L2-030",
+        "L2-036",
+        "L2-037",
+        "L2-038",
+        "L2-040",
+        "L2-046"
       ],
-      "states": ["default", "loading", "empty", "error", "no-results"],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "no-results"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "system-ui",
+      "kind": "page",
+      "title": "Dialogs, Messages & Toasts",
+      "route": "/system-ui",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-003",
+        "L2-007",
+        "L2-030",
+        "L2-032",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "dialogs",
+        "messages",
+        "toasts",
+        "loading",
+        "empty",
+        "error"
+      ],
       "not_applicable": {}
     },
     {
@@ -129,10 +429,19 @@
       "kind": "dialog",
       "title": "Add card (FAB menu)",
       "opens_from": "dashboard",
-      "requirements": ["L2-003", "L2-012", "L2-037", "L2-038"],
-      "states": ["default", "busy"],
+      "requirements": [
+        "L2-003",
+        "L2-012",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "busy"
+      ],
       "not_applicable": {
-        "invalid": "The add-card menu picks from preset card types and has no text input."
+        "invalid": "The add-card menu picks from preset card templates and has no text input."
       }
     },
     {
@@ -140,8 +449,22 @@
       "kind": "dialog",
       "title": "Dashboard actions",
       "opens_from": "dashboard",
-      "requirements": ["L2-003", "L2-008", "L2-009", "L2-010", "L2-032", "L2-037", "L2-038"],
-      "states": ["default", "busy", "invalid", "confirm"],
+      "requirements": [
+        "L2-003",
+        "L2-008",
+        "L2-009",
+        "L2-010",
+        "L2-032",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "confirm"
+      ],
       "not_applicable": {}
     },
     {
@@ -149,8 +472,20 @@
       "kind": "dialog",
       "title": "Card actions",
       "opens_from": "dashboard",
-      "requirements": ["L2-003", "L2-013", "L2-032", "L2-037", "L2-038"],
-      "states": ["default", "busy", "invalid", "confirm"],
+      "requirements": [
+        "L2-003",
+        "L2-013",
+        "L2-032",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "invalid",
+        "confirm"
+      ],
       "not_applicable": {}
     },
     {
@@ -158,8 +493,20 @@
       "kind": "dialog",
       "title": "Add filesystem folder",
       "opens_from": "chat",
-      "requirements": ["L2-024", "L2-029", "L2-032", "L2-033", "L2-037", "L2-038"],
-      "states": ["default", "busy", "invalid"],
+      "requirements": [
+        "L2-024",
+        "L2-029",
+        "L2-032",
+        "L2-033",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "invalid"
+      ],
       "not_applicable": {}
     },
     {
@@ -167,17 +514,60 @@
       "kind": "dialog",
       "title": "New specialist agent",
       "opens_from": "agents",
-      "requirements": ["L2-026", "L2-032", "L2-037", "L2-038", "L2-040"],
-      "states": ["default", "busy", "invalid"],
+      "requirements": [
+        "L2-026",
+        "L2-032",
+        "L2-037",
+        "L2-038",
+        "L2-040",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "busy",
+        "invalid"
+      ],
       "not_applicable": {}
+    },
+    {
+      "id": "confirm-delete",
+      "kind": "dialog",
+      "title": "Confirm delete",
+      "opens_from": "family-member",
+      "requirements": [
+        "L2-003",
+        "L2-032",
+        "L2-037",
+        "L2-038",
+        "L2-044",
+        "L2-046"
+      ],
+      "states": [
+        "default",
+        "busy"
+      ],
+      "not_applicable": {
+        "invalid": "Delete confirmation has no editable fields; only Cancel or Delete."
+      }
     },
     {
       "id": "hq-toast",
       "kind": "notification",
       "title": "Workspace toast",
       "opens_from": "dashboard",
-      "requirements": ["L2-007", "L2-037", "L2-038"],
-      "states": ["info", "success", "warning", "danger", "stacked"],
+      "requirements": [
+        "L2-007",
+        "L2-037",
+        "L2-038",
+        "L2-046"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "stacked"
+      ],
       "not_applicable": {}
     }
   ]

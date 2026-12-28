@@ -54,7 +54,7 @@ Every epic and slice enforces the non-negotiable project rules:
 
 ## Backlog
 
-Implementation order (20 slices in user-value and dependency order, 5 epic containers excluded) is recorded in [implementation-plan.md](implementation-plan.md).
+Implementation order (23 slices in user-value and dependency order, 5 epic containers excluded) is recorded in [implementation-plan.md](implementation-plan.md).
 
 | Issue | Type | Journey | Effort | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -85,3 +85,4 @@ Implementation order (20 slices in user-value and dependency order, 5 epic conta
 | [025 — Responsive, accessibility and performance acceptance audit](025-responsive-accessibility-and-performance-audit.md) | Slice | n/a | 1.5 d | #011, #012, #013, #014, #017, #019, #021, #022, #023, #024 | Completed |
 | [026 — Remove dedicated agent and chat UI from Life Stack](026-remove-dedicated-agent-chat-from-life-stack.md) | Slice | J04–J05 | 1 d | #016, #017 | Completed |
 | [027 — Implement Vanessa Brown DueQ Ledger and Family Outings](027-vanessa-brown-dueq-ledger-and-family-outings.md) | Slice | J05 | 2.5 d | #017, #026 | Completed |
+| [028 — Rebuild HTML mocks from new Magic Patterns designs](028-rebuild-html-mocks-from-new-magic-patterns-designs.md) | Slice | J01 | 2 d | #027 | Completed |

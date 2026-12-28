@@ -7,8 +7,8 @@
 <meta name="mock:kind" content="page">
 <meta name="mock:screen" content="chat">
 <meta name="mock:state" content="drag-drop">
-<meta name="mock:requirements" content="L2-001, L2-004, L2-005, L2-006, L2-022, L2-023, L2-024, L2-030, L2-032, L2-037, L2-038, L2-040">
-<meta name="description" content="Active full-canvas drag-and-drop overlay when dragging files onto Chat.">
+<meta name="mock:requirements" content="L2-001, L2-004, L2-005, L2-006, L2-022, L2-023, L2-024, L2-030, L2-032, L2-037, L2-038, L2-040, L2-046">
+<meta name="description" content="Full-canvas drag-and-drop file attachment overlay over Chat.">
 <link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
 <link rel="stylesheet" href="../../../design-system/assets/components.css">
 <link rel="stylesheet" href="../../assets/mock.css">
@@ -16,7 +16,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-
+<div inert aria-hidden="true">
 <div class="hq-app">
   <header class="hq-topbar">
     <div class="hq-topbar__left">
@@ -78,11 +78,11 @@
             </div>
           </div>
           <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="truncate">Photography</span></a>
-          <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="truncate">Software Consulting</span></a>
-          <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="truncate">Health</span></a>
-          <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7c-3.5-2-7 1-7 5.5S8 21 12 20c4 1 7-3 7-7.5S15.5 5 12 7zM12 7c0-2 1.5-3.5 3-4"/></svg><span class="truncate">Nutrition</span></a>
-          <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="truncate">Shopping</span></a>
-          <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h4"/></svg><span class="truncate">Finance and Saving</span></a>
+          <a class="hq-rail__sublink" href="../software-consulting/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="truncate">Software Consulting</span></a>
+          <a class="hq-rail__sublink" href="../health/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="truncate">Health</span></a>
+          <a class="hq-rail__sublink" href="../nutrition/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7c-3.5-2-7 1-7 5.5S8 21 12 20c4 1 7-3 7-7.5S15.5 5 12 7zM12 7c0-2 1.5-3.5 3-4"/></svg><span class="truncate">Nutrition</span></a>
+          <a class="hq-rail__sublink" href="../shopping/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="truncate">Shopping</span></a>
+          <a class="hq-rail__sublink" href="../finance-and-saving/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h4"/></svg><span class="truncate">Finance and Saving</span></a>
         </div>
       </div>
 
@@ -95,83 +95,83 @@
       <div class="hq-rail__recents">
         <button class="hq-rail__recents-toggle" type="button" data-collapse-target="rail-recents" data-collapse-label="Recents" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span>Recents</span></button>
         <div class="stack stack--xs hq-rail__recents-list" id="rail-recents" style="margin-top: var(--space-1);">
-          <a class="hq-rail__recent-item" href="../chat/default.html" aria-current="page"><span class="truncate">Overnight brief &amp; today’s priorities</span><span class="hq-rail__recent-time">08:15</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">PR #418 dead-letter retry backoff</span><span class="hq-rail__recent-time">07:58</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Chen family gallery delivery &amp; selects</span><span class="hq-rail__recent-time">Yesterday</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Q4 consulting &amp; photo tax reserve</span><span class="hq-rail__recent-time">Dec 26</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Weeknight high-protein family dinners</span><span class="hq-rail__recent-time">Dec 25</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">PR #418 dead-letter retry backoff</span><span class="hq-rail__recent-time">08:18</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Chen family 65 selects &amp; delivery</span><span class="hq-rail__recent-time">Yesterday</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Q4 tax reserve calculation ($4,620)</span><span class="hq-rail__recent-time">Dec 26</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Weeknight high-protein dinners</span><span class="hq-rail__recent-time">Dec 25</span></a>
         </div>
       </div>
     </nav>
 
     <main id="main" class="hq-main">
-      <div class="hq-chat"><div class="hq-chat__head">
-  <div class="cluster">
-    <span class="hq-agent-avatar hq-agent-avatar--tutti" aria-hidden="true"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
-  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="#F6F3EE" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="51.75" cy="51.75" r="6.25" fill="#F6F3EE"/>
-  <circle cx="32" cy="32" r="9.5" fill="#FFFFFF"/>
-</svg></span>
-    <div>
-      <select class="hq-agent-select" aria-label="Choose agent">
-        <option value="tutti-bot" selected>Tutti Bot — Chief Coordinator</option>
-        <option value="atlas">Atlas — Principal Software Architect</option>
-        <option value="luma">Luma — Photography Producer</option>
-        <option value="clara">Clara — Family &amp; Household Coordinator</option>
-        <option value="nora">Nora — Health &amp; Nutrition Coach</option>
-        <option value="penn">Penn — Finance &amp; Tax Analyst</option>
-        <option value="vera">Vera — Research &amp; Strategy Lead</option>
-        <option value="milo">Milo — Ops &amp; Automation Engineer</option>
+<div class="hq-chat">
+  <h1 class="visually-hidden">Chat — Atlas</h1>
+  <div class="hq-chat__head">
+    <div class="hq-agent-inline">
+      <span class="hq-agent-avatar hq-agent-avatar--atlas" aria-hidden="true">AT</span>
+      <label class="visually-hidden" for="chat-agent">Active specialist agent</label>
+      <select class="hq-agent-select" id="chat-agent">
+        <option selected>Atlas · Principal Software Architect</option>
+        <option>Tutti Bot · Chief Coordinator</option>
+        <option>Luma · Photography Producer</option>
+        <option>Clara · Family &amp; Household Coordinator</option>
+        <option>Nora · Health &amp; Nutrition Coach</option>
+        <option>Penn · Finance &amp; Tax Analyst</option>
       </select>
-      <h1 class="hq-chat__conv-title">Overnight brief &amp; today’s priorities</h1>
+    </div>
+    <button class="btn btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New chat</span></button>
+  </div>
+  <div class="hq-chat__messages">
+    <div class="hq-msg hq-msg--user">
+      <div class="hq-msg__bubble">Verify PR #418 dead-letter retry backoff and check if anything touches the scheduler runner.</div>
+    </div>
+    <div class="hq-msg hq-msg--agent">
+      <div class="hq-msg__bubble">
+        <p>Only exponential backoff and dead-letter tagging changed (+148 / −32 across 3 files). Scheduler queue topology is untouched and all 42 tests pass.</p>
+        <div class="hq-screen-bar" style="margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--border-width-hairline) solid var(--color-border-default);">
+          <span class="mono text-caption text-muted">08:16 · src/queue/retry.ts · 42/42 passing</span>
+          <button class="btn btn--ghost btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="hq-msg hq-msg--user">
+      <div class="hq-msg__bubble">Draft a 3-bullet merge note for Northstar VP Eng.</div>
+    </div>
+    <div class="hq-msg hq-msg--agent">
+      <div class="hq-msg__bubble">• Caps retry storms at 5 attempts with jittered backoff (250ms → 16s).<br>• Routes poisoned payloads to <code class="mono">dlq.orders.v2</code> with correlation IDs intact.<br>• Zero schema or scheduler changes; ready for production cutover.</div>
     </div>
   </div>
-  <a class="btn btn--sm" href="empty.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New chat</span></a>
-</div><div class="hq-chat__messages">
-  <div class="hq-msg hq-msg--agent">
-    <div class="hq-msg__meta"><strong>Tutti Bot</strong><span class="mono">08:15</span></div>
-    <div class="hq-msg__bubble">Good morning — 3 scheduled jobs finished overnight with zero errors. Atlas has PR #418 ready to merge, and Luma drafted the Chen gallery delivery email.</div>
-  </div>
-  <div class="hq-msg hq-msg--user">
-    <div class="hq-msg__bubble">
-      <div class="mono" style="opacity: 0.8; margin-bottom: var(--space-1);">C:\projects\tutti-hq</div>
-      Summarize the PR #418 diff and check if anything touches the scheduler queue.
+  <form class="hq-composer" aria-label="Send message">
+    <div class="hq-composer__chips">
+      <span class="hq-folder-chip">
+        <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="truncate">C:\projects\tutti-hq</span>
+        <button class="btn btn--ghost btn--icon" type="button" aria-label="Clear working folder" style="min-width:1.25rem; min-height:1.25rem; padding:0;"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </span>
     </div>
-    <div class="hq-msg__meta"><span class="mono">08:18</span></div>
-  </div>
-  <div class="hq-msg hq-msg--agent">
-    <div class="hq-msg__meta"><strong>Tutti Bot</strong><span class="mono">08:18</span></div>
-    <div class="hq-msg__bubble">Checked <code>src/queue/retry.ts</code> and <code>src/scheduler/runner.ts</code>. Only exponential backoff and dead-letter tagging changed (+148 / −32). All 42 tests pass cleanly.</div>
-  </div>
-</div><form class="hq-composer">
-  <div class="hq-composer__chips">
-    <span class="hq-folder-chip"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>C:\projects\tutti-hq</span><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove working folder" style="width:1.25rem;min-height:1.25rem;"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
-    <span class="hq-file-chip"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>retry-trace.log</span><span class="mono text-muted">18.4 KB</span><button class="btn btn--ghost btn--icon" type="button" aria-label="Remove retry-trace.log" style="width:1.25rem;min-height:1.25rem;"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>
-  </div>
-  <label class="visually-hidden" for="chat-input">Message Tutti Bot</label>
-  <textarea class="hq-composer__textarea" id="chat-input" rows="5" placeholder="Message Tutti Bot… Drop files here or attach a folder to run in."></textarea>
-  <div class="hq-composer__bar">
-    <div class="cluster">
-      <button class="btn btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.6 5.6l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><span>Attach files</span></button>
-      <a class="btn btn--sm" href="../../dialogs/folder-picker/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Add folder</span></a>
-      <span class="text-caption text-muted">Drag &amp; drop files anywhere · ⌘↵ to send</span>
+    <label class="visually-hidden" for="chat-prompt">Message Atlas</label>
+    <textarea class="hq-composer__textarea" id="chat-prompt" rows="3" placeholder="Message Atlas…"></textarea>
+    <div class="hq-composer__bar">
+      <div class="cluster">
+        <button class="btn btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.6 5.6l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg><span>Files</span></button>
+        <button class="btn btn--sm" type="button"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Folder</span></button>
+      </div>
+      <button class="btn btn--primary btn--icon" type="submit" aria-label="Send message"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
-    <button class="btn btn--primary" type="submit"><span>Send</span><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-  </div>
-</form></div>
+  </form>
+</div>
     </main>
   </div>
 </div>
-
+</div>
 
 <div class="hq-dropzone" role="region" aria-label="Drop files to attach">
-  <div class="hq-dropzone__box">
-    <span style="color: var(--color-brand-signal);"><svg class="icon icon--lg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
-    <h2>Drop files to attach</h2>
-    <p class="text-sm text-muted">Documents, code, screenshots, or spreadsheets attach directly to your prompt.</p>
+  <div class="hq-dropzone__box" data-state="dragging">
+    <span class="hq-domain-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span>
+    <div class="hq-page-state-card__title">Drop files to attach</div>
+    <div class="hq-page-state-card__detail">PDF, Markdown, code, and images up to 25 MB.</div>
   </div>
 </div>
-<p class="mock-note" style="top: 5rem; right: 1.5rem;">Triggered on window dragover; dropping files appends attachment chips to the composer.</p>
 
 <nav class="mock-bar" aria-label="Mock navigation">
   <a class="mock-bar__home" href="../../index.html" aria-label="All mocks">⌂</a>
