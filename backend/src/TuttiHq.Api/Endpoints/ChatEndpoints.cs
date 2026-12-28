@@ -16,6 +16,8 @@ public static class ChatEndpoints
             service.CreateAsync(body, ct));
         app.MapPost("/api/conversations/{id}/messages", (string id, AppendMessageRequest? body, ConversationService service, CancellationToken ct) =>
             service.AppendAsync(id, body, ct));
+        app.MapPost("/api/conversations/{id}/messages/{messageId}/retry", (string id, string messageId, ConversationService service, CancellationToken ct) =>
+            service.RetryAsync(id, messageId, ct));
         app.MapPost("/api/uploads", (HttpRequest request, UploadService service, CancellationToken ct) =>
             service.UploadAsync(request, ct));
         app.MapPost("/api/folders/validate", ValidateFolder);

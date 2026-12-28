@@ -64,8 +64,8 @@ public sealed class WorkspaceApiAndObservabilityTests
             Assert.Contains(expected, initials);
         }
 
-        Assert.Equal(5, snapshot.Conversations.Count);
-        Assert.Equal(5, snapshot.ConversationTotal);
+        Assert.Equal(4, snapshot.Conversations.Count);
+        Assert.Equal(4, snapshot.ConversationTotal);
         Assert.Equal(5, snapshot.Documents.Count);
         Assert.Equal(4, snapshot.Videos.Count);
 

@@ -144,4 +144,26 @@ public sealed class SimulatedChatAndRecentsTests
         Assert.True(page.Total >= 500);
         Assert.True(sw.ElapsedMilliseconds <= 150, $"Expected <= 150ms, actual {sw.ElapsedMilliseconds}ms");
     }
+
+    [Fact]
+    public async Task Retry_regenerates_agent_reply_deterministically_and_returns_404_for_missing_message()
+    {
+        // Traces to: L2-022, L2-040
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        var create = await client.PostAsJsonAsync("/api/conversations", new { agentId = "atlas", text = "Summarize PR #418 diff" });
+        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
+        var conv = await create.Content.ReadFromJsonAsync<ConversationDto>();
+        var agentMsg = conv!.Messages[1];
+
+        var retry = await client.PostAsync($"/api/conversations/{conv.Id}/messages/{agentMsg.Id}/retry", null);
+        Assert.Equal(HttpStatusCode.OK, retry.StatusCode);
+        var updated = await retry.Content.ReadFromJsonAsync<ConversationDto>();
+        Assert.Equal(agentMsg.Text, updated!.Messages[1].Text);
+        Assert.Equal("Just now", updated.Messages[1].Time);
+
+        var missing = await client.PostAsync($"/api/conversations/{conv.Id}/messages/no-such-msg/retry", null);
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+    }
 }

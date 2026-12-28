@@ -90,6 +90,49 @@ public sealed class ConversationService(
         return Results.Ok(conversation.ToDto());
     }
 
+    public async Task<IResult> RetryAsync(string conversationId, string messageId, CancellationToken ct)
+    {
+        var conversation = await db.Conversations.Include(c => c.Messages).SingleOrDefaultAsync(c => c.Id == conversationId, ct);
+        if (conversation is null)
+        {
+            return Problems.NotFound("Conversation");
+        }
+
+        var ordered = conversation.Messages.OrderBy(m => m.Sequence).ToList();
+        var targetIndex = ordered.FindIndex(m => m.Id == messageId);
+        if (targetIndex < 0)
+        {
+            return Problems.NotFound("Message");
+        }
+
+        var target = ordered[targetIndex];
+        if (!string.Equals(target.Sender, "agent", StringComparison.Ordinal))
+        {
+            return ValidationErrors.Single("messageId", "Only specialist replies can be retried.");
+        }
+
+        var agentId = target.AgentId ?? conversation.AgentId;
+        var agent = await db.Agents.AsNoTracking().SingleOrDefaultAsync(a => a.Id == agentId, ct);
+        if (agent is null)
+        {
+            return Problems.NotFound("Agent");
+        }
+
+        var priorUser = ordered.Take(targetIndex).LastOrDefault(m => string.Equals(m.Sender, "user", StringComparison.Ordinal));
+        var promptText = priorUser?.Text ?? conversation.Title;
+        var folder = priorUser?.Folder ?? conversation.Folder;
+        var fileNames = priorUser is null ? [] : Map.ReadFiles(priorUser.FilesJson).Select(f => f.Name).ToList();
+        var persona = new AgentPersonaInput(agent.Id, agent.Name, agent.Specialty, agent.Domain, agent.Custom);
+
+        target.Text = engine.Reply(persona, promptText, fileNames, folder);
+        target.Time = JustNow;
+        conversation.Time = JustNow;
+        conversation.UpdatedAtUtc = timeProvider.GetUtcNow().UtcDateTime;
+
+        await db.SaveChangesAsync(ct);
+        return Results.Ok(conversation.ToDto());
+    }
+
     private async Task<(IResult? Error, Turn? Turn)> PrepareTurnAsync(
         ValidationErrors errors,
         string? agentIdRaw,

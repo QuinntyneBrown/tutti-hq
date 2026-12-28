@@ -394,67 +394,58 @@ public static class MagicPatternsDataSeeder
 
     private static IEnumerable<Conversation> Conversations(DateTime utcNow)
     {
-        // Seeded conversations are ordered newest-first in the listed order (rec-1 .. rec-5).
+        // Seeded canonical Magic Patterns v2 conversations ordered newest-first (rec-1 .. rec-4).
         DateTime At(int index) => utcNow.AddMinutes(-10 * (index + 1));
 
         return
         [
             new Conversation
             {
-                Id = "rec-1", Title = "Overnight brief & today’s priorities", AgentId = "tutti-bot", Time = "08:15",
-                Folder = @"C:\projects\tutti-hq", UpdatedAtUtc = At(0),
+                Id = "rec-1", Title = "PR #418 dead-letter retry backoff", AgentId = "atlas", Time = "08:18",
+                Folder = @"C:\projects\tutti-hq", LifeArea = "software-consulting", UpdatedAtUtc = At(0),
                 Messages =
                 [
-                    Msg("r1-m1", 0, "agent", "tutti-bot",
-                        "Good morning — 3 scheduled jobs finished overnight with zero errors. Atlas has PR #418 ready to merge, and Luma drafted the Chen gallery delivery email.",
-                        "08:15"),
-                    Msg("r1-m2", 1, "user", null,
-                        "Summarize the PR #418 diff and check if anything touches the scheduler queue.", "08:18", @"C:\projects\tutti-hq"),
-                    Msg("r1-m3", 2, "agent", "tutti-bot",
-                        "Checked `src/queue/retry.ts` and `src/scheduler/runner.ts`. Only exponential backoff and dead-letter tagging changed (+148 / −32). All 42 tests pass cleanly.",
+                    Msg("r1-m1", 0, "user", null,
+                        "Verify PR #418 dead-letter retry backoff and check if anything touches the scheduler runner.", "08:16", @"C:\projects\tutti-hq"),
+                    Msg("r1-m2", 1, "agent", "atlas",
+                        "Only exponential backoff and dead-letter tagging changed (+148 / −32 across 3 files). Scheduler queue topology is untouched and all 42 tests pass.",
+                        "08:16"),
+                    Msg("r1-m3", 2, "user", null,
+                        "Draft a 3-bullet merge note for Northstar VP Eng.", "08:18", @"C:\projects\tutti-hq"),
+                    Msg("r1-m4", 3, "agent", "atlas",
+                        "• Caps retry storms at 5 attempts with jittered backoff (250ms → 16s).\n• Routes poisoned payloads to dlq.orders.v2 with correlation IDs intact.\n• Zero schema or scheduler changes; ready for production cutover.",
                         "08:18"),
                 ],
             },
             new Conversation
             {
-                Id = "rec-2", Title = "PR #418 dead-letter retry backoff", AgentId = "atlas", Time = "07:58",
-                Folder = @"C:\projects\tutti-hq", LifeArea = "software-consulting", UpdatedAtUtc = At(1),
+                Id = "rec-2", Title = "Chen family 65 selects & delivery", AgentId = "luma", Time = "Yesterday",
+                Folder = @"C:\photos\2026-chen-family", LifeArea = "photography", UpdatedAtUtc = At(1),
                 Messages =
                 [
-                    Msg("r2-m1", 0, "agent", "atlas",
-                        "I wrapped up the retry backoff changes and added 6 regression tests for stalled workers. Drop any extra log files here if you want me to replay a trace.",
-                        "07:58"),
-                ],
-            },
-            new Conversation
-            {
-                Id = "rec-3", Title = "Chen family gallery delivery & selects", AgentId = "luma", Time = "Yesterday",
-                Folder = @"C:\photos\2026-chen-family", LifeArea = "photography", UpdatedAtUtc = At(2),
-                Messages =
-                [
-                    Msg("r3-m1", 0, "agent", "luma",
+                    Msg("r2-m1", 0, "agent", "luma",
                         "I reviewed the 65 final selects and drafted the delivery note with mobile gallery access + print-credit expiry. Ready whenever you want to tweak the tone.",
                         "Yesterday"),
                 ],
             },
             new Conversation
             {
-                Id = "rec-4", Title = "Q4 consulting & photo tax reserve", AgentId = "penn", Time = "Dec 26",
-                LifeArea = "finance-and-saving", UpdatedAtUtc = At(3),
+                Id = "rec-3", Title = "Q4 tax reserve calculation ($4,620)", AgentId = "penn", Time = "Dec 26",
+                LifeArea = "finance-and-saving", UpdatedAtUtc = At(2),
                 Messages =
                 [
-                    Msg("r4-m1", 0, "agent", "penn",
+                    Msg("r3-m1", 0, "agent", "penn",
                         "Based on December invoices and 3 photography shoots, transferring $4,620 to the tax reserve keeps Q4 fully funded with a 34.2% net savings rate.",
                         "Dec 26"),
                 ],
             },
             new Conversation
             {
-                Id = "rec-5", Title = "Weeknight high-protein family dinners", AgentId = "nora", Time = "Dec 25",
-                LifeArea = "nutrition", UpdatedAtUtc = At(4),
+                Id = "rec-4", Title = "Weeknight high-protein dinners", AgentId = "nora", Time = "Dec 25",
+                LifeArea = "nutrition", UpdatedAtUtc = At(3),
                 Messages =
                 [
-                    Msg("r5-m1", 0, "agent", "nora",
+                    Msg("r4-m1", 0, "agent", "nora",
                         "Put together 5 25-minute dinners (sheet-pan salmon, turkey taco bowls, lemon herb chicken) and pushed the missing ingredients to Shopping.",
                         "Dec 25"),
                 ],

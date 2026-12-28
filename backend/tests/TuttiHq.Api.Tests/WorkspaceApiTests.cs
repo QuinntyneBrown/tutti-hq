@@ -42,7 +42,7 @@ public sealed class WorkspaceApiTests : IClassFixture<TuttiHqFactory>
         Assert.Equal(7, snap.LifeAreas.Count);
         Assert.Equal(3, snap.FamilyMembers.Count);
         Assert.Equal(8, snap.Agents.Count);
-        Assert.Equal(5, snap.Conversations.Count);
+        Assert.Equal(4, snap.Conversations.Count);
         Assert.Equal(5, snap.Documents.Count);
         Assert.Equal(4, snap.Videos.Count);
         Assert.Equal(3, snap.Settings.TrustedFolders.Count);

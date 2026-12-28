@@ -103,6 +103,9 @@ export class WorkspaceApi {
   sendMessage(id: string, body: { agentId?: string; text: string; folder?: string | null; fileIds?: string[] }): Observable<Conversation> {
     return this.t(this.http.post<Conversation>(`/api/conversations/${enc(id)}/messages`, body));
   }
+  retryMessage(conversationId: string, messageId: string): Observable<Conversation> {
+    return this.t(this.http.post<Conversation>(`/api/conversations/${enc(conversationId)}/messages/${enc(messageId)}/retry`, {}));
+  }
 
   createAgent(body: { name: string; specialty: string; domain: string }): Observable<Agent> {
     return this.t(this.http.post<Agent>('/api/agents', body));

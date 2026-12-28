@@ -17,7 +17,7 @@ Deliver 100% implementation parity between the running `.NET` + Angular Tutti HQ
 - [x] [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md)
 - [x] [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md)
 - [x] [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md)
-- [ ] [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md)
+- [x] [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md)
 - [ ] [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md)
 - [ ] [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md)
 - [ ] [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md)

@@ -556,6 +556,18 @@ export class WorkspaceStore {
     }
   }
 
+  async retryMessage(conversationId: string, messageId: string): Promise<boolean> {
+    try {
+      const conv = await firstValueFrom(this.api.retryMessage(conversationId, messageId));
+      this.conversations.update((list) => [conv, ...list.filter((c) => c.id !== conv.id)]);
+      this.toast.show('Regenerated reply');
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not retry reply', problemMessage(err));
+      return false;
+    }
+  }
+
   // ---------------------------------------------------------------- agents & settings
   async createAgent(body: { name: string; specialty: string; domain: string }): Promise<Agent> {
     const agent = await firstValueFrom(this.api.createAgent(body));

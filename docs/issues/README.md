@@ -98,7 +98,7 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md) | Slice | J18 | 1 d | #033 | Completed |
 | [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md) | Slice | J19 | 1.5 d | #033 | Completed |
 | [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md) | Slice | J20 | 1 d | #033 | Completed |
-| [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md) | Slice | J02 | 1 d | #032 | Open |
+| [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md) | Slice | J02 | 1 d | #032 | Completed |
 | [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md) | Slice | J10 | 1.5 d | #032 | Open |
 | [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md) | Slice | J11 | 0.5 d | #032 | Open |
 | [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md) | Slice | J12 | 1.5 d | #032 | Open |

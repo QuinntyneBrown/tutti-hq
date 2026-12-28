@@ -62,7 +62,7 @@ describe('ChatPage & Recents sync (slice 007)', () => {
     http.verify();
   });
 
-  it('renders TuttiHqMark and "What are we working on?" with no filler subtitle when empty (L2-022 AC1)', () => {
+  it('renders TuttiHqMark, active agent heading, and 3 quick starters when empty (L2-022 AC1)', () => {
     const fixture = TestBed.createComponent(ChatPage);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -70,9 +70,78 @@ describe('ChatPage & Recents sync (slice 007)', () => {
     const welcome = el.querySelector('[data-testid="chat-welcome"]');
     expect(welcome).toBeTruthy();
     expect(welcome?.querySelector('tutti-hq-mark')).toBeTruthy();
-    expect(welcome?.textContent).toContain('What are we working on?');
-    expect(welcome?.querySelector('.empty__text')).toBeNull();
+    expect(welcome?.textContent).toContain('Tutti Bot');
+    expect(welcome?.querySelectorAll('[data-testid="quick-starter"]').length).toBe(3);
     expect(el.querySelector('select[aria-label="Choose agent"]')).toBeTruthy();
+  });
+
+  it('clicking a quick starter sends a new simulated conversation (L2-022, L2-040)', async () => {
+    const fixture = TestBed.createComponent(ChatPage);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    el.querySelector<HTMLButtonElement>('[data-testid="quick-starter"]')?.click();
+    const req = http.expectOne('/api/conversations');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body.text).toBe('Summarize PR #418 diff');
+    req.flush({
+      id: 'conv-s1',
+      title: 'Summarize PR #418 diff',
+      agentId: 'tutti-bot',
+      time: 'Just now',
+      folder: null,
+      updatedAt: '2026-12-28T12:00:00.000Z',
+      messages: [
+        { id: 'm1', sender: 'user', text: 'Summarize PR #418 diff', time: 'Just now', files: [], folder: null },
+        { id: 'm2', sender: 'agent', agentId: 'tutti-bot', text: 'Backoff summary.', time: 'Just now', files: [], folder: null },
+      ],
+    });
+    await new Promise((r) => setTimeout(r, 0));
+    fixture.detectChanges();
+    expect(el.querySelectorAll('[data-testid="chat-message"]').length).toBe(2);
+  });
+
+  it('expands agent turn disclosure with Copy and deterministic Retry actions (L2-022, L2-040)', async () => {
+    store.conversations.set([
+      {
+        id: 'conv-r1',
+        title: 'PR #418',
+        agentId: 'atlas',
+        time: '08:18',
+        folder: 'C:\\projects\\tutti-hq',
+        updatedAt: '2026-12-28T12:00:00.000Z',
+        messages: [
+          { id: 'u1', sender: 'user', text: 'Verify PR #418', time: '08:16', files: [], folder: 'C:\\projects\\tutti-hq' },
+          { id: 'a1', sender: 'agent', agentId: 'atlas', text: '42/42 tests green.', time: '08:16', files: [], folder: null },
+        ],
+      },
+    ]);
+    store.openConversation('conv-r1');
+
+    const fixture = TestBed.createComponent(ChatPage);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    expect(el.querySelector('[data-testid="turn-disclosure"]')).toBeNull();
+    el.querySelector<HTMLButtonElement>('[data-testid="agent-turn-toggle"]')?.click();
+    fixture.detectChanges();
+    expect(el.querySelector('[data-testid="turn-disclosure"]')?.textContent).toContain('C:\\projects\\tutti-hq');
+    expect(el.querySelector('[data-testid="copy-turn-btn"]')).toBeTruthy();
+
+    el.querySelector<HTMLButtonElement>('[data-testid="retry-turn-btn"]')?.click();
+    const retryReq = http.expectOne('/api/conversations/conv-r1/messages/a1/retry');
+    expect(retryReq.request.method).toBe('POST');
+    retryReq.flush({
+      ...store.conversations()[0],
+      time: 'Just now',
+      messages: [
+        store.conversations()[0].messages[0],
+        { id: 'a1', sender: 'agent', agentId: 'atlas', text: '42/42 tests green (regenerated).', time: 'Just now', files: [], folder: null },
+      ],
+    });
+    await new Promise((r) => setTimeout(r, 0));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('42/42 tests green (regenerated).');
   });
 
   it('disables Send and ignores submit when composer and files are empty (L2-022 AC3)', () => {
