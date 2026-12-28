@@ -1,0 +1,9 @@
+{
+  "name": "tutti-hq",
+  "private": true,
+  "description": "Tutti HQ personal AI operations and Life Stack command center",
+  "scripts": {
+    "issues": "node tools/issues-viewer/server.mjs",
+    "test": "node --test tools/issues-viewer/issues-viewer.test.mjs"
+  }
+}
