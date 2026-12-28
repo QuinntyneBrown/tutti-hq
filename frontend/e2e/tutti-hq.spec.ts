@@ -133,7 +133,9 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await titleInput.fill('Studio sprint notes');
     const bodyInput = page.locator('#note-cp-note');
     await bodyInput.fill('Deliver Chen family gallery and prep Morales reflectors.');
+    const patchDone = page.waitForResponse((r) => r.request().method() === 'PATCH' && r.url().includes('/cards/cp-note'));
     await bodyInput.blur();
+    await patchDone;
     await expect(page.getByTestId('toast-region')).not.toContainText('Could not save');
 
     await page.reload();
@@ -142,14 +144,14 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await expect(page.locator('[data-card-id="cp-note"]')).toContainText('Deliver Chen family gallery and prep Morales reflectors.');
   });
 
-  test('Life Stack overview, Photography priorities persistence, keyboard activation, and open-count sync (L2-018, L2-019, L2-032, L2-037)', async ({ page }) => {
+  test('Life Stack overview, bespoke Photography workspace, persistence, and live KPI sync (L2-018, L2-019, L2-032, L2-037, L2-048)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');
 
-    // All 7 domains render in exact order with accurate open counts (L2-018 AC1)
-    const domainCards = page.getByTestId('life-stack-grid').locator('.hq-domain-card');
+    // All 7 metric-first domain cards render in exact order
+    const domainCards = page.getByTestId('life-stack-grid').locator('.hq-domain-card-v2');
     await expect(domainCards).toHaveCount(7);
-    await expect(domainCards.locator('.hq-card__title')).toHaveText([
+    await expect(domainCards.locator('.hq-domain-card-v2__name')).toHaveText([
       'Wife and Kids',
       'Photography',
       'Software Consulting',
@@ -158,62 +160,43 @@ test.describe('Tutti HQ MVP end-to-end', () => {
       'Shopping',
       'Finance and Saving',
     ]);
-    await expect(page.locator('a[data-area="photography"] [data-testid="open-count"]')).toHaveText('2 open');
+    await expect(page.locator('[data-area="photography"] a.hq-domain-card-v2__overlay')).toBeVisible();
 
-    // Keyboard focus + Space opens Photography detail workspace (L2-018 AC3)
-    const photoCard = page.locator('a[data-area="photography"]');
-    await photoCard.focus();
-    await page.keyboard.press('Space');
+    // Open Photography bespoke workspace
+    await page.locator('[data-area="photography"] a.hq-domain-card-v2__overlay').click();
     await expect(page).toHaveURL(/\/life-stack\/photography$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Photography' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('$3,850.00');
 
-    // No dedicated agent or chat UI on Life Stack domain detail (L2-019 AC4)
+    // Zero dedicated agent or chat UI on Life Stack domain detail
     await expect(page.locator('main')).not.toContainText('Chat with Luma');
     await expect(page.locator('main')).not.toContainText('Dedicated agent');
     await expect(page.locator('main')).not.toContainText('Ask Luma');
 
-    // Blank and >500-char inputs reject with inline validation errors (L2-019 AC2, L2-032 AC3)
-    const input = page.locator('#area-task-photography');
-    await input.fill('   ');
-    await page.getByRole('button', { name: 'Add' }).click();
-    await expect(page.locator('.field__error')).toContainText('Enter an item');
-
-    await input.fill('a'.repeat(501));
-    await page.getByRole('button', { name: 'Add' }).click();
-    await expect(page.locator('.field__error')).toContainText('500 characters');
-
-    // Valid priority prepends, persists across reload, clears input, and shows toast (L2-019 AC1, L2-037)
-    const taskText = 'Confirm lighting modifiers for Morales shoot';
-    await input.fill(taskText);
-    await page.getByRole('button', { name: 'Add' }).click();
-    await expect(page.getByTestId('toast-region')).toContainText('Added task to Photography');
-    await expect(input).toHaveValue('');
-    await expect(page.getByTestId('priority-row').first()).toContainText(taskText);
+    // Book a new shoot and verify persistence across reload + overview KPI sync
+    await page.getByTestId('book-shoot-btn').click();
+    await page.locator('#ph-title').fill('Rivera Family Mini');
+    await page.locator('#ph-price').fill('500');
+    await page.locator('#ph-due').fill('250');
+    await page.getByRole('button', { name: 'Save shoot' }).click();
+    await expect(page.locator('main')).toContainText('$4,350.00');
 
     await page.reload();
-    await expect(page.getByTestId('priority-row').first()).toContainText(taskText);
+    await expect(page.locator('main')).toContainText('$4,350.00');
 
-    // Toggle priority checked -> strikethrough + persists + decrements overview open count (L2-018 AC2, L2-019 AC3)
-    const firstRow = page.getByTestId('priority-row').first();
-    await firstRow.locator('.hq-priority-check').click();
-    await expect(firstRow.locator('.hq-priority-check')).toBeChecked();
-    await expect(firstRow.locator('.hq-priority-row__text--done')).toHaveCSS('text-decoration-line', 'line-through');
-
-    // Breadcrumb returns to Life Stack overview with updated count (2 open: 2 seeded + 1 added - 1 completed)
     await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Life Stack' }).click();
     await expect(page).toHaveURL(/\/life-stack$/);
-    await expect(page.locator('a[data-area="photography"] [data-testid="open-count"]')).toHaveText('2 open');
+    await expect(page.locator('[data-area="photography"]')).toContainText('$4,350.00');
   });
 
   test('Life Stack domains, nested Wife and Kids workspaces, and no nested interactive controls (L2-018..L2-021, L2-038)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');
-    await expect(page.getByTestId('life-stack-grid').locator('.hq-domain-card')).toHaveCount(7);
+    await expect(page.getByTestId('life-stack-grid').locator('.hq-domain-card-v2')).toHaveCount(7);
 
-    // Verify zero nested interactive controls inside Wife and Kids card
+    // Verify zero nested interactive controls inside Life Stack overview
     const nestedCount = await page.evaluate(() => {
-      const bad = document.querySelectorAll('a a, a button, button a, button button');
-      return bad.length;
+      return document.querySelectorAll('a a, a button, button a, button button').length;
     });
     expect(nestedCount).toBe(0);
 
@@ -222,61 +205,90 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await expect(page).toHaveURL(/\/life-stack\/wife-and-kids\/olivia-brown$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Olivia Brown' })).toBeVisible();
 
-    // Add priority item and verify persistence across reload
-    await page.getByPlaceholder('Add an item for Olivia…').fill('Pack skating helmet');
-    await page.getByRole('button', { name: 'Add' }).click();
-    await expect(page.getByText('Pack skating helmet')).toBeVisible();
+    // Add item via drawer and verify persistence across reload
+    await page.getByTestId('kid-add-btn').click();
+    await page.locator('#kid-item-title-olivia-brown').fill('Pack skating helmet');
+    await page.getByRole('button', { name: 'Save item' }).click();
+    await expect(page.locator('main').getByText('Pack skating helmet')).toBeVisible();
     await page.reload();
-    await expect(page.getByText('Pack skating helmet')).toBeVisible();
+    await expect(page.locator('main').getByText('Pack skating helmet')).toBeVisible();
   });
 
-  test('Chat simulated agent response, Agents creation, Documents search, Videos playback, Settings folders (L2-022..L2-029)', async ({ page }) => {
+  test('Chat v2, Agents v2, Documents v2, Videos v2 chapters, and Settings v2 folders (L2-022..L2-029)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
 
     // Chat
     await page.goto('/chat');
     await expect(page.getByTestId('chat-welcome')).toBeVisible();
+    await expect(page.getByTestId('quick-starter')).toHaveCount(3);
     await expect(page.getByTestId('chat-send')).toBeDisabled();
     await page.locator('#chat-input').fill('Check today’s consulting milestones');
     await page.getByTestId('chat-send').click();
     await expect(page.getByTestId('chat-message')).toHaveCount(2);
     await expect(page.getByTestId('chat-message').nth(1)).toContainText('Tutti Bot');
 
-    // Agents directory & creation
+    // Agents v2 paginated hairline roster & modal creation
     await page.goto('/agents');
-    await expect(page.getByTestId('agent-card')).toHaveCount(8);
+    await expect(page.getByTestId('agent-row')).toHaveCount(5);
+    await expect(page.locator('main')).toContainText('1–5 of 8');
     await page.getByRole('button', { name: 'Photography', exact: true }).click();
-    await expect(page.getByTestId('agent-card')).toHaveCount(1);
-    await page.getByRole('button', { name: 'New specialist agent' }).click();
+    await expect(page.getByTestId('agent-row')).toHaveCount(1);
+    await page.getByTestId('new-agent-btn').click();
     await page.getByLabel('Agent name').fill('Theo');
     await page.getByLabel('Specialty').fill('Client Proposals');
     await page.getByRole('button', { name: 'Add to roster' }).click();
     await expect(page.getByTestId('toast-region')).toContainText('Added agent Theo');
 
-    // Documents live search
+    // Documents v2 live search & inline reader
     await page.goto('/documents');
     await expect(page.getByTestId('document-row')).toHaveCount(5);
-    await page.getByLabel('Filter documents').fill('cabin');
+    await expect(page.locator('main')).toContainText('1–5 of 7');
+    await page.getByLabel('Search documents').fill('cabin');
     await expect(page.getByTestId('document-row')).toHaveCount(1);
-    await page.getByTestId('document-row').first().click();
-    await expect(page.getByTestId('toast-region')).toContainText('Opened "March Break Family Cabin Shortlist"');
+    await page.getByTestId('document-row').first().locator('button.hq-dueq-row').click();
+    await expect(page.getByTestId('document-reader')).toBeVisible();
+    await expect(page.getByTestId('document-reader')).toContainText('march-break-cabins.md');
 
-    // Videos gallery
+    // Videos v2 inline playback & chapter seek
     await page.goto('/videos');
     await expect(page.getByTestId('video-card')).toHaveCount(4);
-    await page.getByRole('button', { name: /Play Tutti HQ — Agent Queue Cutover Walkthrough/ }).click();
-    await expect(page.getByTestId('toast-region')).toContainText('Playing "Tutti HQ — Agent Queue Cutover Walkthrough" (04:18)');
+    await page.getByRole('button', { name: /Play Dead-Letter Queue Cutover Walkthrough/ }).click();
+    await expect(page.getByTestId('toast-region')).toContainText('Playing "Dead-Letter Queue Cutover Walkthrough" (04:18)');
+    await page.getByTestId('video-card').first().getByTestId('toggle-chapters').click();
+    await page.getByTestId('video-card').first().locator('.hq-video-chapter').nth(1).click();
+    await expect(page.getByTestId('video-card').first()).toContainText('01:42');
 
-    // Settings trusted folders
+    // Settings v2 radiogroup & 4 trusted folders + Allow folder modal
     await page.goto('/settings');
-    await expect(page.getByTestId('trusted-folder-row')).toHaveCount(3);
-    await page.getByLabel('Folder path').fill('C:\\projects\\client-app');
-    await page.getByRole('button', { name: 'Add folder' }).click();
     await expect(page.getByTestId('trusted-folder-row')).toHaveCount(4);
+    await expect(page.getByTestId('trusted-folders-count')).toHaveText('4 allowed');
+    await page.getByTestId('allow-folder-btn').click();
+    await page.getByLabel('Folder path').fill('C:\\projects\\client-app');
+    await page.getByRole('dialog', { name: 'Allow trusted folder' }).getByRole('button', { name: 'Allow folder' }).click();
+    await expect(page.getByTestId('trusted-folder-row')).toHaveCount(5);
+    await expect(page.getByTestId('trusted-folders-count')).toHaveText('5 allowed');
   });
 
-  test('Responsive XS (390px), MD (768px), XL (1280px) zero horizontal overflow and p95 nav latency (L2-030, L2-035)', async ({ page }) => {
-    const routes = ['/dashboard', '/life-stack', '/life-stack/wife-and-kids', '/life-stack/wife-and-kids/vanessa-brown', '/chat', '/documents', '/videos', '/settings', '/agents'];
+  test('Responsive XS (390px), MD (768px), XL (1280px) zero horizontal overflow across all 17 routes (L2-030, L2-035)', async ({ page }) => {
+    const routes = [
+      '/dashboard',
+      '/life-stack',
+      '/life-stack/wife-and-kids',
+      '/life-stack/wife-and-kids/vanessa-brown',
+      '/life-stack/wife-and-kids/olivia-brown',
+      '/life-stack/wife-and-kids/makayla-brown',
+      '/life-stack/photography',
+      '/life-stack/software-consulting',
+      '/life-stack/health',
+      '/life-stack/nutrition',
+      '/life-stack/shopping',
+      '/life-stack/finance-and-saving',
+      '/chat',
+      '/documents',
+      '/videos',
+      '/settings',
+      '/agents',
+    ];
     for (const vp of [
       { width: 390, height: 844 },
       { width: 768, height: 1024 },

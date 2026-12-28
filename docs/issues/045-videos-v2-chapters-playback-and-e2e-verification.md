@@ -1,6 +1,6 @@
 # 045 — Videos v2 chapters playback and full E2E verification
 
-**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 1 day · **Depends on:** #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044
+**Status:** Completed · **Type:** Slice · **Journey:** J13 · **Effort:** 1 day · **Depends on:** #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044
 
 **Epic:** [031 — Complete Magic Patterns v2 Application Parity](031-epic-magic-patterns-v2-parity.md)
 
@@ -38,13 +38,13 @@ Upgrade `/videos` with domain filter tabs (`All`, `Consulting`, `Photography`, `
 ## Definition of done
 
 - [x] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
+- [x] 2. `docs/journeys.md` updated at start (target journey and current estimate)
 - [x] 3. Magic Patterns design confirmed (UI)
 - [x] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 5. Shared Angular components library updated (UI, single source of truth)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

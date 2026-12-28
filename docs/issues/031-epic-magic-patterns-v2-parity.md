@@ -1,6 +1,6 @@
 # 031 — Complete Magic Patterns v2 Application Parity
 
-**Status:** In progress · **Type:** Epic · **Journey:** n/a · **Effort:** 17.5 days · **Depends on:** None
+**Status:** Completed · **Type:** Epic · **Journey:** n/a · **Effort:** 17.5 days · **Depends on:** None
 
 ## Goal
 
@@ -21,7 +21,7 @@ Deliver 100% implementation parity between the running `.NET` + Angular Tutti HQ
 - [x] [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md)
 - [x] [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md)
 - [x] [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md)
-- [ ] [045 — Videos v2 chapters playback and full E2E verification](045-videos-v2-chapters-playback-and-e2e-verification.md)
+- [x] [045 — Videos v2 chapters playback and full E2E verification](045-videos-v2-chapters-playback-and-e2e-verification.md)
 
 ## Notes
 

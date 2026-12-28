@@ -230,7 +230,7 @@ export class DashboardPage {
     if (title !== card.title) {
       this.store.editCardLocal(card.id, { title });
       void this.store.persistCard(card.id, { title }, original ?? undefined);
-      this.editingOriginal = { ...card, title };
+      this.editingOriginal = original ? { ...original, title } : { ...card, title };
     }
     this.closeEditingUnlessFocusStays(card.id);
   }

@@ -12,7 +12,7 @@
 | J10 — Specialist Agents Directory & Creation | Filter paginated hairline roster, inspect capabilities, add via modal, remove custom agents. | 100% | 0 |
 | J11 — Workspace Settings | Switch Paper/Night radiogroup and manage 4+ trusted folders with Allow/Revoke. | 100% | 0 |
 | J12 — Documents Library & Search | Filter 7 paginated documents by domain or search, expand inline reader, Copy/Discuss/Delete with Undo. | 100% | 0 |
-| J13 — Videos Gallery & Playback | Filter 16:9 videos by domain, play inline with progress bar, and seek clickable chapters. | 60% | 1 |
+| J13 — Videos Gallery & Playback | Filter 16:9 videos by domain, play inline with progress bar, and seek clickable chapters. | 100% | 0 |
 | J14 — Shared System UI, Dialogs & Undo Toasts | Reusable @tutti/ui StatHero, DisclosureList, VideoCard, ChatComposer, focus-trapped dialogs, and Undo toasts. | 100% | 0 |
 | J15 — Photography Shoot Pipeline Workspace | Track photography revenue and balances, book shoots, filter statuses, and delete with Undo. | 100% | 0 |
 | J16 — Software Consulting Hours, PRs & Invoices | Track weekly billable hours and unbilled total, log hours, and filter Hours/PRs/Invoices. | 100% | 0 |

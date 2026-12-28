@@ -28,6 +28,12 @@ const ALL_ROUTES = [
   { path: '/life-stack/wife-and-kids/vanessa-brown', name: 'Vanessa Brown' },
   { path: '/life-stack/wife-and-kids/olivia-brown', name: 'Olivia Brown' },
   { path: '/life-stack/wife-and-kids/makayla-brown', name: 'Makayla Brown' },
+  { path: '/life-stack/photography', name: 'Photography' },
+  { path: '/life-stack/software-consulting', name: 'Software Consulting' },
+  { path: '/life-stack/health', name: 'Health' },
+  { path: '/life-stack/nutrition', name: 'Nutrition' },
+  { path: '/life-stack/shopping', name: 'Shopping' },
+  { path: '/life-stack/finance-and-saving', name: 'Finance and Saving' },
   { path: '/chat', name: 'Chat' },
   { path: '/documents', name: 'Documents' },
   { path: '/videos', name: 'Videos' },
@@ -127,7 +133,7 @@ test.describe('Slice 025 — Responsive, accessibility, XSS, restraint and perfo
       }
     }
 
-    // Verify 3-column Life Stack overview & Agents grids at XL (1280px)
+    // Verify 3-column Life Stack overview & paginated Agents hairline roster at XL (1280px)
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');
     await page.waitForSelector('[data-testid="life-stack-grid"]');
@@ -135,9 +141,8 @@ test.describe('Slice 025 — Responsive, accessibility, XSS, restraint and perfo
     expect(lsColsXl, 'Life Stack overview should use 3 columns at 1280px').toBe(3);
 
     await page.goto('/agents');
-    await page.waitForSelector('[data-testid="agent-card"]');
-    const agentsColsXl = await page.locator('[data-testid="agent-card"]').first().locator('..').evaluate((el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
-    expect(agentsColsXl, 'Agents directory should use 3 columns at 1280px').toBe(3);
+    await page.waitForSelector('[data-testid="agent-row"]');
+    await expect(page.locator('[data-testid="agent-row"]')).toHaveCount(5);
 
     // Verify single-column stacking at XS (390px)
     await page.setViewportSize({ width: 390, height: 844 });
@@ -206,6 +211,10 @@ test.describe('Slice 025 — Responsive, accessibility, XSS, restraint and perfo
     }
 
     expect(allViolations, `WCAG 2.2 AA violations found:\n${allViolations.join('\n')}`).toEqual([]);
+
+    // Restore Paper Light theme so subsequent E2E tests start from the canonical default.
+    await page.getByRole('button', { name: 'Switch to light mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
   test('Keyboard-only traversal across top bar, nav rail, Life Stack -> Wife and Kids, and dashboard menus with zero traps (L2-038 AC2)', async ({ page }) => {
@@ -302,8 +311,9 @@ test.describe('Slice 025 — Responsive, accessibility, XSS, restraint and perfo
     expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
 
     await page.goto('/life-stack/wife-and-kids/olivia-brown');
-    await page.getByPlaceholder('Add an item for Olivia…').fill(scriptPayload);
-    await page.getByRole('button', { name: 'Add' }).click();
+    await page.getByTestId('kid-add-btn').click();
+    await page.locator('#kid-item-title-olivia-brown').fill(scriptPayload);
+    await page.getByRole('button', { name: 'Save item' }).click();
     await expect(page.locator('main')).toContainText(scriptPayload);
     expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
 

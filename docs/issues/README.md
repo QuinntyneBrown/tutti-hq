@@ -88,7 +88,7 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [028 — Rebuild HTML mocks from new Magic Patterns designs](028-rebuild-html-mocks-from-new-magic-patterns-designs.md) | Slice | J01 | 2 d | #027 | Completed |
 | [029 — Extract design system for rebuilt HTML mocks](029-extract-design-system-for-rebuilt-html-mocks.md) | Slice | J01 | 1.5 d | #028 | Completed |
 | [030 — Align requirements specs and detailed software design documents](030-align-specs-and-detailed-designs.md) | Slice | J01 | 1 d | #029 | Completed |
-| [031 — Complete Magic Patterns v2 Application Parity](031-epic-magic-patterns-v2-parity.md) | Epic | n/a | 17.5 d | None | In progress |
+| [031 — Complete Magic Patterns v2 Application Parity](031-epic-magic-patterns-v2-parity.md) | Epic | n/a | 17.5 d | None | Completed |
 | [032 — Add @tutti/ui v2 primitives, dialogs, and Undo toasts](032-tutti-ui-v2-components-dialogs-and-undo-toasts.md) | Slice | J14 | 2 d | #030 | Completed |
 | [033 — Metric-first Life Stack overview, live KPIs, and domain entries API](033-life-stack-metric-overview-and-entries-api.md) | Slice | J04 | 1.5 d | #032 | Completed |
 | [034 — Wife and Kids Shared Family Week and Olivia/Makayla trackers](034-wife-and-kids-shared-week-and-kids-trackers.md) | Slice | J05 | 1.5 d | #033 | Completed |
@@ -102,4 +102,4 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md) | Slice | J10 | 1.5 d | #032 | Completed |
 | [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md) | Slice | J11 | 0.5 d | #032 | Completed |
 | [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md) | Slice | J12 | 1.5 d | #032 | Completed |
-| [045 — Videos v2 chapters playback and full E2E verification](045-videos-v2-chapters-playback-and-e2e-verification.md) | Slice | J13 | 1 d | #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044 | Open |
+| [045 — Videos v2 chapters playback and full E2E verification](045-videos-v2-chapters-playback-and-e2e-verification.md) | Slice | J13 | 1 d | #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044 | Completed |

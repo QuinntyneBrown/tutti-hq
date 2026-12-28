@@ -344,7 +344,11 @@ export class WorkspaceStore {
     if (!dash) return;
     try {
       const saved = await firstValueFrom(this.api.updateCard(dash.id, cardId, patch));
-      this.patchDashboard(dash.id, (d) => ({ ...d, cards: d.cards.map((c) => (c.id === cardId ? { ...c, ...saved } : c)) }));
+      const applied: Partial<Card> = {};
+      if ('title' in patch) applied.title = saved.title;
+      if ('noteBody' in patch) applied.noteBody = saved.noteBody;
+      if ('colSpan' in patch) applied.colSpan = saved.colSpan;
+      this.patchDashboard(dash.id, (d) => ({ ...d, cards: d.cards.map((c) => (c.id === cardId ? { ...c, ...applied } : c)) }));
     } catch (err) {
       if (rollbackTo) this.editCardLocal(cardId, rollbackTo);
       this.toast.danger('Could not save card', problemMessage(err));
@@ -638,6 +642,20 @@ export class WorkspaceStore {
     if (res) {
       this.trustedFolders.set(res.trustedFolders);
       this.toast.show(`Removed ${path}`);
+    }
+  }
+
+  // ---------------------------------------------------------------- videos
+  async seekVideoChapter(videoId: string, chapterId: string): Promise<void> {
+    const prev = this.videos();
+    const updated = await this.optimistic(
+      () => this.videos.set(prev.map((v) => (v.id === videoId ? { ...v, lastChapterId: chapterId } : v))),
+      () => this.videos.set(prev),
+      this.api.seekVideoChapter(videoId, chapterId),
+      'Could not seek chapter',
+    );
+    if (updated) {
+      this.videos.update((list) => list.map((v) => (v.id === updated.id ? updated : v)));
     }
   }
 

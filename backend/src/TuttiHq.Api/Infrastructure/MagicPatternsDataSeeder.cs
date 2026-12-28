@@ -525,27 +525,35 @@ public static class MagicPatternsDataSeeder
     [
         new Video
         {
-            Id = "vid-1", Title = "Tutti HQ — Agent Queue Cutover Walkthrough", Duration = "04:18", Domain = "Software Consulting",
-            Created = "Today · 08:05", Status = "Captioned 1080p",
-            Summary = "Narrated slide & terminal walkthrough generated for Northstar engineering stakeholders.", Position = 0,
+            Id = "vid-1", Title = "Dead-Letter Queue Cutover Walkthrough", Duration = "04:18", Domain = "Consulting",
+            Created = "Today 08:05", Status = "1080p · Captioned",
+            Summary = "Narrated slide & terminal walkthrough generated for Northstar engineering stakeholders.",
+            ChaptersJson = "[{\"id\":\"ch-1\",\"title\":\"Retry storm baseline\",\"timeLabel\":\"00:00\",\"seconds\":0},{\"id\":\"ch-2\",\"title\":\"Jittered exponential backoff diff\",\"timeLabel\":\"01:42\",\"seconds\":102},{\"id\":\"ch-3\",\"title\":\"Staging failover verification\",\"timeLabel\":\"03:10\",\"seconds\":190}]",
+            Position = 0,
         },
         new Video
         {
-            Id = "vid-2", Title = "Chen Family Session — Behind-the-Scenes Reel", Duration = "01:12", Domain = "Photography",
-            Created = "Yesterday", Status = "Ready to post",
-            Summary = "Vertical 9:16 teaser cut with color-graded stills and ambient golden-hour transitions.", Position = 1,
+            Id = "vid-2", Title = "Chen Family Golden-Hour Reel", Duration = "01:12", Domain = "Photography",
+            Created = "Yesterday", Status = "4K · Graded",
+            Summary = "Vertical 9:16 teaser cut with color-graded stills and ambient golden-hour transitions.",
+            ChaptersJson = "[{\"id\":\"ch-1\",\"title\":\"Humber Bay arch opening\",\"timeLabel\":\"00:00\",\"seconds\":0},{\"id\":\"ch-2\",\"title\":\"Golden-hour family selects\",\"timeLabel\":\"00:36\",\"seconds\":36}]",
+            Position = 1,
         },
         new Video
         {
-            Id = "vid-3", Title = "Morning Architecture Triage — Highlight Clip", Duration = "02:44", Domain = "Meetings",
-            Created = "Today · 08:30", Status = "Clipped",
-            Summary = "Key 2-minute segment where Vera and Atlas walk through dead-letter latency benchmarks.", Position = 2,
+            Id = "vid-3", Title = "Architecture Triage — Retry Cap Decision", Duration = "02:44", Domain = "Consulting",
+            Created = "Today 08:30", Status = "Clip",
+            Summary = "Key segment where Vera and Atlas walk through dead-letter latency benchmarks.",
+            ChaptersJson = "[{\"id\":\"ch-1\",\"title\":\"Option A vs B comparison\",\"timeLabel\":\"00:00\",\"seconds\":0},{\"id\":\"ch-2\",\"title\":\"5-attempt cap sign-off\",\"timeLabel\":\"01:18\",\"seconds\":78}]",
+            Position = 2,
         },
         new Video
         {
-            Id = "vid-4", Title = "Weekly Digest Briefing — Dec 22–28", Duration = "03:05", Domain = "All of HQ",
+            Id = "vid-4", Title = "Weekly HQ Digest — Dec 22–28", Duration = "03:05", Domain = "Briefings",
             Created = "Dec 27", Status = "Narrated deck",
-            Summary = "Automated Sunday evening recap covering consulting milestones, workouts, and savings rate.", Position = 3,
+            Summary = "Automated Sunday evening recap covering consulting milestones, workouts, and savings rate.",
+            ChaptersJson = "[{\"id\":\"ch-1\",\"title\":\"Consulting & studio highlights\",\"timeLabel\":\"00:00\",\"seconds\":0},{\"id\":\"ch-2\",\"title\":\"Health, nutrition & Q4 reserve\",\"timeLabel\":\"01:40\",\"seconds\":100}]",
+            Position = 3,
         },
     ];
 }

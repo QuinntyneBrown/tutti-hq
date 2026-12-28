@@ -137,6 +137,9 @@ export class WorkspaceApi {
   playVideo(id: string): Observable<void> {
     return this.t(this.http.post<void>(`/api/videos/${enc(id)}/play`, {}));
   }
+  seekVideoChapter(videoId: string, chapterId: string): Observable<import('./models').Video> {
+    return this.t(this.http.post<import('./models').Video>(`/api/videos/${enc(videoId)}/chapters/${enc(chapterId)}/seek`, {}));
+  }
 
   vanessa(): Observable<VanessaWorkspace> {
     return this.t(this.http.get<VanessaWorkspace>('/api/vanessa'));

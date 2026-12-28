@@ -21,6 +21,7 @@ public static class WorkspaceEndpoints
         app.MapDelete("/api/documents/{id}", DeleteDocument);
         app.MapPost("/api/documents/{id}/restore", RestoreDocument);
         app.MapPost("/api/videos/{id}/play", PlayVideo);
+        app.MapPost("/api/videos/{id}/chapters/{chapterId}/seek", SeekVideoChapter);
     }
 
     private static async Task<IResult> Health(TuttiHqDbContext db, CancellationToken ct) =>
@@ -167,6 +168,33 @@ public static class WorkspaceEndpoints
         video.LastPlayedAtUtc = time.GetUtcNow().UtcDateTime;
         await db.SaveChangesAsync(ct);
         return Results.NoContent();
+    }
+
+    private static async Task<IResult> SeekVideoChapter(
+        string id,
+        string chapterId,
+        TuttiHqDbContext db,
+        TimeProvider time,
+        AuditLogService audit,
+        CancellationToken ct)
+    {
+        var video = await db.Videos.FindAsync([id], ct);
+        if (video is null)
+        {
+            return Problems.NotFound("Video");
+        }
+
+        var chapters = Map.ReadChapters(video.ChaptersJson);
+        if (chapters.All(c => !string.Equals(c.Id, chapterId, StringComparison.Ordinal)))
+        {
+            return Problems.NotFound("Chapter");
+        }
+
+        video.LastChapterId = chapterId;
+        video.LastPlayedAtUtc = time.GetUtcNow().UtcDateTime;
+        audit.Append("video.seek", $"{video.Id}:{chapterId}", "success");
+        await db.SaveChangesAsync(ct);
+        return Results.Ok(video.ToDto());
     }
 
     internal static async Task<List<string>> TrustedFolderPaths(TuttiHqDbContext db, CancellationToken ct) =>

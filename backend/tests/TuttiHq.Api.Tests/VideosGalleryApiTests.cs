@@ -55,7 +55,7 @@ public sealed class VideosGalleryApiTests : IDisposable
 
     // Traces to: L2-028
     [Fact]
-    public async Task Workspace_ReturnsFourSeededVideosInExpectedOrderWithMetadata()
+    public async Task Workspace_ReturnsFourCanonicalV2VideosWithChapters()
     {
         var snapshot = await _client.GetFromJsonAsync<WorkspaceSnapshotDto>("/api/workspace", JsonOptions);
         Assert.NotNull(snapshot);
@@ -63,32 +63,43 @@ public sealed class VideosGalleryApiTests : IDisposable
 
         var first = snapshot.Videos[0];
         Assert.Equal("vid-1", first.Id);
-        Assert.Equal("Tutti HQ — Agent Queue Cutover Walkthrough", first.Title);
+        Assert.Equal("Dead-Letter Queue Cutover Walkthrough", first.Title);
         Assert.Equal("04:18", first.Duration);
-        Assert.Equal("Software Consulting", first.Domain);
-        Assert.Equal("Today · 08:05", first.Created);
-        Assert.Equal("Captioned 1080p", first.Status);
-        Assert.False(string.IsNullOrWhiteSpace(first.Summary));
+        Assert.Equal("Consulting", first.Domain);
+        Assert.Equal("Today 08:05", first.Created);
+        Assert.Equal("1080p · Captioned", first.Status);
+        Assert.Equal(3, first.Chapters!.Count);
 
-        Assert.Equal(["Captioned 1080p", "Ready to post", "Clipped", "Narrated deck"],
+        Assert.Equal(["1080p · Captioned", "4K · Graded", "Clip", "Narrated deck"],
             snapshot.Videos.Select(v => v.Status).ToArray());
         Assert.Equal(["04:18", "01:12", "02:44", "03:05"],
             snapshot.Videos.Select(v => v.Duration).ToArray());
+        Assert.Equal(["Consulting", "Photography", "Consulting", "Briefings"],
+            snapshot.Videos.Select(v => v.Domain).ToArray());
     }
 
     // Traces to: L2-028, L2-037
     [Fact]
-    public async Task PlayVideo_PersistsLastPlayedTimestampAndReturnsNoContent()
+    public async Task PlayAndSeekVideo_PersistTimestampsAndChapterId()
     {
         var before = DateTime.UtcNow.AddSeconds(-1);
         var response = await _client.PostAsync("/api/videos/vid-1/play", content: null);
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+
+        var seek = await _client.PostAsync("/api/videos/vid-1/chapters/ch-2/seek", content: null);
+        Assert.Equal(HttpStatusCode.OK, seek.StatusCode);
+        var updated = await seek.Content.ReadFromJsonAsync<VideoDto>(JsonOptions);
+        Assert.Equal("ch-2", updated!.LastChapterId);
 
         using var scope = _factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TuttiHqDbContext>();
         var video = await db.Videos.AsNoTracking().SingleAsync(v => v.Id == "vid-1");
         Assert.NotNull(video.LastPlayedAtUtc);
         Assert.True(video.LastPlayedAtUtc >= before);
+        Assert.Equal("ch-2", video.LastChapterId);
+
+        var badChapter = await _client.PostAsync("/api/videos/vid-1/chapters/missing/seek", content: null);
+        Assert.Equal(HttpStatusCode.NotFound, badChapter.StatusCode);
     }
 
     // Traces to: L2-037

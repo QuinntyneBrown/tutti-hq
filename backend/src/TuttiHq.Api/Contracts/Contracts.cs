@@ -91,7 +91,18 @@ public sealed record DocumentDto(
     IReadOnlyList<string>? KeyFacts = null,
     string FilePath = "");
 
-public sealed record VideoDto(string Id, string Title, string Duration, string Domain, string Created, string Status, string Summary);
+public sealed record VideoChapterDto(string Id, string Title, string TimeLabel, int Seconds);
+
+public sealed record VideoDto(
+    string Id,
+    string Title,
+    string Duration,
+    string Domain,
+    string Created,
+    string Status,
+    string Summary,
+    IReadOnlyList<VideoChapterDto>? Chapters = null,
+    string? LastChapterId = null);
 
 public sealed record DueQLedgerEntryDto(
     string Id,
@@ -335,7 +346,8 @@ public static class Map
     public static DocumentDto ToDto(this Document d) =>
         new(d.Id, d.Title, d.Domain, d.Agent, d.Updated, d.Type, d.Excerpt, d.Summary, ReadStrings(d.KeyFactsJson), d.FilePath);
 
-    public static VideoDto ToDto(this Video v) => new(v.Id, v.Title, v.Duration, v.Domain, v.Created, v.Status, v.Summary);
+    public static VideoDto ToDto(this Video v) =>
+        new(v.Id, v.Title, v.Duration, v.Domain, v.Created, v.Status, v.Summary, ReadChapters(v.ChaptersJson), v.LastChapterId);
 
     public static DueQLedgerEntryDto ToDto(this DueQLedgerEntry e) =>
         new(e.Id, e.Kind, e.Seq, e.MonthGroup, e.DateLabel, e.Title, e.FullAmount, e.PartnerShare, e.Amount,
@@ -371,6 +383,9 @@ public static class Map
 
     public static IReadOnlyList<string> ReadStrings(string json) =>
         string.IsNullOrWhiteSpace(json) ? [] : JsonSerializer.Deserialize<List<string>>(json) ?? [];
+
+    public static IReadOnlyList<VideoChapterDto> ReadChapters(string json) =>
+        string.IsNullOrWhiteSpace(json) ? [] : JsonSerializer.Deserialize<List<VideoChapterDto>>(json, new JsonSerializerOptions(JsonSerializerDefaults.Web)) ?? [];
 
     private static List<TaskItemDto> OrderTasks(IEnumerable<WorkspaceTask> tasks) =>
         tasks.OrderBy(t => t.SortOrder).ThenBy(t => t.Id, StringComparer.Ordinal).Select(ToDto).ToList();

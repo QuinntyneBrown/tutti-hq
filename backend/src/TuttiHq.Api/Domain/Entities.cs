@@ -209,6 +209,8 @@ public sealed class Video
     public string Created { get; set; } = "";
     public string Status { get; set; } = "";
     public string Summary { get; set; } = "";
+    public string ChaptersJson { get; set; } = "[]";
+    public string? LastChapterId { get; set; }
     public int Position { get; set; }
     public DateTime? LastPlayedAtUtc { get; set; }
 }

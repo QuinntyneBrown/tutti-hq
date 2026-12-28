@@ -57,9 +57,7 @@ interface Document { id: string; title: string; domain: string; agent: string; u
 interface Video { id: string; title: string; duration: string; domain: string; created: string; status: string; summary: string }
 ```
 
-Seed data mirrors the canonical 18-screen Magic Patterns dataset (`o23nt8cjBzPcRRCSzVuSa8`) and `docs/mocks/`: `3` dashboards (`Daily HQ` default), `2` meetings, `2` approvals, `3` scheduled jobs, `7` life areas, `3` family members, `8` agents, `4` recent conversations (`PR #418 dead-letter retry backoff`, `Chen family 65 selects & delivery`, `Q4 tax reserve calculation ($4,620)`, `Weeknight high-protein dinners`), `7` documents, `4` videos, and `4` trusted folders (`C:\projects\tutti-hq`, `C:\consulting\northstar-api`, `C:\photos\2026-chen-family`, `C:\Users\quinn\Documents\LifeStack`).
-
-> **Note:** Existing `.NET` seed records currently include `5` conversations, `5` documents, and `3` trusted folders; alignment to the canonical v2 seed counts (`4` recents, `7` documents, `4` folders) and mock-only v2 mutations are tracked under **Planned v2** below.
+Seed data mirrors the canonical 18-screen Magic Patterns v2 dataset (`o23nt8cjBzPcRRCSzVuSa8`) and `docs/mocks/`: `3` dashboards (`Daily HQ` default), `2` meetings, `2` approvals, `3` scheduled jobs, `7` life areas, `3` family members, `8` agents, `4` recent conversations (`PR #418 dead-letter retry backoff`, `Chen family 65 selects & delivery`, `Q4 tax reserve calculation ($4,620)`, `Weeknight high-protein dinners`), `7` documents (with summaries, key facts, and file paths), `4` videos (with clickable chapters), and `4` trusted folders (`C:\projects\tutti-hq`, `C:\consulting\northstar-api`, `C:\photos\2026-chen-family`, `C:\Users\quinn\Documents\LifeStack`).
 
 ## Mutations
 
@@ -99,20 +97,20 @@ Seed data mirrors the canonical 18-screen Magic Patterns dataset (`o23nt8cjBzPcR
 | POST | `/api/vanessa/rules/{id}/log-debit` | — | `201 DueQLedgerEntry` | Logs rule amount (or `$0.00` when `nextIsFreeMonth` is true) as a 50/50 bill (`L2-044`) |
 | POST | `/api/vanessa/rules/{id}/toggle-free-month` | — | `DueQRecurringRule` | Toggles 3+1 promo next free month state (`L2-044`) |
 | PUT | `/api/vanessa/outings/{id}/saved` | `{ saved }` | `{ savedOutingIds }` | Persists saved/unsaved Oggio outing ID (`404` if unknown outing) (`L2-045`) |
-
-## Planned v2 Endpoints (Not Yet Wired in `.NET`)
-
-The following contracts correspond to interactions designed in the 18-screen canonical Magic Patterns file (`o23nt8cjBzPcRRCSzVuSa8`) and rebuilt HTML mock suite (`docs/mocks/`). Request/response fields marked `<TO SUPPLY>` remain open pending backend slice implementation:
-
-| Method | Path | Body | Response | Notes |
-| --- | --- | --- | --- | --- |
-| POST | `/api/life-areas/{id}/entries` | `<TO SUPPLY>` | `201` `<TO SUPPLY>` | Domain-specific create actions: `Book shoot`, `Log hours`, `Log workout`, `+0.5L` water, `Record transfer` (`L2-048`) |
-| DELETE | `/api/life-areas/{id}/entries/{entryId}` | — | `204` | Confirmed deletion (`Photography` shoot removal) or `Clear bought` bulk clear with `Undo` (`L2-048`, `L2-049`) |
-| POST | `/api/family-members/shared-week` | `<TO SUPPLY>` | `201` `<TO SUPPLY>` | `Shared Family Week` `+ Add` entries on `Wife and Kids` (`L2-020`) |
-| DELETE | `/api/agents/{id}` | — | `204` | Removes custom specialist agents only (`409` on seeded specialists) (`L2-026`) |
-| DELETE | `/api/documents/{id}` | — | `204` | Confirmed inline-reader deletion with client `Undo` restore window (`L2-027`, `L2-049`) |
-| POST | `/api/documents/{id}/restore` | `<TO SUPPLY>` | `200 Document` | Server-side undo restoration window for deleted documents (`L2-027`, `L2-049`) |
-| POST | `/api/videos/{id}/chapters/{chapterId}/seek` | `<TO SUPPLY>` | `200 Video` | Records chapter-timeline jump telemetry during inline playback (`L2-028`) |
+| POST | `/api/conversations/{id}/messages/{messageId}/retry` | — | `Conversation` | Deterministically regenerates specialist reply via `SimulatedAgentEngine` (`L2-022`, `L2-040`) |
+| POST | `/api/life-areas/{id}/entries` | `LifeAreaEntryRequest` | `201 LifeAreaEntry` | Domain-specific create actions: `Book shoot`, `Log hours`, `Log workout`, `Log meal`, `Add item`, `Record transfer` (`L2-048`) |
+| PATCH | `/api/life-areas/{id}/entries/{entryId}` | `PatchLifeAreaEntryRequest` | `LifeAreaEntry` | Updates entry status, checked state, or metrics (`L2-048`) |
+| DELETE | `/api/life-areas/{id}/entries/{entryId}` | — | `204` | Soft-deletes entry for `Undo` restore window (`L2-048`, `L2-049`) |
+| POST | `/api/life-areas/{id}/entries/{entryId}/restore` | — | `LifeAreaEntry` | Restores a soft-deleted domain entry (`L2-048`, `L2-049`) |
+| POST | `/api/life-areas/nutrition/water` | `{ deltaLiters }` | `NutritionDailyState` | Adjusts daily water hydration total (`L2-048`) |
+| POST | `/api/life-areas/shopping/clear-bought` | — | `{ batchId, clearedIds }` | Bulk-clears checked shopping items with batch undo support (`L2-048`, `L2-049`) |
+| POST | `/api/life-areas/shopping/restore-bought` | `{ batchId }` | `LifeAreaEntry[]` | Restores a previously cleared shopping batch (`L2-048`, `L2-049`) |
+| POST | `/api/family-members/shared-week` | `CreateSharedWeekEventRequest` | `201 SharedFamilyWeekEvent` | Adds event to Wife and Kids Shared Family Week (`L2-020`) |
+| DELETE | `/api/family-members/shared-week/{id}` | — | `204` | Removes event from Shared Family Week (`L2-020`) |
+| DELETE | `/api/agents/{id}` | — | `204` | Removes custom specialist agents only (`409` on seeded specialists; audited) (`L2-026`) |
+| DELETE | `/api/documents/{id}` | — | `204` | Soft-deletes document with `Undo` restore window; audited (`L2-027`, `L2-049`) |
+| POST | `/api/documents/{id}/restore` | — | `Document` | Restores a soft-deleted document; audited (`L2-027`, `L2-049`) |
+| POST | `/api/videos/{id}/chapters/{chapterId}/seek` | — | `Video` | Persists `lastChapterId` and play telemetry; audited (`L2-028`) |
 
 ## Simulated agent engine (`L2-040`)
 

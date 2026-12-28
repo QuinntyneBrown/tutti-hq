@@ -155,6 +155,12 @@ export interface WorkspaceDocument {
   keyFacts?: string[];
   filePath?: string;
 }
+export interface VideoChapter {
+  id: string;
+  title: string;
+  timeLabel: string;
+  seconds: number;
+}
 export interface Video {
   id: string;
   title: string;
@@ -163,6 +169,8 @@ export interface Video {
   created: string;
   status: string;
   summary: string;
+  chapters?: VideoChapter[];
+  lastChapterId?: string | null;
 }
 export interface Settings {
   theme: 'light' | 'dark';

@@ -26,6 +26,7 @@ public sealed class WorkspaceBootstrapService(
         await VanessaCatalog.EnsureSchemaAndSeedAsync(db, cancellationToken);
         await LifeStackV2Catalog.EnsureSchemaAndSeedAsync(db, cancellationToken);
         await MediaV2Catalog.EnsureDocumentsSchemaAsync(db, cancellationToken);
+        await MediaV2Catalog.EnsureVideosSchemaAsync(db, cancellationToken);
         logger.LogInformation("Workspace store ready (seeded: {Seeded})", seeded);
     }
 
