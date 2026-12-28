@@ -58,3 +58,4 @@ Mark steps that do not apply as `N/A — <reason>`.
 - **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
 - **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
 - **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Verification (2026-12-28):** Added dedicated ATDD suites [`FamilyMemberWorkspacesTests.cs`](../../backend/tests/TuttiHq.Api.Tests/FamilyMemberWorkspacesTests.cs) (`3/3` passed) and [`family-member-workspaces.spec.ts`](../../frontend/projects/tutti-hq-app/src/app/features/life-stack/family-member-workspaces.spec.ts) (`7/7` passed); added explicit `aria-label` to quick-jump family chips in `life-stack.page.ts` (`L2-038`) and direct `Back to Wife and Kids` recovery link in `family-member.page.ts` (`L2-037`).

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   TuttiAgentAvatarComponent,
   TuttiBreadcrumbComponent,
@@ -15,6 +16,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
   selector: 'hq-family-member-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    RouterLink,
     TuttiBreadcrumbComponent,
     TuttiIconComponent,
     TuttiAgentAvatarComponent,
@@ -82,7 +84,12 @@ import { WorkspaceStore } from '../../core/workspace-store';
             </div>
           </div>
         } @else {
-          <tutti-state-frame state="empty" icon="heart" heading="Family member not found" text="Choose Vanessa, Olivia, or Makayla under Wife and Kids." />
+          <div class="stack stack--sm">
+            <tutti-state-frame state="empty" icon="heart" heading="Family member not found" text="Choose Vanessa, Olivia, or Makayla under Wife and Kids." />
+            <div>
+              <a class="btn" routerLink="/life-stack/wife-and-kids">Back to Wife and Kids</a>
+            </div>
+          </div>
         }
       }
     }
