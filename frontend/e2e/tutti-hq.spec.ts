@@ -142,6 +142,69 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await expect(page.locator('[data-card-id="cp-note"]')).toContainText('Deliver Chen family gallery and prep Morales reflectors.');
   });
 
+  test('Life Stack overview, Photography priorities persistence, keyboard activation, and open-count sync (L2-018, L2-019, L2-032, L2-037)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/life-stack');
+
+    // All 7 domains render in exact order with accurate open counts (L2-018 AC1)
+    const domainCards = page.getByTestId('life-stack-grid').locator('.hq-domain-card');
+    await expect(domainCards).toHaveCount(7);
+    await expect(domainCards.locator('.hq-card__title')).toHaveText([
+      'Wife and Kids',
+      'Photography',
+      'Software Consulting',
+      'Health',
+      'Nutrition',
+      'Shopping',
+      'Finance and Saving',
+    ]);
+    await expect(page.locator('a[data-area="photography"] [data-testid="open-count"]')).toHaveText('2 open');
+
+    // Keyboard focus + Space opens Photography detail workspace (L2-018 AC3)
+    const photoCard = page.locator('a[data-area="photography"]');
+    await photoCard.focus();
+    await page.keyboard.press('Space');
+    await expect(page).toHaveURL(/\/life-stack\/photography$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Photography' })).toBeVisible();
+
+    // No dedicated agent or chat UI on Life Stack domain detail (L2-019 AC4)
+    await expect(page.locator('main')).not.toContainText('Chat with Luma');
+    await expect(page.locator('main')).not.toContainText('Dedicated agent');
+    await expect(page.locator('main')).not.toContainText('Ask Luma');
+
+    // Blank and >500-char inputs reject with inline validation errors (L2-019 AC2, L2-032 AC3)
+    const input = page.locator('#area-task-photography');
+    await input.fill('   ');
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect(page.locator('.field__error')).toContainText('Enter an item');
+
+    await input.fill('a'.repeat(501));
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect(page.locator('.field__error')).toContainText('500 characters');
+
+    // Valid priority prepends, persists across reload, clears input, and shows toast (L2-019 AC1, L2-037)
+    const taskText = 'Confirm lighting modifiers for Morales shoot';
+    await input.fill(taskText);
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect(page.getByTestId('toast-region')).toContainText('Added task to Photography');
+    await expect(input).toHaveValue('');
+    await expect(page.getByTestId('priority-row').first()).toContainText(taskText);
+
+    await page.reload();
+    await expect(page.getByTestId('priority-row').first()).toContainText(taskText);
+
+    // Toggle priority checked -> strikethrough + persists + decrements overview open count (L2-018 AC2, L2-019 AC3)
+    const firstRow = page.getByTestId('priority-row').first();
+    await firstRow.locator('.hq-priority-check').click();
+    await expect(firstRow.locator('.hq-priority-check')).toBeChecked();
+    await expect(firstRow.locator('.hq-priority-row__text--done')).toHaveCSS('text-decoration-line', 'line-through');
+
+    // Breadcrumb returns to Life Stack overview with updated count (2 open: 2 seeded + 1 added - 1 completed)
+    await page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Life Stack' }).click();
+    await expect(page).toHaveURL(/\/life-stack$/);
+    await expect(page.locator('a[data-area="photography"] [data-testid="open-count"]')).toHaveText('2 open');
+  });
+
   test('Life Stack domains, nested Wife and Kids workspaces, and no nested interactive controls (L2-018..L2-021, L2-038)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');

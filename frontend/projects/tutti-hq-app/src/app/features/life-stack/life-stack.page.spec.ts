@@ -300,4 +300,112 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     expect(after.done).toBe(false);
     expect(toast.toasts().some((t) => t.tone === 'danger' && t.title === 'Could not update task')).toBe(true);
   });
+
+  // Traces to: L2-018, L2-037
+  it('renders loading, empty, and error states with Retry on LifeStackPage and supports Space key on Wife and Kids link (L2-018 AC3, L2-037)', async () => {
+    const { store, router } = setup();
+    const loadSpy = vi.spyOn(store, 'load').mockResolvedValue();
+    const fixture = TestBed.createComponent(LifeStackPage);
+
+    // Loading state
+    store.status.set('loading');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('tutti-state-frame [aria-busy="true"]')?.getAttribute('aria-label')).toBe('Loading Life Stack');
+
+    // Error state with Retry
+    store.status.set('error');
+    store.loadError.set('Backend unavailable');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Could not load Life Stack');
+    const retryBtn = fixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement;
+    retryBtn.click();
+    expect(loadSpy).toHaveBeenCalledTimes(1);
+
+    // Empty state when zero domains exist
+    store.status.set('ready');
+    store.lifeAreas.set([]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('No domains configured');
+    const reloadBtn = fixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement;
+    reloadBtn.click();
+    expect(loadSpy).toHaveBeenCalledTimes(2);
+
+    // Space key on Wife and Kids card link navigates to /life-stack/wife-and-kids
+    store.lifeAreas.set(makeAreas());
+    fixture.detectChanges();
+    const navigateSpy = vi.spyOn(router, 'navigate');
+    const familyLink = fixture.debugElement.query(By.css('article[data-area="wife-and-kids"] .hq-domain-card__link'));
+    const spaceEvent = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+    familyLink.triggerEventHandler('keydown.space', spaceEvent);
+    await fixture.whenStable();
+    expect(spaceEvent.defaultPrevented).toBe(true);
+    expect(navigateSpy).toHaveBeenCalledWith(['/life-stack', 'wife-and-kids']);
+  });
+
+  // Traces to: L2-018, L2-019, L2-032, L2-037
+  it('renders loading/empty/error states, escapes XSS priority text, and applies strikethrough + live open-count decrement (L2-018 AC2, L2-019 AC3, L2-032 AC1, L2-037)', async () => {
+    const { store } = setup();
+    const loadSpy = vi.spyOn(store, 'load').mockResolvedValue();
+    const overviewFixture = TestBed.createComponent(LifeStackPage);
+    const areaFixture = TestBed.createComponent(LifeAreaPage);
+    areaFixture.componentRef.setInput('areaId', 'photography');
+
+    // Loading state
+    store.status.set('loading');
+    areaFixture.detectChanges();
+    expect(areaFixture.nativeElement.querySelector('tutti-state-frame [aria-busy="true"]')?.getAttribute('aria-label')).toBe('Loading domain');
+
+    // Error state with Retry
+    store.status.set('error');
+    store.loadError.set('Domain error');
+    areaFixture.detectChanges();
+    expect(areaFixture.nativeElement.textContent).toContain('Could not load Life Stack domain');
+    (areaFixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement).click();
+    expect(loadSpy).toHaveBeenCalledTimes(1);
+
+    // Empty priorities list state
+    store.status.set('ready');
+    store.lifeAreas.update((areas) =>
+      areas.map((a) => (a.id === 'photography' ? { ...a, tasks: [] } : a)),
+    );
+    areaFixture.detectChanges();
+    expect(areaFixture.nativeElement.querySelector('[data-testid="priority-empty"]')?.textContent).toContain('No priorities yet');
+
+    // XSS payload renders strictly as literal text, never executable script
+    const xssPayload = '<script>window.__xss=1</script><img src=x onerror=alert(1)>';
+    store.lifeAreas.update((areas) =>
+      areas.map((a) =>
+        a.id === 'photography'
+          ? { ...a, tasks: [{ id: 'ph-xss', text: xssPayload, done: false, due: 'Thu' }] }
+          : a,
+      ),
+    );
+    areaFixture.detectChanges();
+    overviewFixture.detectChanges();
+
+    expect(areaFixture.nativeElement.querySelector('script')).toBeNull();
+    expect(areaFixture.nativeElement.querySelector('img')).toBeNull();
+    expect(areaFixture.nativeElement.textContent).toContain(xssPayload);
+    expect(
+      overviewFixture.nativeElement.querySelector('a[data-area="photography"] [data-testid="open-count"]')?.textContent?.trim(),
+    ).toBe('1 open');
+
+    // Toggle checked -> strikethrough class applied and overview open count decrements immediately to 0 open
+    const checkbox: HTMLInputElement = areaFixture.nativeElement.querySelector('.hq-priority-check');
+    checkbox.click();
+    await areaFixture.whenStable();
+    areaFixture.detectChanges();
+    overviewFixture.detectChanges();
+
+    expect(checkbox.checked).toBe(true);
+    expect(areaFixture.nativeElement.querySelector('.hq-priority-row__text--done')?.textContent).toContain(xssPayload);
+    expect(
+      overviewFixture.nativeElement.querySelector('a[data-area="photography"] [data-testid="open-count"]')?.textContent?.trim(),
+    ).toBe('0 open');
+
+    // Unknown domain renders Domain not found empty state
+    areaFixture.componentRef.setInput('areaId', 'does-not-exist');
+    areaFixture.detectChanges();
+    expect(areaFixture.nativeElement.textContent).toContain('Domain not found');
+  });
 });

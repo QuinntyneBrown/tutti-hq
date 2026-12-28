@@ -189,6 +189,8 @@ export interface TuttiPriority {
           </span>
           @if (t.due) {<span class="hq-priority-row__due">{{ t.due }}</span>}
         </label>
+      } @empty {
+        <p class="text-caption text-muted" data-testid="priority-empty">No priorities yet.</p>
       }
     </div>
   `,

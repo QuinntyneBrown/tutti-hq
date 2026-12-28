@@ -7,6 +7,7 @@ import {
   TuttiHqStackedComponent,
   TuttiHqWordmarkComponent,
   TuttiOggioMarkComponent,
+  TuttiPriorityListComponent,
   TuttiThemeService,
   TuttiToastService,
   clampColSpan,
@@ -23,6 +24,7 @@ describe('@tutti/ui library', () => {
         TuttiHqStackedComponent,
         TuttiHqAppIconComponent,
         TuttiOggioMarkComponent,
+        TuttiPriorityListComponent,
       ],
     }).compileComponents();
   });
@@ -82,5 +84,14 @@ describe('@tutti/ui library', () => {
     const circles = fixture.nativeElement.querySelectorAll('circle');
     expect(circles.length).toBe(2);
     expect(circles[0].getAttribute('stroke')).toBe('var(--color-success-icon)');
+  });
+
+  // Traces to: L2-019, L2-037
+  it('renders an empty state in TuttiPriorityListComponent when items is empty (L2-037)', () => {
+    const fixture = TestBed.createComponent(TuttiPriorityListComponent);
+    fixture.componentRef.setInput('items', []);
+    fixture.detectChanges();
+    const empty = fixture.nativeElement.querySelector('[data-testid="priority-empty"]');
+    expect(empty?.textContent?.trim()).toContain('No priorities yet');
   });
 });

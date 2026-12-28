@@ -58,4 +58,6 @@ Mark steps that do not apply as `N/A — <reason>`.
 
 - **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
 - **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Superseding UI change (`#026`):** [026 — Remove dedicated agent and chat UI from Life Stack](026-remove-dedicated-agent-chat-from-life-stack.md) subsequently removed `"Chat with <Agent>"`, `"Dedicated agent"` summary cards, `"Ask <Agent>"` prompt panels, and overview `"Agent:"` footers across Life Stack (`L2-018`, `L2-019`).
+- **Empty states & E2E verification:** `LifeStackPage` renders an explicit `empty` `TuttiStateFrameComponent` (`No domains configured`) when zero domains exist, `TuttiPriorityListComponent` renders an empty priorities state (`No priorities yet.`), and `frontend/e2e/tutti-hq.spec.ts` verifies the full Photography domain flow end-to-end.
 - **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.

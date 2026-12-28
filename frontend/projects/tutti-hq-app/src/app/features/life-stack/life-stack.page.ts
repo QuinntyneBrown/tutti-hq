@@ -21,6 +21,11 @@ import { WorkspaceStore } from '../../core/workspace-store';
           <tutti-state-frame state="error" heading="Could not load Life Stack" [text]="store.loadError()" actionLabel="Try again" (action)="store.load()" />
         }
         @default {
+          @if (store.lifeAreas().length === 0) {
+            <tutti-state-frame state="empty" icon="layers" heading="No domains configured"
+                               text="Add a Life Stack area to start tracking priorities."
+                               actionLabel="Reload domains" (action)="store.load()" />
+          } @else {
           <div class="hq-cards-3" data-testid="life-stack-grid">
             @for (area of store.lifeAreas(); track area.id) {
               @if (area.id === 'wife-and-kids') {
@@ -67,6 +72,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
               }
             }
           </div>
+          }
         }
       }
     </div>
