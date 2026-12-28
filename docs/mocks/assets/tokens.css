@@ -80,6 +80,11 @@
   --palette-agent-vera: #5a4336;
   --palette-agent-milo: #255243;
 
+  /* Family member avatar tints */
+  --palette-member-vanessa: #b84a39;
+  --palette-member-olivia: #3d5a6c;
+  --palette-member-makayla: #1e7a56;
+
   /* ---------- Primitives: typography ----------------------------------- */
   --font-family-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-family-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;

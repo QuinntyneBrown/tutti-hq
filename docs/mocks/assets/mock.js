@@ -1,11 +1,15 @@
 /* mock.js — tiny runtime for HTML mocks. No framework, no build step.
-   - theme: ?theme=light|dark, localStorage, the mock bar toggle, or the `t` key
+   - theme: ?theme=light|dark, localStorage, the mock bar / topbar toggle, or the `t` key
    - chrome: ?chrome=0 hides the mock bar and notes (used for screenshots)
+   - nav: mobile drawer toggle and collapsible left-rail sections
    - data-state links: elements with [data-set-state] swap data-state on a target
    Everything degrades gracefully when JavaScript is off. */
 (function () {
   var root = document.documentElement;
   var params = new URLSearchParams(location.search);
+
+  var ICON_MOON = '<svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var ICON_SUN = '<svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>';
 
   function readStored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
@@ -17,10 +21,17 @@
   function applyTheme(theme, persist) {
     root.dataset.theme = theme;
     if (persist) store('mock-theme', theme);
+    var isDark = theme === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
-      button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      button.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
-      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      if (button.hasAttribute('data-theme-icon-only')) {
+        button.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+      } else if (button.hasAttribute('data-theme-labeled')) {
+        button.innerHTML = (isDark ? ICON_SUN : ICON_MOON) + '<span>' + (isDark ? 'Switch to Light' : 'Switch to Dark') + '</span>';
+      } else {
+        button.textContent = isDark ? '☀ Light' : '☾ Dark';
+      }
     });
   }
 
@@ -36,6 +47,28 @@
     if (toggle) { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); return; }
     var chrome = event.target.closest('[data-chrome-toggle]');
     if (chrome) { root.dataset.chrome = root.dataset.chrome === 'off' ? 'on' : 'off'; return; }
+    var menuBtn = event.target.closest('.hq-topbar__menu');
+    if (menuBtn) {
+      var rail = document.querySelector('.hq-rail');
+      if (rail) {
+        var open = rail.getAttribute('data-open') === 'true';
+        rail.setAttribute('data-open', open ? 'false' : 'true');
+        menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      }
+      return;
+    }
+    var collapseBtn = event.target.closest('[data-collapse-target]');
+    if (collapseBtn) {
+      var targetEl = document.getElementById(collapseBtn.getAttribute('data-collapse-target'));
+      if (targetEl) {
+        var expanded = collapseBtn.getAttribute('aria-expanded') === 'true';
+        targetEl.hidden = expanded;
+        collapseBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        var label = collapseBtn.getAttribute('data-collapse-label');
+        if (label) collapseBtn.setAttribute('aria-label', (expanded ? 'Expand ' : 'Collapse ') + label);
+      }
+      return;
+    }
     var setter = event.target.closest('[data-set-state]');
     if (setter) {
       var target = document.querySelector(setter.getAttribute('data-target') || 'body');
@@ -49,6 +82,8 @@
     if (event.key === 'Escape') {
       var open = document.querySelector('[data-dismiss-on-escape]');
       if (open) open.hidden = true;
+      var rail = document.querySelector('.hq-rail[data-open="true"]');
+      if (rail) rail.setAttribute('data-open', 'false');
     }
   });
 

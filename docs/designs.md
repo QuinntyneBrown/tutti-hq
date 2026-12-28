@@ -33,7 +33,7 @@ All reusable UI surfaces in these frames belong in the Angular multi-project wor
 | Local Asset | Purpose |
 | --- | --- |
 | [AGENTS.md](../AGENTS.md) | UI and design restraint rules enforced across all views (no filler copy, no column numbers/meta labels, direct drag handles, quiet `...` menus) |
-| [docs/mocks/index.html](mocks/index.html) | Interactive index of static HTML mocks mirroring every Magic Patterns page, dialog, and notification (`14` screens, `59` mocks verified with `0` errors) |
-| [docs/mocks/manifest.json](mocks/manifest.json) | Machine-readable inventory of all 8 pages, 5 dialogs/menus, and 1 notification family with required states |
+| [docs/mocks/index.html](mocks/index.html) | Interactive index of static HTML mocks mirroring every Magic Patterns page, nested family workspace, dialog, and notification (`16` screens, `69` mocks verified with `0` errors and `0` warnings) |
+| [docs/mocks/manifest.json](mocks/manifest.json) | Machine-readable inventory of all 10 pages, 5 dialogs/menus, and 1 notification family with required states and verified `L2-*` requirement traceability |
 | [docs/mocks/assets/tokens.css](mocks/assets/tokens.css) | Extracted Paper Light & Night Dark CSS custom properties (`108/108` WCAG 2.2 AA contrast pairs passing) |
 | [docs/specs/L1.md](specs/L1.md) & [docs/specs/L2.md](specs/L2.md) | Detailed requirements specification (with MVP scope restricted to Magic Patterns designs per [docs/project-brief.md](project-brief.md)) |

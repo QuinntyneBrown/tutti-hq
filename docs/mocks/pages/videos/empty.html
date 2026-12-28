@@ -7,6 +7,7 @@
 <meta name="mock:kind" content="page">
 <meta name="mock:screen" content="videos">
 <meta name="mock:state" content="empty">
+<meta name="mock:requirements" content="L2-004, L2-005, L2-028, L2-030, L2-037, L2-038">
 <meta name="description" content="Empty Videos page with primary action to create a walkthrough in Chat.">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/ui.css">
@@ -19,11 +20,11 @@
 <div class="hq-app">
   <header class="hq-topbar">
     <div class="hq-topbar__left">
-      <button class="btn btn--ghost btn--icon hq-topbar__menu" type="button" aria-label="Open navigation" aria-expanded="false">
+      <button class="btn btn--ghost btn--icon hq-topbar__menu" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <a class="hq-brand" href="../dashboard/default.html" aria-label="Tutti HQ home">
-        <svg viewBox="0 0 422 94" aria-hidden="true">
+        <svg viewBox="0 0 422 94" role="img" aria-label="tutti hq">
   <svg x="0" y="6" width="76" height="76" viewBox="0 0 64 64">
     <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
@@ -50,22 +51,32 @@
       </a>
     </div>
     <div class="hq-topbar__right">
-      <button class="btn btn--sm" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">☾ Dark</button>
-      <span class="hq-user-avatar" aria-label="Quinntyne Brown">QB</span>
+      <button class="hq-theme-btn" type="button" data-theme-toggle data-theme-icon-only aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <span class="hq-user-avatar" title="Quinntyne Brown" aria-label="Quinntyne Brown">QB</span>
     </div>
   </header>
 
   <div class="hq-body">
-    <nav class="hq-rail" aria-label="Primary">
+    <nav class="hq-rail" aria-label="Primary navigation">
       <a class="hq-rail__link" href="../dashboard/default.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>Dashboard</span></a>
 
       <div>
         <div class="hq-rail__group-row">
           <a class="hq-rail__link" href="../life-stack/default.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5"/></svg><span>Life Stack</span></a>
-          <button class="hq-rail__chevron" type="button" aria-label="Collapse Life Stack" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="hq-rail__chevron" type="button" data-collapse-target="rail-lifestack" data-collapse-label="Life Stack" aria-label="Collapse Life Stack" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
-        <div class="hq-rail__sublist">
-          <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg><span class="truncate">Wife and Kids</span></a>
+        <div class="hq-rail__sublist" id="rail-lifestack">
+          <div>
+            <div class="hq-rail__subrow">
+              <a class="hq-rail__sublink" href="../wife-and-kids/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg><span class="truncate">Wife and Kids</span></a>
+              <button class="hq-rail__subchevron" type="button" data-collapse-target="rail-family" data-collapse-label="Wife and Kids" aria-label="Collapse Wife and Kids" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+            <div class="hq-rail__nested" id="rail-family">
+              <a class="hq-rail__member" href="../family-member/default.html"><span class="hq-rail__member-left"><span class="hq-rail__member-dot hq-rail__member-dot--vanessa" aria-hidden="true"></span><span class="truncate">Vanessa Brown</span></span><span class="hq-rail__member-meta">Wife</span></a>
+              <a class="hq-rail__member" href="../family-member/olivia.html"><span class="hq-rail__member-left"><span class="hq-rail__member-dot hq-rail__member-dot--olivia" aria-hidden="true"></span><span class="truncate">Olivia Brown</span></span><span class="hq-rail__member-meta">10</span></a>
+              <a class="hq-rail__member" href="../family-member/makayla.html"><span class="hq-rail__member-left"><span class="hq-rail__member-dot hq-rail__member-dot--makayla" aria-hidden="true"></span><span class="truncate">Makayla Brown</span></span><span class="hq-rail__member-meta">6</span></a>
+            </div>
+          </div>
           <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="truncate">Photography</span></a>
           <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span class="truncate">Software Consulting</span></a>
           <a class="hq-rail__sublink" href="../life-domain/default.html"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="truncate">Health</span></a>
@@ -82,19 +93,19 @@
       <a class="hq-rail__link" href="../agents/default.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg><span>Agents</span></a>
 
       <div class="hq-rail__recents">
-        <button class="hq-rail__recents-toggle" type="button" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span>Recents</span></button>
-        <div class="stack stack--xs" style="margin-top: var(--space-1);">
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Overnight brief & today’s priorities</span><span class="hq-rail__recent-time">08:15</span></a>
+        <button class="hq-rail__recents-toggle" type="button" data-collapse-target="rail-recents" data-collapse-label="Recents" aria-expanded="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span>Recents</span></button>
+        <div class="stack stack--xs hq-rail__recents-list" id="rail-recents" style="margin-top: var(--space-1);">
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Overnight brief &amp; today’s priorities</span><span class="hq-rail__recent-time">08:15</span></a>
           <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">PR #418 dead-letter retry backoff</span><span class="hq-rail__recent-time">07:58</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Chen family gallery delivery</span><span class="hq-rail__recent-time">Yesterday</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Q4 consulting & photo tax reserve</span><span class="hq-rail__recent-time">Dec 26</span></a>
-          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Weeknight high-protein dinners</span><span class="hq-rail__recent-time">Dec 25</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Chen family gallery delivery &amp; selects</span><span class="hq-rail__recent-time">Yesterday</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Q4 consulting &amp; photo tax reserve</span><span class="hq-rail__recent-time">Dec 26</span></a>
+          <a class="hq-rail__recent-item" href="../chat/default.html"><span class="truncate">Weeknight high-protein family dinners</span><span class="hq-rail__recent-time">Dec 25</span></a>
         </div>
       </div>
     </nav>
 
     <main id="main" class="hq-main">
-      <div class="stack stack--lg"><h1>Videos</h1>
+      <div class="stack stack--lg"><div><h1>Videos</h1><p class="text-sm text-muted" style="margin-top: var(--space-1);">Narrated walkthroughs, meeting highlight clips, and photography studio reels.</p></div>
   <section class="empty">
     <div class="empty__icon" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></div>
     <h2 class="empty__title">No videos yet</h2>
