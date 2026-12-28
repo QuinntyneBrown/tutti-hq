@@ -253,7 +253,7 @@ export class TuttiPopoverComponent {
     @if (open()) {
       <div class="backdrop" (click)="cancel()"></div>
       <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="tutti-confirm-title" aria-describedby="tutti-confirm-desc"
-           (keydown.escape)="cancel()">
+           (keydown)="onKeyDown($event)">
         <div class="dialog__panel dialog__panel--sm">
           <div class="dialog__header">
             <h2 class="dialog__title" id="tutti-confirm-title">{{ heading() }}</h2>
@@ -284,6 +284,30 @@ export class TuttiConfirmDialogComponent {
     setTimeout(() => (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('[data-autofocus]')?.focus());
   }
 
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      this.cancel();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const panel = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('.dialog__panel');
+    if (!panel) return;
+    const focusables = Array.from(
+      panel.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   protected cancel(): void {
     this.open.set(false);
     this.returnFocus?.focus();
@@ -292,14 +316,15 @@ export class TuttiConfirmDialogComponent {
   protected confirm(): void {
     this.open.set(false);
     this.confirmed.emit();
+    this.returnFocus?.focus();
   }
 }
 
-export type TuttiStateKind = 'loading' | 'empty' | 'error' | 'ready';
+export type TuttiStateKind = 'loading' | 'empty' | 'error' | 'no-results' | 'ready';
 
 /**
- * Shared loading / empty / error frame (L2-037). Loading shows accessible skeletons
- * (aria-busy), empty and error offer one clear next action.
+ * Shared loading / empty / no-results / error frame (L2-037, L2-049). Loading shows accessible skeletons
+ * (aria-busy), empty, no-results, and error offer one clear next action.
  */
 @Component({
   selector: 'tutti-state-frame',
@@ -311,6 +336,19 @@ export type TuttiStateKind = 'loading' | 'empty' | 'error' | 'ready';
         <div class="stack stack--sm" aria-busy="true" [attr.aria-label]="loadingLabel()" data-testid="state-loading">
           <span class="skeleton skeleton--title"></span>
           @for (n of skeletonRows(); track $index) {<span class="skeleton skeleton--block"></span>}
+        </div>
+      }
+      @case ('no-results') {
+        <div class="hq-page-state-card" data-testid="state-no-results">
+          <div class="hq-page-state-card__lead">
+            <div class="min-w-0">
+              <div class="hq-page-state-card__title">{{ heading() }}</div>
+              @if (text()) {<div class="hq-page-state-card__detail">{{ text() }}</div>}
+            </div>
+          </div>
+          @if (actionLabel()) {
+            <button class="btn btn--sm" type="button" (click)="action.emit()">{{ actionLabel() }}</button>
+          }
         </div>
       }
       @case ('error') {

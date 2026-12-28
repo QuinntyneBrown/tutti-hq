@@ -18,3 +18,7 @@ export * from './lib/core/actions';
 export * from './lib/core/forms';
 export * from './lib/core/containers';
 export * from './lib/core/feedback';
+export * from './lib/stat-hero/stat-hero';
+export * from './lib/disclosure-list/disclosure-list';
+export * from './lib/video-card/video-card';
+export * from './lib/chat-composer/chat-composer';

@@ -57,7 +57,7 @@ export class TuttiCardComponent {
         role="dialog"
         aria-modal="true"
         [attr.aria-labelledby]="titleId"
-        (keydown.escape)="close()"
+        (keydown)="onKeyDown($event)"
       >
         <div
           class="dialog__panel"
@@ -96,13 +96,41 @@ export class TuttiDialogComponent {
     this.returnFocus = document.activeElement as HTMLElement | null;
     this.open.set(true);
     setTimeout(() => {
-      (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('.dialog__panel button')?.focus();
+      const panel = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('.dialog__panel');
+      const target = panel?.querySelector<HTMLElement>('[data-autofocus], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled])');
+      target?.focus();
     });
   }
 
   close(): void {
     this.open.set(false);
     this.returnFocus?.focus();
+  }
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      this.close();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const panel = (this.host.nativeElement as HTMLElement).querySelector<HTMLElement>('.dialog__panel');
+    if (!panel) return;
+    const focusables = Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   @HostListener('document:keydown.escape')

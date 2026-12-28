@@ -29,6 +29,20 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 | 23 | [docs/issues/028-rebuild-html-mocks-from-new-magic-patterns-designs.md](028-rebuild-html-mocks-from-new-magic-patterns-designs.md) — Rebuild HTML mocks from new Magic Patterns designs | J01 | 2 d | #027 |
 | 24 | [docs/issues/029-extract-design-system-for-rebuilt-html-mocks.md](029-extract-design-system-for-rebuilt-html-mocks.md) — Extract design system for rebuilt HTML mocks | J01 | 1.5 d | #028 |
 | 25 | [docs/issues/030-align-specs-and-detailed-designs.md](030-align-specs-and-detailed-designs.md) — Align requirements specs and detailed software design documents | J01 | 1 d | #029 |
+| 26 | [docs/issues/032-tutti-ui-v2-components-dialogs-and-undo-toasts.md](032-tutti-ui-v2-components-dialogs-and-undo-toasts.md) — Add @tutti/ui v2 primitives, dialogs, and Undo toasts | J14 | 2 d | #030 |
+| 27 | [docs/issues/033-life-stack-metric-overview-and-entries-api.md](033-life-stack-metric-overview-and-entries-api.md) — Metric-first Life Stack overview, live KPIs, and domain entries API | J04 | 1.5 d | #032 |
+| 28 | [docs/issues/034-wife-and-kids-shared-week-and-kids-trackers.md](034-wife-and-kids-shared-week-and-kids-trackers.md) — Wife and Kids Shared Family Week and Olivia/Makayla trackers | J05 | 1.5 d | #033 |
+| 29 | [docs/issues/035-photography-bespoke-workspace.md](035-photography-bespoke-workspace.md) — Photography bespoke shoot pipeline workspace | J15 | 1.5 d | #033 |
+| 30 | [docs/issues/036-software-consulting-bespoke-workspace.md](036-software-consulting-bespoke-workspace.md) — Software Consulting bespoke workspace | J16 | 1 d | #033 |
+| 31 | [docs/issues/037-health-bespoke-workspace.md](037-health-bespoke-workspace.md) — Health bespoke workouts and checkups workspace | J17 | 1 d | #033 |
+| 32 | [docs/issues/038-nutrition-bespoke-workspace.md](038-nutrition-bespoke-workspace.md) — Nutrition bespoke macros and hydration workspace | J18 | 1 d | #033 |
+| 33 | [docs/issues/039-shopping-bespoke-workspace.md](039-shopping-bespoke-workspace.md) — Shopping bespoke checklist workspace with Clear bought Undo | J19 | 1.5 d | #033 |
+| 34 | [docs/issues/040-finance-and-saving-bespoke-workspace.md](040-finance-and-saving-bespoke-workspace.md) — Finance and Saving bespoke workspace | J20 | 1 d | #033 |
+| 35 | [docs/issues/041-simulated-chat-v2-starters-and-turn-disclosure.md](041-simulated-chat-v2-starters-and-turn-disclosure.md) — Simulated agent chat v2 with starters and turn disclosure | J02 | 1 d | #032 |
+| 36 | [docs/issues/042-specialist-agents-v2-hairline-roster-and-modal.md](042-specialist-agents-v2-hairline-roster-and-modal.md) — Specialist agents v2 hairline roster, modal, and custom delete | J10 | 1.5 d | #032 |
+| 37 | [docs/issues/043-settings-v2-appearance-radiogroup-and-folders.md](043-settings-v2-appearance-radiogroup-and-folders.md) — Settings v2 Appearance radiogroup and four trusted folders | J11 | 0.5 d | #032 |
+| 38 | [docs/issues/044-documents-v2-inline-reader-and-undo-delete.md](044-documents-v2-inline-reader-and-undo-delete.md) — Documents v2 inline reader and Undo delete | J12 | 1.5 d | #032 |
+| 39 | [docs/issues/045-videos-v2-chapters-playback-and-e2e-verification.md](045-videos-v2-chapters-playback-and-e2e-verification.md) — Videos v2 chapters playback and full E2E verification | J13 | 1 d | #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044 |
 
 ## Ordered paths
 
@@ -57,6 +71,20 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 23. docs/issues/028-rebuild-html-mocks-from-new-magic-patterns-designs.md
 24. docs/issues/029-extract-design-system-for-rebuilt-html-mocks.md
 25. docs/issues/030-align-specs-and-detailed-designs.md
+26. docs/issues/032-tutti-ui-v2-components-dialogs-and-undo-toasts.md
+27. docs/issues/033-life-stack-metric-overview-and-entries-api.md
+28. docs/issues/034-wife-and-kids-shared-week-and-kids-trackers.md
+29. docs/issues/035-photography-bespoke-workspace.md
+30. docs/issues/036-software-consulting-bespoke-workspace.md
+31. docs/issues/037-health-bespoke-workspace.md
+32. docs/issues/038-nutrition-bespoke-workspace.md
+33. docs/issues/039-shopping-bespoke-workspace.md
+34. docs/issues/040-finance-and-saving-bespoke-workspace.md
+35. docs/issues/041-simulated-chat-v2-starters-and-turn-disclosure.md
+36. docs/issues/042-specialist-agents-v2-hairline-roster-and-modal.md
+37. docs/issues/043-settings-v2-appearance-radiogroup-and-folders.md
+38. docs/issues/044-documents-v2-inline-reader-and-undo-delete.md
+39. docs/issues/045-videos-v2-chapters-playback-and-e2e-verification.md
 
 ## Coverage
 

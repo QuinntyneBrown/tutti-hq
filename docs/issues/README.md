@@ -88,3 +88,18 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [028 — Rebuild HTML mocks from new Magic Patterns designs](028-rebuild-html-mocks-from-new-magic-patterns-designs.md) | Slice | J01 | 2 d | #027 | Completed |
 | [029 — Extract design system for rebuilt HTML mocks](029-extract-design-system-for-rebuilt-html-mocks.md) | Slice | J01 | 1.5 d | #028 | Completed |
 | [030 — Align requirements specs and detailed software design documents](030-align-specs-and-detailed-designs.md) | Slice | J01 | 1 d | #029 | Completed |
+| [031 — Complete Magic Patterns v2 Application Parity](031-epic-magic-patterns-v2-parity.md) | Epic | n/a | 17.5 d | None | In progress |
+| [032 — Add @tutti/ui v2 primitives, dialogs, and Undo toasts](032-tutti-ui-v2-components-dialogs-and-undo-toasts.md) | Slice | J14 | 2 d | #030 | Completed |
+| [033 — Metric-first Life Stack overview, live KPIs, and domain entries API](033-life-stack-metric-overview-and-entries-api.md) | Slice | J04 | 1.5 d | #032 | Open |
+| [034 — Wife and Kids Shared Family Week and Olivia/Makayla trackers](034-wife-and-kids-shared-week-and-kids-trackers.md) | Slice | J05 | 1.5 d | #033 | Open |
+| [035 — Photography bespoke shoot pipeline workspace](035-photography-bespoke-workspace.md) | Slice | J15 | 1.5 d | #033 | Open |
+| [036 — Software Consulting bespoke workspace](036-software-consulting-bespoke-workspace.md) | Slice | J16 | 1 d | #033 | Open |
+| [037 — Health bespoke workouts and checkups workspace](037-health-bespoke-workspace.md) | Slice | J17 | 1 d | #033 | Open |
+| [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md) | Slice | J18 | 1 d | #033 | Open |
+| [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md) | Slice | J19 | 1.5 d | #033 | Open |
+| [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md) | Slice | J20 | 1 d | #033 | Open |
+| [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md) | Slice | J02 | 1 d | #032 | Open |
+| [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md) | Slice | J10 | 1.5 d | #032 | Open |
+| [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md) | Slice | J11 | 0.5 d | #032 | Open |
+| [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md) | Slice | J12 | 1.5 d | #032 | Open |
+| [045 — Videos v2 chapters playback and full E2E verification](045-videos-v2-chapters-playback-and-e2e-verification.md) | Slice | J13 | 1 d | #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044 | Open |
