@@ -162,6 +162,19 @@ public static class MagicPatternsDataSeeder
 
         Add(new LifeArea
         {
+            Id = "projects", Name = "Projects",
+            Tagline = "Open-source GitHub repositories & issues", Category = "Open Source", AgentId = "atlas",
+            HighlightLabel = "Active repositories", HighlightValue = "8 projects",
+            NextMilestone = "Browse aggregate & per-project issues",
+            QuickPrompts =
+            [
+                "Summarize open slices across the Tutti repositories",
+                "Highlight blocked issues waiting on earlier dependencies",
+            ],
+        });
+
+        Add(new LifeArea
+        {
             Id = "photography", Name = "Photography",
             Tagline = "Professional side hustle — bookings, culling, editing & client galleries", Category = "Side hustle", AgentId = "luma",
             HighlightLabel = "Active bookings", HighlightValue = "3 shoots · 1 gallery due",

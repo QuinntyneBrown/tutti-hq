@@ -34,6 +34,7 @@ builder.Services.AddHostedService<WorkspaceBootstrapService>();
 
 builder.Services.AddSingleton<TrustedFolderGuard>();
 builder.Services.AddSingleton<SimulatedAgentEngine>();
+builder.Services.AddSingleton<ProjectIssueReader>();
 builder.Services.AddScoped<AuditLogService>();
 builder.Services.AddScoped<ConversationService>();
 builder.Services.AddScoped<UploadService>();
@@ -94,6 +95,7 @@ app.MapDashboardEndpoints();
 app.MapOperationsEndpoints();
 app.MapLifeStackEndpoints();
 app.MapLifeStackV2Endpoints();
+app.MapProjectsEndpoints();
 app.MapVanessaEndpoints();
 app.MapChatEndpoints();
 app.MapAgentEndpoints();

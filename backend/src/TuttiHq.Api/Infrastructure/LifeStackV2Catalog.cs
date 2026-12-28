@@ -109,7 +109,8 @@ public static class LifeStackV2Catalog
         string areaId,
         IReadOnlyList<LifeAreaEntry> entries,
         decimal vanessaBalance,
-        NutritionDailyState nutrition)
+        NutritionDailyState nutrition,
+        IReadOnlyList<ProjectDto>? projects = null)
     {
         var active = entries.Where(e => e.DeletedAtUtc is null && e.AreaId == areaId).ToList();
         switch (areaId)
@@ -118,6 +119,12 @@ public static class LifeStackV2Catalog
             {
                 var bal = vanessaBalance < 0 ? $"−${Math.Abs(vanessaBalance):N2}" : $"${vanessaBalance:N2}";
                 return (bal, "Vanessa balance · 4 weekly lessons");
+            }
+            case "projects":
+            {
+                var list = projects ?? [];
+                var openTotal = list.Sum(p => p.OpenCount + p.InProgressCount);
+                return ($"{list.Count} {(list.Count == 1 ? "repo" : "repos")}", $"{openTotal} open {(openTotal == 1 ? "issue" : "issues")}");
             }
             case "photography":
             {

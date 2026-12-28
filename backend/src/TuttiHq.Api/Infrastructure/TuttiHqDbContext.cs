@@ -30,6 +30,7 @@ public sealed class TuttiHqDbContext(DbContextOptions<TuttiHqDbContext> options)
     public DbSet<LifeAreaEntry> LifeAreaEntries => Set<LifeAreaEntry>();
     public DbSet<SharedFamilyWeekEvent> SharedFamilyWeekEvents => Set<SharedFamilyWeekEvent>();
     public DbSet<NutritionDailyState> NutritionDailyStates => Set<NutritionDailyState>();
+    public DbSet<Project> Projects => Set<Project>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -116,6 +117,12 @@ public sealed class TuttiHqDbContext(DbContextOptions<TuttiHqDbContext> options)
         {
             e.HasKey(x => x.Id);
             e.Property(x => x.Id).ValueGeneratedNever();
+        });
+
+        modelBuilder.Entity<Project>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.Position);
         });
     }
 

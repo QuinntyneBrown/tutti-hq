@@ -312,3 +312,15 @@ public sealed class NutritionDailyState
     public int ProteinGoalGrams { get; set; } = 185;
     public int CalorieGoal { get; set; } = 2450;
 }
+
+/// <summary>First-class open-source GitHub project tracked under Life Stack (L2-050).</summary>
+public sealed class Project
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string GitHubUrl { get; set; } = "";
+    public string LocalPath { get; set; } = "";
+    public string Category { get; set; } = "Open Source";
+    public string Description { get; set; } = "";
+    public int Position { get; set; }
+}

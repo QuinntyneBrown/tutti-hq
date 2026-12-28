@@ -43,6 +43,10 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 | 37 | [docs/issues/043-settings-v2-appearance-radiogroup-and-folders.md](043-settings-v2-appearance-radiogroup-and-folders.md) — Settings v2 Appearance radiogroup and four trusted folders | J11 | 0.5 d | #032 |
 | 38 | [docs/issues/044-documents-v2-inline-reader-and-undo-delete.md](044-documents-v2-inline-reader-and-undo-delete.md) — Documents v2 inline reader and Undo delete | J12 | 1.5 d | #032 |
 | 39 | [docs/issues/045-videos-v2-chapters-playback-and-e2e-verification.md](045-videos-v2-chapters-playback-and-e2e-verification.md) — Videos v2 chapters playback and full E2E verification | J13 | 1 d | #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044 |
+| 40 | [docs/issues/047-projects-domain-and-issues-api.md](047-projects-domain-and-issues-api.md) — Projects domain and issues viewer API | J21 | 1 d | #045 |
+| 41 | [docs/issues/048-projects-nav-rail-and-workspace.md](048-projects-nav-rail-and-workspace.md) — 4-level nav rail and Projects workspace | J21 | 1 d | #047 |
+| 42 | [docs/issues/049-aggregate-and-project-issues-viewer.md](049-aggregate-and-project-issues-viewer.md) — Aggregate and per-project issues viewer | J22 | 1.5 d | #048 |
+| 43 | [docs/issues/050-projects-and-issues-e2e-audit-and-close-epic.md](050-projects-and-issues-e2e-audit-and-close-epic.md) — Projects and issues E2E audit, docs, and close epic | J22 | 0.5 d | #049 |
 
 ## Ordered paths
 
@@ -85,6 +89,10 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 37. docs/issues/043-settings-v2-appearance-radiogroup-and-folders.md
 38. docs/issues/044-documents-v2-inline-reader-and-undo-delete.md
 39. docs/issues/045-videos-v2-chapters-playback-and-e2e-verification.md
+40. docs/issues/047-projects-domain-and-issues-api.md
+41. docs/issues/048-projects-nav-rail-and-workspace.md
+42. docs/issues/049-aggregate-and-project-issues-viewer.md
+43. docs/issues/050-projects-and-issues-e2e-audit-and-close-epic.md
 
 ## Coverage
 

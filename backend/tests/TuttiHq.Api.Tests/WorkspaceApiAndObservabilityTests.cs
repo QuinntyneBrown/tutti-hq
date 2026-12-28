@@ -47,7 +47,8 @@ public sealed class WorkspaceApiAndObservabilityTests
         Assert.Contains(snapshot.Dashboards, d => d.Name == "Consulting Command");
         Assert.Contains(snapshot.Dashboards, d => d.Name == "Photo Side Hustle");
 
-        Assert.Equal(7, snapshot.LifeAreas.Count);
+        Assert.Equal(8, snapshot.LifeAreas.Count);
+        Assert.Equal(8, snapshot.Projects.Count);
 
         Assert.Equal(3, snapshot.FamilyMembers.Count);
         var vanessa = snapshot.FamilyMembers.Single(m => m.Name == "Vanessa Brown");
@@ -91,7 +92,8 @@ public sealed class WorkspaceApiAndObservabilityTests
             var seededAgain = await MagicPatternsDataSeeder.SeedAsync(db, DateTime.UtcNow);
             Assert.False(seededAgain);
             Assert.Equal(3, await db.Dashboards.CountAsync());
-            Assert.Equal(7, await db.LifeAreas.CountAsync());
+            Assert.Equal(8, await db.LifeAreas.CountAsync());
+            Assert.Equal(8, await db.Projects.CountAsync());
             Assert.Equal(3, await db.FamilyMembers.CountAsync());
             Assert.Equal(8, await db.Agents.CountAsync());
         });

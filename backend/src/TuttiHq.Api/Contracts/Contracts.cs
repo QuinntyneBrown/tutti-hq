@@ -59,6 +59,76 @@ public sealed record NutritionDailyStateDto(
     int ProteinGoalGrams,
     int CalorieGoal);
 
+public sealed record ProjectDto(
+    string Id,
+    string Name,
+    string GitHubUrl,
+    string LocalPath,
+    string Category,
+    string Description,
+    int Position,
+    bool HasViewer,
+    int OpenCount,
+    int InProgressCount,
+    int CompletedCount,
+    int TotalCount,
+    double RemainingEffortDays);
+
+public sealed record ProjectIssueDependencyDto(
+    string Number,
+    string Title,
+    string Status,
+    string? FileName,
+    bool Resolved);
+
+public sealed record ProjectIssueDto(
+    string ProjectId,
+    string ProjectName,
+    string Number,
+    string FileName,
+    string Title,
+    string Status,
+    string StatusLabel,
+    string Type,
+    string Journey,
+    double EffortDays,
+    IReadOnlyList<string> DependsOn,
+    IReadOnlyList<string> BlockedBy,
+    IReadOnlyList<ProjectIssueDependencyDto> Dependencies,
+    int CheckedCount,
+    int TotalChecks,
+    string Content);
+
+public sealed record IssuesSummaryDto(
+    int Total,
+    int Open,
+    int InProgress,
+    int Completed,
+    int Blocked,
+    double RemainingEffortDays,
+    int IndexedProjects,
+    int ProjectsWithViewer);
+
+public sealed record ProjectIssuesResponseDto(
+    ProjectDto Project,
+    bool HasViewer,
+    string? OverviewMarkdown,
+    IssuesSummaryDto Summary,
+    IReadOnlyList<ProjectIssueDto> Issues);
+
+public sealed record AggregateIssuesResponseDto(
+    IssuesSummaryDto Summary,
+    int TotalMatched,
+    int Skip,
+    int Take,
+    IReadOnlyList<ProjectIssueDto> Issues);
+
+public sealed record ProjectDocDto(
+    string ProjectId,
+    string Path,
+    string Title,
+    string Content);
+
 public sealed record ClearBoughtResponse(string BatchId, IReadOnlyList<string> ClearedIds);
 
 public sealed record FamilyMemberDto(
@@ -187,7 +257,8 @@ public sealed record WorkspaceSnapshotDto(
     VanessaWorkspaceDto Vanessa,
     IReadOnlyList<LifeAreaEntryDto> LifeAreaEntries,
     IReadOnlyList<SharedFamilyWeekEventDto> SharedFamilyWeek,
-    NutritionDailyStateDto NutritionState);
+    NutritionDailyStateDto NutritionState,
+    IReadOnlyList<ProjectDto> Projects);
 
 public sealed record DeleteDashboardResponse(string DefaultDashboardId, IReadOnlyList<DashboardDto> Dashboards);
 
@@ -291,6 +362,21 @@ public sealed record CreateSharedWeekEventRequest(
     string? Subtitle,
     string? Category,
     string? Detail);
+
+public sealed record CreateProjectRequest(
+    string? Id,
+    string? Name,
+    string? GitHubUrl,
+    string? LocalPath,
+    string? Category,
+    string? Description);
+
+public sealed record UpdateProjectRequest(
+    string? Name,
+    string? GitHubUrl,
+    string? LocalPath,
+    string? Category,
+    string? Description);
 
 public static class Map
 {

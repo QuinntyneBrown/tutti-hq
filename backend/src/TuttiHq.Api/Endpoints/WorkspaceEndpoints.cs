@@ -29,7 +29,7 @@ public static class WorkspaceEndpoints
             ? Results.Ok(new HealthResponse("Healthy"))
             : Results.Json(new HealthResponse("Unhealthy"), statusCode: StatusCodes.Status503ServiceUnavailable);
 
-    private static async Task<IResult> GetSnapshot(TuttiHqDbContext db, CancellationToken ct)
+    private static async Task<IResult> GetSnapshot(TuttiHqDbContext db, ProjectIssueReader issueReader, CancellationToken ct)
     {
         var settings = await db.Settings.AsNoTracking().SingleAsync(ct);
         var trusted = await TrustedFolderPaths(db, ct);
@@ -51,6 +51,12 @@ public static class WorkspaceEndpoints
         var sharedWeek = await db.SharedFamilyWeekEvents.AsNoTracking().OrderBy(e => e.Position).ToListAsync(ct);
         var nutrition = await db.NutritionDailyStates.AsNoTracking().SingleOrDefaultAsync(s => s.Id == 1, ct)
             ?? new NutritionDailyState { Id = 1 };
+        var projects = await db.Projects.AsNoTracking().OrderBy(p => p.Position).ThenBy(p => p.Name).ToListAsync(ct);
+        var projectDtos = new List<ProjectDto>(projects.Count);
+        foreach (var project in projects)
+        {
+            projectDtos.Add(await issueReader.SummarizeProjectAsync(project, ct));
+        }
 
         var tasksByOwner = tasks.ToLookup(t => (t.OwnerKind, t.OwnerId));
 
@@ -65,7 +71,7 @@ public static class WorkspaceEndpoints
             telemetry.Select(t => new TelemetryDto(t.Label, t.Value)).ToList(),
             areas.Select(a =>
             {
-                var (metric, note) = LifeStackV2Catalog.ComputeHeadline(a.Id, entries, vanessa.Balance, nutrition);
+                var (metric, note) = LifeStackV2Catalog.ComputeHeadline(a.Id, entries, vanessa.Balance, nutrition, projectDtos);
                 return a.ToDto(tasksByOwner[(TaskOwnerKinds.LifeArea, a.Id)], metric, note);
             }).ToList(),
             members.Select(m => m.ToDto(tasksByOwner[(TaskOwnerKinds.FamilyMember, m.Id)])).ToList(),
@@ -77,7 +83,8 @@ public static class WorkspaceEndpoints
             vanessa,
             entries.Select(e => e.ToDto()).ToList(),
             sharedWeek.Select(e => e.ToDto()).ToList(),
-            nutrition.ToDto()));
+            nutrition.ToDto(),
+            projectDtos));
     }
 
     private static async Task<IResult> ListConversations(int? skip, int? take, TuttiHqDbContext db, CancellationToken ct)
