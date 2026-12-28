@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility — Tutti HQ design system</title>
+<meta name="description" content="WCAG 2.2 AA commitments, component accessibility contract, and verification checklist for Tutti HQ.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html" aria-label="Tutti HQ Design System home"><svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Tutti HQ mark">
+  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9.5" fill="var(--color-brand-signal)"/>
+</svg><span>Tutti HQ DS</span></a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Night</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/segmented-control.html">Segmented control</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/popover.html">Popover</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/brand-mark.html">Brand mark</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback-and-loading.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation-and-page-structure.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs-and-overlays.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/data-tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content-and-tone.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Foundation · Inclusive design</p>
+      <h1>Accessibility</h1>
+      <p class="ds-lead">WCAG 2.2 AA baked into every token, landmark, keyboard shortcut, focus ring, and ARIA widget pattern.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill ds-pill--ok">144/144 contrast pairs</span><span class="ds-pill">WAI-ARIA APG</span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#perceivable">Perceivable</a></li><li><a href="#operable">Operable</a></li><li><a href="#understandable">Understandable &amp; Robust</a></li><li><a href="#usage">Verification</a></li><li><a href="#tokens">Tokens</a></li></ul>
+    </header>
+
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Tutti HQ targets <strong>WCAG 2.2 Level AA</strong> by construction across both Paper Light and Night Dark themes. Every component page documents seven mandatory contracts: Role &amp; ARIA pattern, Keyboard map, Focus management, Labelling, Live contrast pairs, Motion, and Touch target sizing.</p>
+    </section>
+
+    <section class="ds-section" id="perceivable"><h2><a href="#perceivable">Perceivable</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Requirement</th><th scope="col">WCAG SC</th><th scope="col">Tutti HQ system rule</th></tr></thead>
+        <tbody>
+          <tr><td>Text contrast</td><td>1.4.3</td><td>Body, label, and secondary text ≥ 4.5:1 across all surfaces in Paper Light &amp; Night Dark (verified by <code>check_contrast.py</code>).</td></tr>
+          <tr><td>Non-text contrast</td><td>1.4.11</td><td>Input borders, focus rings, meaningful icons, and checked priority boxes ≥ 3:1 against adjacent fills.</td></tr>
+          <tr><td>Use of colour</td><td>1.4.1</td><td>Status badges pair colour with text; inline links are underlined; invalid fields pair red borders with warning icon + text.</td></tr>
+          <tr><td>Resize &amp; reflow</td><td>1.4.4, 1.4.10</td><td>All typography and spacing in <code>rem</code>; zero horizontal page overflow down to 320px/360px.</td></tr>
+          <tr><td>Images &amp; icons</td><td>1.1.1</td><td>Informative SVGs (such as <code>TuttiHqLockup</code>) expose <code>role="img" aria-label</code>; decorative icons set <code>aria-hidden="true"</code>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="operable"><h2><a href="#operable">Operable</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Requirement</th><th scope="col">WCAG SC</th><th scope="col">Tutti HQ system rule</th></tr></thead>
+        <tbody>
+          <tr><td>Keyboard operability</td><td>2.1.1, 2.1.2</td><td>Every control reachable by Tab/Shift+Tab; modals trap focus and release on Escape; no nested interactive controls.</td></tr>
+          <tr><td>Focus visible &amp; not obscured</td><td>2.4.7, 2.4.11</td><td>Shared <code>2px --color-focus-ring</code> with <code>2px</code> offset on <code>:focus-visible</code>; <code>scroll-padding-top</code> clears the 56px sticky top bar.</td></tr>
+          <tr><td>Target size</td><td>2.5.8</td><td>Every control ≥ 24×24px (<code>--target-min</code>); primary buttons 40–48px; Signal FAB 56px.</td></tr>
+          <tr><td>Dragging alternatives</td><td>2.5.7</td><td>Dashboard Edit mode supports keyboard focusable <code>role="separator"</code> resize handles (ArrowLeft/ArrowRight) and card menu actions alongside pointer drag.</td></tr>
+          <tr><td>Skip &amp; landmarks</td><td>2.4.1, 2.4.2</td><td><code>.skip-link</code> to <code>#main</code>, semantic <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, unique <code>&lt;title&gt;</code>, and single <code>&lt;h1&gt;</code> per page.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="understandable"><h2><a href="#understandable">Understandable &amp; Robust</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Requirement</th><th scope="col">WCAG SC</th><th scope="col">Tutti HQ system rule</th></tr></thead>
+        <tbody>
+          <tr><td>Labels &amp; errors</td><td>3.3.1, 3.3.2, 3.3.3</td><td>Every control has a visible or programmatically associated label; errors use <code>aria-invalid="true"</code> + <code>aria-describedby</code> and name how to fix the issue.</td></tr>
+          <tr><td>Error prevention</td><td>3.3.4</td><td>Destructive actions (Delete dashboard, Delete card) require explicit confirmation or offer Undo via workspace toast.</td></tr>
+          <tr><td>Name, role, value</td><td>4.1.2</td><td>Native HTML first (<code>&lt;button&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>); WAI-ARIA Authoring Practices for tabs, menus, dialogs, and switches.</td></tr>
+          <tr><td>Status messages</td><td>4.1.3</td><td>Info/success toasts announce via <code>role="status"</code> (polite); danger/error toasts and inline error summaries use <code>role="alert"</code>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="usage"><h2><a href="#usage">Verification procedure</a></h2>
+      <ul class="ds-checklist">
+        <li>Run <code>check_contrast.py docs/design-system/tokens/tokens.css</code> (0 failures across light &amp; dark).</li>
+        <li>Run <code>check_design_system.py docs/design-system</code> (0 errors on landmarks, headings, labels, accessible names, links, and raw colours).</li>
+        <li>Keyboard-tab through interactive examples, test 360px and 1280px viewports in both themes, and verify <code>prefers-reduced-motion</code> and <code>forced-colors</code>.</li>
+      </ul>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Accessibility-critical tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Purpose</th><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Focus outline colour</td><td><code>--color-focus-ring</code></td><td><span data-token="--color-focus-ring"></span></td></tr>
+          <tr><td>Focus outline width</td><td><code>--focus-ring-width</code></td><td><span data-token="--focus-ring-width"></span></td></tr>
+          <tr><td>Focus outline offset</td><td><code>--focus-ring-offset</code></td><td><span data-token="--focus-ring-offset"></span></td></tr>
+          <tr><td>Minimum target size</td><td><code>--target-min</code></td><td><span data-token="--target-min"></span></td></tr>
+          <tr><td>Comfortable target size</td><td><code>--target-comfortable</code></td><td><span data-token="--target-comfortable"></span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    
+    <footer class="ds-footer"><span>Tutti HQ design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-28</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

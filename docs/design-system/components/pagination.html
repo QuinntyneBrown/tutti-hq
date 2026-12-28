@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination — Tutti HQ design system</title>
+<meta name="description" content="Numbered and simple prev/next pagination controls for multi-page document or activity sets.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html" aria-label="Tutti HQ Design System home"><svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Tutti HQ mark">
+  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9.5" fill="var(--color-brand-signal)"/>
+</svg><span>Tutti HQ DS</span></a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Night</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/segmented-control.html">Segmented control</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/popover.html">Popover</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/brand-mark.html">Brand mark</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback-and-loading.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation-and-page-structure.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs-and-overlays.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/data-tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content-and-tone.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Navigation</p>
+      <h1>Pagination</h1>
+      <p class="ds-lead">Pagination breaks large document or log lists into predictable pages with direct jump controls.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>&lt;nav aria-label="Pagination"&gt;</code></span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don&#x27;t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use pagination when a list grows beyond a single scannable screen (typically > 25 rows). Keep pagination calm and centered or right-aligned below the list container.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <nav aria-label="Sample pagination"><ul class="pagination"><li><a class="pagination__item" href="#anatomy" aria-disabled="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Prev</a></li><li><a class="pagination__item" href="#anatomy" aria-current="page">1</a></li><li><a class="pagination__item" href="#anatomy">2</a></li><li><a class="pagination__item" href="#anatomy">3</a></li><li><a class="pagination__item" href="#anatomy">Next<svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></li></ul></nav>
+          <span class="ds-callout" style="left: 14%; top: 24%;" aria-hidden="true">1</span><span class="ds-callout" style="left: 41%; top: 76%;" aria-hidden="true">2</span><span class="ds-callout" style="left: 86%; top: 24%;" aria-hidden="true">3</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Previous button</b><small>Disabled on page 1 via <code>aria-disabled="true"</code>.</small></div></li>
+        <li><div><b>Current page</b><small>Signal accent pill marked <code>aria-current="page"</code>.</small></div></li>
+        <li><div><b>Next button</b><small>Advances one page and restores scroll to top of list.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--stack"><div class="stack"><nav aria-label="Numbered pagination"><ul class="pagination"><li><button class="pagination__item" type="button" disabled><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Prev</button></li><li><button class="pagination__item" type="button" aria-current="page">1</button></li><li><button class="pagination__item" type="button">2</button></li><li><button class="pagination__item" type="button">3</button></li><li><span class="pagination__item text-muted" aria-hidden="true">…</span></li><li><button class="pagination__item" type="button">12</button></li><li><button class="pagination__item" type="button">Next<svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></li></ul></nav><nav aria-label="Compact pagination"><div class="cluster cluster--between" style="width: 100%;"><span class="text-caption text-muted mono">Showing 1–20 of 84</span><ul class="pagination"><li><button class="pagination__item" type="button" disabled>Previous</button></li><li><button class="pagination__item" type="button">Next</button></li></ul></div></nav></div></div>
+        <div class="ds-example__caption"><span>Numbered pagination with ellipsis (top) and compact prev/next bar (bottom).</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;nav aria-label=&quot;Pagination&quot;&gt;&lt;ul class=&quot;pagination&quot;&gt;&lt;li&gt;&lt;a class=&quot;pagination__item&quot; href=&quot;?p=1&quot; aria-current=&quot;page&quot;&gt;1&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Pagination items share one 32px square minimum size (--control-height-sm)."><h2><a href="#sizes">Sizes</a></h2><p class="ds-na">Pagination items share one 32px square minimum size (--control-height-sm).</p></section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Interactive states are demonstrated statically with <code>data-state</code> alongside native attributes so every combination can be audited in Paper Light and Night Dark.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Variant</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Current</th><th scope="col">Disabled</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Page item</th><td><button class="pagination__item" type="button">2</button></td><td><button class="pagination__item" type="button" data-state="hover">2</button></td><td><button class="pagination__item" type="button" data-state="focus">2</button></td><td><button class="pagination__item" type="button" aria-current="page">1</button></td><td><button class="pagination__item" type="button" disabled>Prev</button></td></tr>
+          
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><ul class="pagination"><li><button class="pagination__item" type="button" disabled>Prev</button></li><li><button class="pagination__item" type="button" aria-current="page">1</button></li><li><button class="pagination__item" type="button">2</button></li><li><button class="pagination__item" type="button">Next</button></li></ul></div>
+        <div data-theme="dark"><ul class="pagination"><li><button class="pagination__item" type="button" disabled>Prev</button></li><li><button class="pagination__item" type="button" aria-current="page">1</button></li><li><button class="pagination__item" type="button">2</button></li><li><button class="pagination__item" type="button">Next</button></li></ul></div>
+      </div>
+      
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul><li>On <code>360px</code> phones, switch to compact Previous / Page X of Y / Next controls so numbers never wrap across multiple rows.</li></ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Current page uses <code>--color-accent</code> and <code>--color-fg-on-accent</code>; hovered items use <code>--color-bg-subtle</code>.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p><code>&lt;nav aria-label="Pagination"&gt;</code> containing an unordered list of links or buttons.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd> / <kbd>Enter</kbd></td><td>Steps across page controls and activates the selected page.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Shared 2px <code>--color-focus-ring</code>.</p>
+      <h3>Labelling</h3>
+      <p>Current page uses <code>aria-current="page"</code>; numbered links can include <code>aria-label="Page 2"</code>.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Current page on accent</span><span class="ds-pair__ratio" data-contrast="--color-fg-on-accent|--color-accent" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Default page on surface</span><span class="ds-pair__ratio" data-contrast="--color-fg-muted|--color-bg-surface" data-min="4.5"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Instant or 120ms hover background shift.</p>
+      <h3>Touch</h3>
+      <p>32×32px minimum target size with 4px spacing.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul><li>Display counts in tabular monospace (<code>Showing 1–20 of 84</code>).</li></ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><ul class="pagination"><li><button class="pagination__item" type="button" disabled>Prev</button></li><li><button class="pagination__item" type="button" aria-current="page">1</button></li><li><button class="pagination__item" type="button">Next</button></li></ul></div><figcaption>Keep Previous disabled (visible) on page 1 so layout positions stay stable.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><ul class="pagination"><li><button class="pagination__item" type="button">1</button></li><li><button class="pagination__item" type="button">2</button></li><li><button class="pagination__item" type="button">3</button></li><li><button class="pagination__item" type="button">4</button></li><li><button class="pagination__item" type="button">5</button></li><li><button class="pagination__item" type="button">6</button></li></ul></div><figcaption>Render dozens of unbroken page buttons without truncation.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><span class="mono text-caption">Page 1 of 4</span></div><figcaption>Use compact prev/next on phones.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><span class="text-caption">Load more items…</span></div><figcaption>Mix infinite scroll with pagination on the same list.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Paper Light</th><th scope="col">Night Dark</th></tr></thead>
+        <tbody><tr><td>Current fill</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr><tr><td>Current text</td><td><code>--color-fg-on-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-fg-on-accent" data-swatch></i><span data-token="--color-fg-on-accent"></span></span></td></tr><tr><td>Item size</td><td><code>--control-height-sm</code></td><td colspan="2"><span data-token="--control-height-sm"></span></td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;nav aria-label=&quot;Pagination&quot;&gt;
+  &lt;ul class=&quot;pagination&quot;&gt;
+    &lt;li&gt;&lt;button class=&quot;pagination__item&quot; type=&quot;button&quot; aria-current=&quot;page&quot;&gt;1&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button class=&quot;pagination__item&quot; type=&quot;button&quot;&gt;2&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead>
+        <tbody><tr><td><code>.pagination</code></td><td>Flex container list.</td></tr><tr><td><code>.pagination__item</code></td><td>Individual page button or anchor.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these synced Tutti HQ mocks (and targeted for the Angular shared components library):</p>
+      <ul><li><a href="../../mocks/pages/documents/default.html">pages/documents/default</a> — Core starred navigation pattern for growing document lists</li></ul>
+      <p><strong>Drift fixed during extraction:</strong> Added as part of the starred core catalog to support paginated document and history views.</p>
+    </section>
+    <footer class="ds-footer"><span>Tutti HQ design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-28</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

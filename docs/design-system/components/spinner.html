@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinner — Tutti HQ design system</title>
+<meta name="description" content="Lightweight circular status indicators for busy buttons and short inline async actions.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html" aria-label="Tutti HQ Design System home"><svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Tutti HQ mark">
+  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9.5" fill="var(--color-brand-signal)"/>
+</svg><span>Tutti HQ DS</span></a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Night</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/segmented-control.html">Segmented control</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/popover.html">Popover</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/brand-mark.html">Brand mark</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback-and-loading.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation-and-page-structure.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs-and-overlays.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/data-tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content-and-tone.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Feedback</p>
+      <h1>Spinner</h1>
+      <p class="ds-lead">Spinners signal brief in-flight actions such as saving a folder, adding a card, or awaiting a simulated agent reply.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>role="status"</code></span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don&#x27;t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Use spinners for short waits inside buttons (<code>aria-busy="true"</code>) or inline status rows. For full page or card loads, prefer <a href="skeleton.html">Skeleton</a> placeholders so the layout shape stays calm.</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <div class="cluster"><span class="spinner" role="status"><span class="visually-hidden">Running scheduled job</span></span><span class="text-sm">Running Morning standup brief…</span></div>
+          <span class="ds-callout" style="left: 22%; top: 50%;" aria-hidden="true">1</span><span class="ds-callout" style="left: 64%; top: 50%;" aria-hidden="true">2</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Rotating arc</b><small>2px ring with <code>--color-accent</code> leading edge rotating at <code>--duration-spin</code> (800ms).</small></div></li>
+        <li><div><b>Status text</b><small>Visible or visually-hidden text inside <code>role="status"</code>.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas"><div class="cluster cluster--md"><div class="cluster"><span class="spinner spinner--sm" role="status"><span class="visually-hidden">Saving</span></span><span class="text-sm">Saving folder…</span></div><button class="btn btn--primary" type="button" aria-busy="true">Saving</button></div></div>
+        <div class="ds-example__caption"><span>Inline spinner with label and button busy state.</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;span class=&quot;spinner&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading…&lt;/span&gt;&lt;/span&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes"><h2><a href="#sizes">Sizes</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas"><span class="spinner spinner--sm" aria-hidden="true"></span><span>Small · 16px</span><span class="spinner" aria-hidden="true"></span><span>Medium · 20px</span><span class="spinner spinner--lg" aria-hidden="true"></span><span>Large · 24px</span></div>
+        <div class="ds-example__caption"><span>Small (16px), Medium (20px), and Large (24px) mapped to --icon-size-* tokens.</span></div>
+      </div>
+    </section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Interactive states are demonstrated statically with <code>data-state</code> alongside native attributes so every combination can be audited in Paper Light and Night Dark.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Variant</th><th scope="col">Small</th><th scope="col">Medium</th><th scope="col">Large</th><th scope="col">Inside busy button</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Spinner</th><td><span class="spinner spinner--sm" aria-hidden="true"></span></td><td><span class="spinner" aria-hidden="true"></span></td><td><span class="spinner spinner--lg" aria-hidden="true"></span></td><td><button class="btn btn--primary btn--sm" type="button" aria-busy="true">Save</button></td></tr>
+          
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="cluster"><span class="spinner" aria-hidden="true"></span><span class="text-sm">Checking folder permissions…</span></div></div>
+        <div data-theme="dark"><div class="cluster"><span class="spinner" aria-hidden="true"></span><span class="text-sm">Checking folder permissions…</span></div></div>
+      </div>
+      
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul><li>Inline spinners remain crisp and aligned beside wrapped text on all viewports.</li></ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Ring track uses <code>--color-border-strong</code> with <code>--color-accent</code> top segment.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p><code>role="status"</code> with visually hidden descriptive text (<code>Loading agents…</code>).</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td>—</td><td>Non-interactive.</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Not focusable.</p>
+      <h3>Labelling</h3>
+      <p>Never render a standalone spinner without an accessible announcement.</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Active arc on surface</span><span class="ds-pair__ratio" data-contrast="--color-accent|--color-bg-surface" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Rotates at <code>--duration-spin</code> (800ms); functional busy indicators remain clear even when decorative motion is reduced.</p>
+      <h3>Touch</h3>
+      <p>Non-interactive.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul><li>Say specifically what is happening: <code>Adding folder…</code>, <code>Thinking…</code>.</li></ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="cluster"><span class="spinner spinner--sm" aria-hidden="true"></span><span class="text-sm">Adding folder…</span></div></div><figcaption>Use spinners for short inline or button-scoped waits.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><span class="spinner spinner--lg" aria-hidden="true"></span></div><figcaption>Replace an entire Dashboard view with one giant spinner instead of Skeleton cards.</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><button class="btn btn--primary" type="button" aria-busy="true">Save</button></div><figcaption>Keep button width fixed during loading.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><button class="btn btn--primary" type="button">...</button></div><figcaption>Collapse button width and shift neighbouring buttons.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Paper Light</th><th scope="col">Night Dark</th></tr></thead>
+        <tbody><tr><td>Arc accent</td><td><code>--color-accent</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-accent" data-swatch></i><span data-token="--color-accent"></span></span></td></tr><tr><td>Track border</td><td><code>--color-border-strong</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td></tr><tr><td>Spin cycle</td><td><code>--duration-spin</code></td><td colspan="2"><span data-token="--duration-spin"></span></td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;span class=&quot;spinner spinner--sm&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Saving…&lt;/span&gt;&lt;/span&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead>
+        <tbody><tr><td><code>.spinner / .spinner--sm / .spinner--lg</code></td><td>Circular loading indicators.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these synced Tutti HQ mocks (and targeted for the Angular shared components library):</p>
+      <ul><li><a href="../../mocks/dialogs/add-card/busy.html">dialogs/add-card/busy</a> — Busy button spinner inside Add card menu</li><li><a href="../../mocks/pages/settings/submitting.html">pages/settings/submitting</a> — Busy submit button in Settings</li></ul>
+      <p><strong>Drift fixed during extraction:</strong> Normalized raw <code>0.8s</code> spin duration to <code>--duration-spin</code> and sizes to <code>--icon-size-*</code>.</p>
+    </section>
+    <footer class="ds-footer"><span>Tutti HQ design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-28</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

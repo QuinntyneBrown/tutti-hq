@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — Tutti HQ design system</title>
+<meta name="description" content="Operational dashboard cards (Live and Edit modes), Life Stack domain cards, family cards, and video cards.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+  <nav class="ds-nav" aria-label="Design system">
+    <div class="ds-nav__brand">
+      <a href="../index.html" aria-label="Tutti HQ Design System home"><svg viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="Tutti HQ mark">
+  <path d="M 35 52.5 H 21.5 A 10 10 0 0 1 11.5 42.5 V 21.5 A 10 10 0 0 1 21.5 11.5 H 42.5 A 10 10 0 0 1 52.5 21.5 V 35" fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="51.75" cy="51.75" r="6.25" fill="currentColor"/>
+  <circle cx="32" cy="32" r="9.5" fill="var(--color-brand-signal)"/>
+</svg><span>Tutti HQ DS</span></a>
+      <button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Night</button>
+    </div>
+    <details open><summary>Foundations</summary><ul>
+      <li><a href="../foundations/color.html">Color</a></li>
+      <li><a href="../foundations/typography.html">Typography</a></li>
+      <li><a href="../foundations/spacing.html">Spacing</a></li>
+      <li><a href="../foundations/layout.html">Layout</a></li>
+      <li><a href="../foundations/elevation.html">Elevation</a></li>
+      <li><a href="../foundations/shape.html">Shape</a></li>
+      <li><a href="../foundations/motion.html">Motion</a></li>
+      <li><a href="../foundations/iconography.html">Iconography</a></li>
+      <li><a href="../foundations/theming.html">Theming</a></li>
+      <li><a href="../foundations/responsive.html">Responsive</a></li>
+      <li><a href="../foundations/accessibility.html">Accessibility</a></li>
+      <li><a href="../foundations/content.html">Content</a></li>
+    </ul></details>
+    <details open><summary>Components</summary><ul>
+      <li><a href="../components/button.html">Button</a></li>
+      <li><a href="../components/segmented-control.html">Segmented control</a></li>
+      <li><a href="../components/link.html">Link</a></li>
+      <li><a href="../components/menu.html">Menu</a></li>
+      <li><a href="../components/text-field.html">Text field</a></li>
+      <li><a href="../components/textarea.html">Textarea</a></li>
+      <li><a href="../components/select.html">Select</a></li>
+      <li><a href="../components/checkbox.html">Checkbox</a></li>
+      <li><a href="../components/radio-group.html">Radio group</a></li>
+      <li><a href="../components/switch.html">Switch</a></li>
+      <li><a href="../components/file-upload.html">File upload</a></li>
+      <li><a href="../components/form-field.html">Form field</a></li>
+      <li><a href="../components/form-layout.html">Form layout</a></li>
+      <li><a href="../components/top-bar.html">Top bar</a></li>
+      <li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li>
+      <li><a href="../components/tabs.html">Tabs</a></li>
+      <li><a href="../components/breadcrumb.html">Breadcrumb</a></li>
+      <li><a href="../components/pagination.html">Pagination</a></li>
+      <li><a href="../components/skip-link.html">Skip link</a></li>
+      <li><a href="../components/card.html">Card</a></li>
+      <li><a href="../components/dialog.html">Dialog</a></li>
+      <li><a href="../components/popover.html">Popover</a></li>
+      <li><a href="../components/tooltip.html">Tooltip</a></li>
+      <li><a href="../components/divider.html">Divider</a></li>
+      <li><a href="../components/layout-primitives.html">Layout primitives</a></li>
+      <li><a href="../components/table.html">Table</a></li>
+      <li><a href="../components/list.html">List</a></li>
+      <li><a href="../components/description-list.html">Description list</a></li>
+      <li><a href="../components/avatar.html">Avatar</a></li>
+      <li><a href="../components/badge.html">Badge</a></li>
+      <li><a href="../components/chip.html">Chip</a></li>
+      <li><a href="../components/brand-mark.html">Brand mark</a></li>
+      <li><a href="../components/toast.html">Toast</a></li>
+      <li><a href="../components/alert.html">Alert</a></li>
+      <li><a href="../components/inline-message.html">Inline message</a></li>
+      <li><a href="../components/progress-bar.html">Progress bar</a></li>
+      <li><a href="../components/spinner.html">Spinner</a></li>
+      <li><a href="../components/skeleton.html">Skeleton</a></li>
+      <li><a href="../components/empty-state.html">Empty state</a></li>
+      <li><a href="../components/error-page.html">Error page</a></li>
+    </ul></details>
+    <details open><summary>Patterns</summary><ul>
+      <li><a href="../patterns/forms.html">Forms</a></li>
+      <li><a href="../patterns/feedback-and-loading.html">Feedback and loading</a></li>
+      <li><a href="../patterns/empty-and-error-states.html">Empty and error states</a></li>
+      <li><a href="../patterns/navigation-and-page-structure.html">Navigation and page structure</a></li>
+      <li><a href="../patterns/dialogs-and-overlays.html">Dialogs and overlays</a></li>
+      <li><a href="../patterns/data-tables-and-lists.html">Data tables and lists</a></li>
+      <li><a href="../patterns/notifications.html">Notifications</a></li>
+      <li><a href="../patterns/content-and-tone.html">Content and tone</a></li>
+    </ul></details>
+  </nav>
+  <main id="main" class="ds-main">
+    <header class="ds-header">
+      <p class="ds-kicker">Component · Containers</p>
+      <h1>Card</h1>
+      <p class="ds-lead">Cards group cohesive operational blocks on Paper Light and Night Dark surfaces with calm borders and quiet overflow actions.</p>
+      <div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill"><code>&lt;section class="hq-card"&gt;</code></span></div>
+      <ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#theming">Theming</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don&#x27;t</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#code">Code</a></li><li><a href="#sources">Sources</a></li></ul>
+    </header>
+    <section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+      <p>Tutti HQ cards cover four primary surfaces: Dashboard operational cards (<code>.hq-card</code> supporting Live/Edit drag and right-edge resize handles), Life Stack domain &amp; Agent cards (<code>.hq-domain-card</code>), Wife and Kids member cards (<code>.hq-member-card</code>), and 16:9 media cards (<code>.hq-video-card</code>).</p>
+    </section>
+
+    <section class="ds-section" id="anatomy"><h2><a href="#anatomy">Anatomy</a></h2>
+      <div class="ds-anatomy">
+        <figure class="ds-anatomy__figure">
+          <section class="hq-card hq-card--edit" style="width: 100%; max-width: 24rem;"><div class="hq-card__head"><div class="hq-card__title-wrap"><span class="hq-drag-handle" aria-hidden="true"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/></svg></span><strong class="hq-card__title">Meetings</strong></div><button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Meetings menu"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button></div><div class="hq-card__body"><p class="text-sm text-muted">Morning architecture triage · 12:40</p></div><div class="hq-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize Meetings card" tabindex="0"></div></section>
+          <span class="ds-callout" style="left: 14%; top: 24%;" aria-hidden="true">1</span><span class="ds-callout" style="left: 86%; top: 24%;" aria-hidden="true">2</span><span class="ds-callout" style="left: 50%; top: 66%;" aria-hidden="true">3</span><span class="ds-callout" style="left: 94%; top: 54%;" aria-hidden="true">4</span>
+        </figure>
+        <ol class="ds-anatomy__list">
+          <li><div><b>Drag handle (Edit mode)</b><small>Direct-manipulation grip replacing stepper buttons per <code>AGENTS.md</code>.</small></div></li>
+        <li><div><b>Quiet <code>...</code> menu</b><small>Hidden until hover/focus in Live mode; always visible in Edit mode.</small></div></li>
+        <li><div><b>Card body</b><small><code>--space-4</code> top separation, <code>--space-5</code> padding, <code>--radius-xl</code> corners.</small></div></li>
+        <li><div><b>Resize handle (Edit mode ≥ 992px)</b><small>Keyboard-focusable <code>role="separator"</code> clamping width to 3–12 columns.</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ds-section" id="variants"><h2><a href="#variants">Variants</a></h2>
+      <div class="ds-example">
+        <div class="ds-example__canvas ds-example__canvas--canvas"><div class="hq-cards-2" style="width: 100%;"><section class="hq-card"><div class="hq-card__head"><strong class="hq-card__title">Needs your sign-off</strong><button class="btn btn--ghost btn--icon hq-card__menu-btn" type="button" aria-label="Sign-off menu"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button></div><div class="hq-card__body"><div class="hq-approval"><div class="hq-approval__meta"><strong>Atlas</strong><span class="mono text-muted">PR #418</span></div><div class="hq-approval__title">Merge PR #418 into main</div><div class="hq-approval__actions"><button class="btn btn--ink btn--sm" type="button">Approve</button><button class="btn btn--sm" type="button">Hold</button></div></div></div></section><a class="hq-member-card" href="#variants"><div class="hq-member-card__head"><div class="hq-member-card__id"><span class="hq-member-avatar hq-member-avatar--vanessa" aria-hidden="true">VB</span><div><div class="hq-card__title">Vanessa Brown</div><div class="text-caption">Wife</div></div></div><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div><div class="hq-member-card__foot"><span><strong>Friday date night · 19:30</strong></span><span class="mono text-muted">2 open</span></div></a></div></div>
+        <div class="ds-example__caption"><span>Operational Dashboard card (left) and interactive Wife and Kids member card (right).</span></div>
+        <details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;section class=&quot;hq-card hq-span-7&quot; aria-label=&quot;Meetings&quot;&gt;
+  &lt;div class=&quot;hq-card__head&quot;&gt;…&lt;/div&gt;
+  &lt;div class=&quot;hq-card__body&quot;&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre></details>
+      </div>
+    </section>
+
+    <section class="ds-section" id="sizes" data-na="Dashboard card width is governed by 12-column spans (.hq-span-3 to .hq-span-12) and inner padding stays fixed at --space-5 (20px)."><h2><a href="#sizes">Sizes</a></h2><p class="ds-na">Dashboard card width is governed by 12-column spans (.hq-span-3 to .hq-span-12) and inner padding stays fixed at --space-5 (20px).</p></section>
+
+    <section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+      <p>Interactive states are demonstrated statically with <code>data-state</code> alongside native attributes so every combination can be audited in Paper Light and Night Dark.</p>
+      <div class="ds-matrix"><table>
+        <thead><tr><th scope="col">Variant</th><th scope="col">Live (rest)</th><th scope="col">Hover</th><th scope="col">Edit mode</th><th scope="col">Selected / dragging</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dashboard card</th><td><div class="hq-card"><strong class="hq-card__title">Meetings</strong><p class="text-caption text-muted">2 today</p></div></td><td><div class="hq-card hq-card--interactive" data-state="hover"><strong class="hq-card__title">Meetings</strong><p class="text-caption text-muted">2 today</p></div></td><td><div class="hq-card hq-card--edit"><strong class="hq-card__title">Meetings</strong><p class="text-caption text-muted">Drag or resize</p></div></td><td><div class="hq-card hq-card--active-drag"><strong class="hq-card__title">Meetings</strong><p class="text-caption text-muted">Span 7 cols</p></div></td></tr>
+          
+        </tbody>
+      </table></div>
+      <h3>Both themes</h3>
+      <div class="ds-themes">
+        <div data-theme="light"><div class="hq-card"><div class="hq-card__head"><strong class="hq-card__title">Life Stack pulse</strong><span class="badge badge--success">Synced</span></div><div class="hq-card__body hq-pulse-grid"><a class="hq-pulse-tile" href="#states"><div class="hq-pulse-tile__name">Wife and Kids</div><div class="hq-pulse-tile__val">Skating + brunch</div></a><a class="hq-pulse-tile" href="#states"><div class="hq-pulse-tile__name">Photography</div><div class="hq-pulse-tile__val">3 shoots</div></a></div></div></div>
+        <div data-theme="dark"><div class="hq-card"><div class="hq-card__head"><strong class="hq-card__title">Life Stack pulse</strong><span class="badge badge--success">Synced</span></div><div class="hq-card__body hq-pulse-grid"><a class="hq-pulse-tile" href="#states"><div class="hq-pulse-tile__name">Wife and Kids</div><div class="hq-pulse-tile__val">Skating + brunch</div></a><a class="hq-pulse-tile" href="#states"><div class="hq-pulse-tile__name">Photography</div><div class="hq-pulse-tile__val">3 shoots</div></a></div></div></div>
+      </div>
+      
+    </section>
+
+    <section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive behaviour</a></h2>
+      <ul><li>All <code>.hq-span-*</code> cards collapse to full-width single column below <code>992px</code> (<code>62rem</code>).</li><li>Right-edge resize handles appear only at ≥ <code>992px</code> where the 12-column grid is active.</li><li>On <code>Wife and Kids</code> in Life Stack overview, member quick-jump chips (<code>.hq-member-chips</code>) sit above the card's stretched link (<code>::after</code>) with <code>z-index: calc(var(--z-raised) + 1)</code> so interactive elements are never nested.</li></ul>
+    </section>
+
+    <section class="ds-section" id="theming"><h2><a href="#theming">Theming</a></h2>
+      <p>Cards sit on <code>--color-bg-surface</code> (<code>#FFFFFF</code> Paper / <code>#17161E</code> Night) with <code>--color-border-default</code> and <code>--shadow-1</code>.</p>
+    </section>
+
+    <section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+      <h3>Role and pattern</h3>
+      <p>Dashboard cards use <code>&lt;section aria-label="..."&gt;</code>; whole-card links (<code>.hq-domain-card</code>, <code>.hq-member-card</code>) are either a single <code>&lt;a&gt;</code> or use the CSS stretched-link pattern (<code>.hq-domain-card__link::after</code>) so nested interactive controls never occur.</p>
+      <h3>Keyboard</h3>
+      <div class="ds-table-wrap"><table class="ds-table ds-keys"><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>
+        <tr><td><kbd>Tab</kbd></td><td>Steps into card heading links, quiet <code>...</code> menu button, and inner actions.</td></tr>
+        <tr><td><kbd>←</kbd> / <kbd>→</kbd> on resize handle</td><td>Adjusts card column span between 3 and 12 without pointer dragging (WCAG 2.5.7).</td></tr>
+      </tbody></table></div>
+      <h3>Focus</h3>
+      <p>Focusing any control inside a card reveals its quiet <code>...</code> menu trigger via <code>:focus-within</code>.</p>
+      <h3>Labelling</h3>
+      <p>Every card overflow button names its card (<code>aria-label="Meetings menu"</code>).</p>
+      <h3>Contrast</h3>
+      <div class="ds-example__canvas ds-example__canvas--stack" style="padding: 0; gap: var(--space-2);">
+        <div class="ds-pair"><span>Card title on surface</span><span class="ds-pair__ratio" data-contrast="--color-fg-default|--color-bg-surface" data-min="4.5"></span></div>
+        <div class="ds-pair"><span>Edit dashed border on surface</span><span class="ds-pair__ratio" data-contrast="--color-border-strong|--color-bg-surface" data-min="3"></span></div>
+      </div>
+      <h3>Motion</h3>
+      <p>Border and menu-opacity transitions run at <code>--duration-fast</code> (120ms).</p>
+      <h3>Touch</h3>
+      <p>Interactive cards provide generous full-card tap surfaces; <code>...</code> menu buttons stay 32×32px.</p>
+    </section>
+
+    <section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+      <ul><li>Keep card titles concise (1–3 words: <code>Meetings</code>, <code>Scheduled work</code>, <code>Needs your sign-off</code>).</li><li>Never add explanatory subtitles narrating what a card already shows.</li></ul>
+    </section>
+
+    <section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don't</a></h2>
+      <div class="ds-dodont">
+        <figure class="ds-do"><div class="ds-example__canvas"><section class="hq-card hq-card--edit" style="width:100%;"><div class="hq-card__head"><span class="hq-card__title-wrap"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/></svg><strong class="hq-card__title">Meetings</strong></span><button class="btn btn--ghost btn--icon" type="button" aria-label="Meetings menu"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button></div></section></div><figcaption>Use direct drag/resize handles and one quiet <code>...</code> menu.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><section class="hq-card" style="width:100%;"><div class="cluster"><button class="btn btn--sm" type="button">←</button><button class="btn btn--sm" type="button">→</button><button class="btn btn--sm" type="button">− col</button><button class="btn btn--sm" type="button">+ col</button></div></section></div><figcaption>Add rows of arrow and +/- width stepper buttons (violates AGENTS.md).</figcaption></figure>
+        <figure class="ds-do"><div class="ds-example__canvas"><div class="hq-domain-card hq-domain-card--family" style="width:100%;"><a class="hq-domain-card__link" href="#do-dont"><strong>Wife and Kids</strong></a><div class="hq-member-chips"><a class="hq-member-chip" href="#do-dont">Vanessa</a><a class="hq-member-chip" href="#do-dont">Olivia <span class="hq-member-chip__age">10</span></a></div></div></div><figcaption>Use the non-nested stretched-link pattern when a clickable card also holds quick-jump chips.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas"><div class="hq-card"><span class="text-caption text-muted">&lt;a&gt; wrapping inner &lt;a&gt; chips</span></div></div><figcaption>Nest clickable chips inside an outer <code>&lt;a&gt;</code> element.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-section" id="tokens"><h2><a href="#tokens">Tokens</a></h2>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Part</th><th scope="col">Token</th><th scope="col">Paper Light</th><th scope="col">Night Dark</th></tr></thead>
+        <tbody><tr><td>Card surface</td><td><code>--color-bg-surface</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-bg-surface" data-swatch></i><span data-token="--color-bg-surface"></span></span></td></tr><tr><td>Resting border</td><td><code>--color-border-default</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-default" data-swatch></i><span data-token="--color-border-default"></span></span></td></tr><tr><td>Edit dashed border</td><td><code>--color-border-strong</code></td><td><span class="ds-swatch-cell" data-theme="light"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td><td><span class="ds-swatch-cell" data-theme="dark"><i data-token="--color-border-strong" data-swatch></i><span data-token="--color-border-strong"></span></span></td></tr><tr><td>Padding</td><td><code>--space-5</code></td><td colspan="2"><span data-token="--space-5"></span></td></tr><tr><td>Corner radius</td><td><code>--radius-xl</code></td><td colspan="2"><span data-token="--radius-xl"></span></td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="code"><h2><a href="#code">Code</a></h2>
+      <pre><code>&lt;section class=&quot;hq-card hq-span-7&quot; aria-label=&quot;Meetings&quot;&gt;
+  &lt;div class=&quot;hq-card__head&quot;&gt;
+    &lt;div class=&quot;hq-card__title-wrap&quot;&gt;&lt;h2 class=&quot;hq-card__title&quot;&gt;Meetings&lt;/h2&gt;&lt;/div&gt;
+    &lt;button class=&quot;btn btn--ghost btn--icon hq-card__menu-btn&quot; type=&quot;button&quot; aria-label=&quot;Meetings menu&quot;&gt;…&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;hq-card__body&quot;&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      <div class="ds-table-wrap"><table class="ds-table">
+        <thead><tr><th scope="col">Class / attribute</th><th scope="col">Effect</th></tr></thead>
+        <tbody><tr><td><code>.hq-card / .hq-card--edit / .hq-card--active-drag</code></td><td>Dashboard operational card and Edit mode states.</td></tr><tr><td><code>.hq-domain-card / .hq-member-card / .hq-video-card</code></td><td>Life Stack, Family, Agent, and Video card variants.</td></tr><tr><td><code>.hq-drag-handle / .hq-resize-handle</code></td><td>Edit-mode direct manipulation handles.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+      <p>Extracted from these synced Tutti HQ mocks (and targeted for the Angular shared components library):</p>
+      <ul><li><a href="../../mocks/pages/dashboard/default.html">pages/dashboard/default</a> — Live 12-column operational cards</li><li><a href="../../mocks/pages/dashboard/edit.html">pages/dashboard/edit</a> — Edit-mode drag &amp; resize handles</li><li><a href="../../mocks/pages/life-stack/default.html">pages/life-stack/default</a> — Domain cards with non-nested Wife and Kids quick-jump chips</li><li><a href="../../mocks/pages/wife-and-kids/default.html">pages/wife-and-kids/default</a> — Family member cards</li></ul>
+      <p><strong>Drift fixed during extraction:</strong> Replaced raw <code>z-index: 1/2</code> on <code>.hq-domain-card__link</code> and <code>.hq-member-chips</code> with <code>var(--z-raised)</code> tokens and normalized video overlay colors to semantic tokens.</p>
+    </section>
+    <footer class="ds-footer"><span>Tutti HQ design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-28</span><a href="#top">Back to top</a></footer>
+  </main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>
