@@ -34,12 +34,13 @@ You can also open `tools/issues-viewer/index.html` directly from disk and choose
 
   - **Status:** `Open`, `In progress`, or `Completed` (`Done` and `Closed` also count as completed).
   - **Type:** `Slice` or `Epic`. Epics track child slices and are excluded from slice completion and effort metrics.
-  - **Journey:** Journey code when applicable, or `n/a`.
+  - **Journey:** Journey code from [journeys.md](../journeys.md) (`J01`–`J13`) when applicable, or `n/a`.
   - **Effort:** Estimated effort in days (e.g. `0.5 days`, `2 days`).
   - **Depends on:** Optional prerequisite issue numbers (e.g. `#001, #002`) or `None`.
+- **Living journeys rule:** Every change and every issue MUST update [docs/journeys.md](../journeys.md) to reflect verified `Completion %` (based strictly on working, tested behavior) and updated `Estimate (days)`.
 - **Dependencies:** List prerequisite issues in `**Depends on:**` and/or under a `## Dependencies` heading using `#NNN` references or relative Markdown links (for example, `[001 — Workspace scaffold](001-workspace-scaffold.md)`). Unresolved dependencies surface in the viewer rail and render as clickable status links at the top of the issue detail pane.
 - **Checklists:** Standard `- [ ]` and `- [x]` task items are counted per issue and aggregated across slices.
-- **Linked documentation:** Relative links to `.md` files under `docs/` (such as [project-brief.md](../project-brief.md), [designs.md](../designs.md), [L1.md](../specs/L1.md), and [L2.md](../specs/L2.md)) open in place inside the viewer.
+- **Linked documentation:** Relative links to `.md` files under `docs/` (such as [project-brief.md](../project-brief.md), [journeys.md](../journeys.md), [designs.md](../designs.md), [L1.md](../specs/L1.md), and [L2.md](../specs/L2.md)) open in place inside the viewer.
 
 ## Backlog
 

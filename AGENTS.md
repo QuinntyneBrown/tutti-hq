@@ -12,4 +12,5 @@
 
 - Track all work as numbered Markdown epics and slices in `docs/issues/` rather than GitHub Issues.
 - Create new issues from `docs/issues/TEMPLATE.md` using `NNN-short-slug.md` numbering (starting at `001`, never reusing numbers) and follow the conventions in `docs/issues/README.md`.
+- **Living journeys rule:** Every change and every issue MUST update `docs/journeys.md` to reflect verified `Completion %` (based strictly on working, tested behavior) and updated `Estimate (days)`.
 - Browse issues locally with `npm run issues` (`http://127.0.0.1:4321`).
