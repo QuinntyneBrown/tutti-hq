@@ -16,6 +16,7 @@ import { PhotographyWorkspaceComponent } from './photography-workspace/photograp
 import { ConsultingWorkspaceComponent } from './consulting-workspace/consulting-workspace.component';
 import { HealthWorkspaceComponent } from './health-workspace/health-workspace.component';
 import { NutritionWorkspaceComponent } from './nutrition-workspace/nutrition-workspace.component';
+import { ShoppingWorkspaceComponent } from './shopping-workspace/shopping-workspace.component';
 
 const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
   { id: 'all', label: 'All' },
@@ -39,6 +40,7 @@ const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
     ConsultingWorkspaceComponent,
     HealthWorkspaceComponent,
     NutritionWorkspaceComponent,
+    ShoppingWorkspaceComponent,
   ],
   template: `
     @switch (store.status()) {
@@ -206,6 +208,17 @@ const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
                 </div>
               </div>
               <hq-nutrition-workspace />
+            </div>
+          } @else if (a.id === 'shopping') {
+            <div class="hq-stage-sm stack stack--lg">
+              <div>
+                <tutti-breadcrumb [crumbs]="[{ label: 'Life Stack', link: '/life-stack' }]" />
+                <div class="hq-title-row hq-domain-title-row">
+                  <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="iconFor(a.id)" size="sm" /></span>
+                  <h1 class="hq-screen-title">{{ a.name }}</h1>
+                </div>
+              </div>
+              <hq-shopping-workspace />
             </div>
           } @else {
             <div class="stack stack--lg">

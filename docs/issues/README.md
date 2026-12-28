@@ -96,7 +96,7 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [036 — Software Consulting bespoke workspace](036-software-consulting-bespoke-workspace.md) | Slice | J16 | 1 d | #033 | Completed |
 | [037 — Health bespoke workouts and checkups workspace](037-health-bespoke-workspace.md) | Slice | J17 | 1 d | #033 | Completed |
 | [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md) | Slice | J18 | 1 d | #033 | Completed |
-| [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md) | Slice | J19 | 1.5 d | #033 | Open |
+| [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md) | Slice | J19 | 1.5 d | #033 | Completed |
 | [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md) | Slice | J20 | 1 d | #033 | Open |
 | [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md) | Slice | J02 | 1 d | #032 | Open |
 | [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md) | Slice | J10 | 1.5 d | #032 | Open |
