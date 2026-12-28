@@ -128,6 +128,12 @@ export class WorkspaceApi {
   openDocument(id: string): Observable<void> {
     return this.t(this.http.post<void>(`/api/documents/${enc(id)}/open`, {}));
   }
+  deleteDocument(id: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/documents/${enc(id)}`));
+  }
+  restoreDocument(id: string): Observable<WorkspaceDocument> {
+    return this.t(this.http.post<WorkspaceDocument>(`/api/documents/${enc(id)}/restore`, {}));
+  }
   playVideo(id: string): Observable<void> {
     return this.t(this.http.post<void>(`/api/videos/${enc(id)}/play`, {}));
   }

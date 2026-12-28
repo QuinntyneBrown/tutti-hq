@@ -151,6 +151,9 @@ export interface WorkspaceDocument {
   updated: string;
   type: string;
   excerpt: string;
+  summary?: string;
+  keyFacts?: string[];
+  filePath?: string;
 }
 export interface Video {
   id: string;

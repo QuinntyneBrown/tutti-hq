@@ -18,6 +18,8 @@ public static class WorkspaceEndpoints
         app.MapGet("/api/conversations", ListConversations);
         app.MapGet("/api/documents", ListDocuments);
         app.MapPost("/api/documents/{id}/open", OpenDocument);
+        app.MapDelete("/api/documents/{id}", DeleteDocument);
+        app.MapPost("/api/documents/{id}/restore", RestoreDocument);
         app.MapPost("/api/videos/{id}/play", PlayVideo);
     }
 
@@ -41,7 +43,7 @@ public static class WorkspaceEndpoints
         var agents = await db.Agents.AsNoTracking().OrderBy(a => a.Position).ToListAsync(ct);
         var conversationTotal = await db.Conversations.CountAsync(ct);
         var conversations = await RecentConversations(db, 0, DefaultPageSize, ct);
-        var documents = await db.Documents.AsNoTracking().OrderBy(d => d.Position).ToListAsync(ct);
+        var documents = await db.Documents.AsNoTracking().Where(d => d.DeletedAtUtc == null).OrderBy(d => d.Position).ToListAsync(ct);
         var videos = await db.Videos.AsNoTracking().OrderBy(v => v.Position).ToListAsync(ct);
         var vanessa = await VanessaEndpoints.BuildWorkspaceAsync(db, ct);
         var entries = await db.LifeAreaEntries.AsNoTracking().Where(e => e.DeletedAtUtc == null).OrderBy(e => e.Position).ToListAsync(ct);
@@ -101,7 +103,7 @@ public static class WorkspaceEndpoints
             return errors.ToResult();
         }
 
-        IQueryable<Document> documents = db.Documents.AsNoTracking();
+        IQueryable<Document> documents = db.Documents.AsNoTracking().Where(d => d.DeletedAtUtc == null);
         if (!string.IsNullOrEmpty(query))
         {
             var needle = query.ToLowerInvariant();
@@ -116,7 +118,7 @@ public static class WorkspaceEndpoints
     private static async Task<IResult> OpenDocument(string id, TuttiHqDbContext db, TimeProvider time, CancellationToken ct)
     {
         var document = await db.Documents.FindAsync([id], ct);
-        if (document is null)
+        if (document is null || document.DeletedAtUtc is not null)
         {
             return Problems.NotFound("Document");
         }
@@ -124,6 +126,34 @@ public static class WorkspaceEndpoints
         document.LastOpenedAtUtc = time.GetUtcNow().UtcDateTime;
         await db.SaveChangesAsync(ct);
         return Results.NoContent();
+    }
+
+    private static async Task<IResult> DeleteDocument(string id, TuttiHqDbContext db, TimeProvider time, AuditLogService audit, CancellationToken ct)
+    {
+        var document = await db.Documents.FindAsync([id], ct);
+        if (document is null || document.DeletedAtUtc is not null)
+        {
+            return Problems.NotFound("Document");
+        }
+
+        document.DeletedAtUtc = time.GetUtcNow().UtcDateTime;
+        audit.Append("document.delete", document.Id, "success");
+        await db.SaveChangesAsync(ct);
+        return Results.NoContent();
+    }
+
+    private static async Task<IResult> RestoreDocument(string id, TuttiHqDbContext db, AuditLogService audit, CancellationToken ct)
+    {
+        var document = await db.Documents.FindAsync([id], ct);
+        if (document is null)
+        {
+            return Problems.NotFound("Document");
+        }
+
+        document.DeletedAtUtc = null;
+        audit.Append("document.restore", document.Id, "success");
+        await db.SaveChangesAsync(ct);
+        return Results.Ok(document.ToDto());
     }
 
     private static async Task<IResult> PlayVideo(string id, TuttiHqDbContext db, TimeProvider time, CancellationToken ct)

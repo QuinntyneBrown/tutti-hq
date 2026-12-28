@@ -10,8 +10,8 @@
 | J08 — 12-Column Live/Edit Dashboard Grid | Toggle Live and Edit grid, add FAB cards, edit, reorder, resize. | 100% | 0 |
 | J09 — Workspace Summary & Note Cards | Navigate Life Stack pulse and Agents, inspect Telemetry, edit Notes. | 100% | 0 |
 | J10 — Specialist Agents Directory & Creation | Filter paginated hairline roster, inspect capabilities, add via modal, remove custom agents. | 100% | 0 |
-| J11 — Workspace Settings | Switch Paper/Night radiogroup and manage 4+ trusted folders with Allow/Revoke. | 75% | 0.5 |
-| J12 — Documents Library & Search | Filter 7 paginated documents by domain or search, expand inline reader, Copy/Discuss/Delete with Undo. | 60% | 1.5 |
+| J11 — Workspace Settings | Switch Paper/Night radiogroup and manage 4+ trusted folders with Allow/Revoke. | 100% | 0 |
+| J12 — Documents Library & Search | Filter 7 paginated documents by domain or search, expand inline reader, Copy/Discuss/Delete with Undo. | 100% | 0 |
 | J13 — Videos Gallery & Playback | Filter 16:9 videos by domain, play inline with progress bar, and seek clickable chapters. | 60% | 1 |
 | J14 — Shared System UI, Dialogs & Undo Toasts | Reusable @tutti/ui StatHero, DisclosureList, VideoCard, ChatComposer, focus-trapped dialogs, and Undo toasts. | 100% | 0 |
 | J15 — Photography Shoot Pipeline Workspace | Track photography revenue and balances, book shoots, filter statuses, and delete with Undo. | 100% | 0 |

@@ -192,8 +192,12 @@ public sealed class Document
     public string Updated { get; set; } = "";
     public string Type { get; set; } = "";
     public string Excerpt { get; set; } = "";
+    public string Summary { get; set; } = "";
+    public string KeyFactsJson { get; set; } = "[]";
+    public string FilePath { get; set; } = "";
     public int Position { get; set; }
     public DateTime? LastOpenedAtUtc { get; set; }
+    public DateTime? DeletedAtUtc { get; set; }
 }
 
 public sealed class Video

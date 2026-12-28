@@ -79,7 +79,17 @@ public sealed record ConversationDto(
     string Id, string Title, string AgentId, string Time, string? Folder, string? LifeArea, string UpdatedAt,
     IReadOnlyList<MessageDto> Messages);
 
-public sealed record DocumentDto(string Id, string Title, string Domain, string Agent, string Updated, string Type, string Excerpt);
+public sealed record DocumentDto(
+    string Id,
+    string Title,
+    string Domain,
+    string Agent,
+    string Updated,
+    string Type,
+    string Excerpt,
+    string Summary = "",
+    IReadOnlyList<string>? KeyFacts = null,
+    string FilePath = "");
 
 public sealed record VideoDto(string Id, string Title, string Duration, string Domain, string Created, string Status, string Summary);
 
@@ -322,7 +332,8 @@ public static class Map
         new(c.Id, c.Title, c.AgentId, c.Time, c.Folder, c.LifeArea, Clock.Iso(c.UpdatedAtUtc),
             c.Messages.OrderBy(m => m.Sequence).Select(ToDto).ToList());
 
-    public static DocumentDto ToDto(this Document d) => new(d.Id, d.Title, d.Domain, d.Agent, d.Updated, d.Type, d.Excerpt);
+    public static DocumentDto ToDto(this Document d) =>
+        new(d.Id, d.Title, d.Domain, d.Agent, d.Updated, d.Type, d.Excerpt, d.Summary, ReadStrings(d.KeyFactsJson), d.FilePath);
 
     public static VideoDto ToDto(this Video v) => new(v.Id, v.Title, v.Duration, v.Domain, v.Created, v.Status, v.Summary);
 
@@ -357,6 +368,9 @@ public static class Map
 
     public static IReadOnlyList<StoredFileRef> ReadFiles(string json) =>
         string.IsNullOrWhiteSpace(json) ? [] : JsonSerializer.Deserialize<List<StoredFileRef>>(json) ?? [];
+
+    public static IReadOnlyList<string> ReadStrings(string json) =>
+        string.IsNullOrWhiteSpace(json) ? [] : JsonSerializer.Deserialize<List<string>>(json) ?? [];
 
     private static List<TaskItemDto> OrderTasks(IEnumerable<WorkspaceTask> tasks) =>
         tasks.OrderBy(t => t.SortOrder).ThenBy(t => t.Id, StringComparer.Ordinal).Select(ToDto).ToList();

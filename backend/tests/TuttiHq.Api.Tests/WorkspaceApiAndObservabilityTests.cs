@@ -66,7 +66,7 @@ public sealed class WorkspaceApiAndObservabilityTests
 
         Assert.Equal(4, snapshot.Conversations.Count);
         Assert.Equal(4, snapshot.ConversationTotal);
-        Assert.Equal(5, snapshot.Documents.Count);
+        Assert.Equal(7, snapshot.Documents.Count);
         Assert.Equal(4, snapshot.Videos.Count);
 
         Assert.Equal(
@@ -74,6 +74,7 @@ public sealed class WorkspaceApiAndObservabilityTests
                 @"C:\projects\tutti-hq",
                 @"C:\consulting\northstar-api",
                 @"C:\photos\2026-chen-family",
+                @"C:\Users\quinn\Documents\LifeStack",
             ],
             snapshot.Settings.TrustedFolders);
     }

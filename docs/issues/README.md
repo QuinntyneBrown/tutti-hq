@@ -100,6 +100,6 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md) | Slice | J20 | 1 d | #033 | Completed |
 | [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md) | Slice | J02 | 1 d | #032 | Completed |
 | [042 — Specialist agents v2 hairline roster, modal, and custom delete](042-specialist-agents-v2-hairline-roster-and-modal.md) | Slice | J10 | 1.5 d | #032 | Completed |
-| [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md) | Slice | J11 | 0.5 d | #032 | Open |
-| [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md) | Slice | J12 | 1.5 d | #032 | Open |
+| [043 — Settings v2 Appearance radiogroup and four trusted folders](043-settings-v2-appearance-radiogroup-and-folders.md) | Slice | J11 | 0.5 d | #032 | Completed |
+| [044 — Documents v2 inline reader and Undo delete](044-documents-v2-inline-reader-and-undo-delete.md) | Slice | J12 | 1.5 d | #032 | Completed |
 | [045 — Videos v2 chapters playback and full E2E verification](045-videos-v2-chapters-playback-and-e2e-verification.md) | Slice | J13 | 1 d | #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #044 | Open |

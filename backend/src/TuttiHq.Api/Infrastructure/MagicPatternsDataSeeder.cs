@@ -19,7 +19,8 @@ public static class MagicPatternsDataSeeder
         db.TrustedFolders.AddRange(
             new TrustedFolder { Path = @"C:\projects\tutti-hq", Position = 0 },
             new TrustedFolder { Path = @"C:\consulting\northstar-api", Position = 1 },
-            new TrustedFolder { Path = @"C:\photos\2026-chen-family", Position = 2 });
+            new TrustedFolder { Path = @"C:\photos\2026-chen-family", Position = 2 },
+            new TrustedFolder { Path = @"C:\Users\quinn\Documents\LifeStack", Position = 3 });
 
         db.Dashboards.AddRange(Dashboards());
         db.Meetings.AddRange(Meetings());
@@ -457,33 +458,66 @@ public static class MagicPatternsDataSeeder
     [
         new Document
         {
-            Id = "doc-1", Title = "Q1 Consulting Retainer SOW — Northstar", Domain = "Software Consulting", Agent = "Atlas",
-            Updated = "2h ago", Type = "Proposal",
-            Excerpt = "Scope, architecture milestones, and 36 hr/wk advisory retainer terms for Q1 2027.", Position = 0,
+            Id = "doc-1", Title = "Northstar Q1 Advisory Retainer SOW", Domain = "Consulting", Agent = "Atlas",
+            Updated = "2h ago", Type = "SOW",
+            Excerpt = "36 hr/wk principal architecture retainer covering event-bus cutover, dead-letter observability, and weekly engineering triage.",
+            Summary = "36 hr/wk principal architecture retainer covering event-bus cutover, dead-letter observability, and weekly engineering triage.",
+            KeyFactsJson = "[\"Rate: $200/hr · Cap: 36 hrs/wk\",\"Term: Jan 1 – Mar 31, 2027\"]",
+            FilePath = @"C:\consulting\northstar-api\docs\SOW-2027-Q1.md", Position = 0,
         },
         new Document
         {
-            Id = "doc-2", Title = "Morning Architecture Triage — Meeting Notes", Domain = "Meetings", Agent = "Vera",
+            Id = "doc-2", Title = "Dead-Letter Queue Retry Topology Recap", Domain = "Consulting", Agent = "Vera",
             Updated = "45m ago", Type = "Recap",
-            Excerpt = "Queue topology benchmarks comparing Option A, B, and C with retry-cap decision log.", Position = 1,
+            Excerpt = "Queue topology benchmarks comparing Option A, B, and C with jittered backoff retry-cap decision log.",
+            Summary = "Benchmark recap approving exponential retry backoff (250ms to 16s) with correlation IDs intact and zero scheduler changes.",
+            KeyFactsJson = "[\"42/42 regression checks green\",\"Max attempts: 5 before dlq.orders.v2\"]",
+            FilePath = @"C:\projects\tutti-hq\docs\decisions\dlq-retry-cap.md", Position = 1,
         },
         new Document
         {
-            Id = "doc-3", Title = "Scarborough Bluffs Golden-Hour Photoshoot Map", Domain = "Photography", Agent = "Luma",
+            Id = "doc-3", Title = "Scarborough Bluffs Golden-Hour Shoot Map", Domain = "Photography", Agent = "Luma",
             Updated = "Yesterday", Type = "Shoot Guide",
-            Excerpt = "6 numbered shooting spots, 85mm/35mm lens notes, sun azimuth 16:45–17:30, parking notes.", Position = 2,
+            Excerpt = "6 numbered shooting spots, 85mm/35mm lens notes, sun azimuth 16:45–17:30, parking notes.",
+            Summary = "Location checklist for the Morales family session including light direction, backup shelter, and reflector notes.",
+            KeyFactsJson = "[\"Session: Sat 15:30 · 75 selects\",\"Kit: 85mm f/1.8, 35mm, collapsible reflector\"]",
+            FilePath = @"C:\photos\2026-chen-family\guides\scarborough-bluffs.md", Position = 2,
         },
         new Document
         {
-            Id = "doc-4", Title = "March Break Family Cabin Shortlist", Domain = "Wife and Kids", Agent = "Clara",
+            Id = "doc-4", Title = "Q4 Tax Reserve & Photography P&L", Domain = "Finance", Agent = "Penn",
+            Updated = "Dec 26", Type = "Report",
+            Excerpt = "Itemized consulting revenue, gear depreciation, and HST reserve transfer checklist.",
+            Summary = "December consulting and studio reconciliation backing the $4,620.00 Q4 HST + corporate tax reserve sweep.",
+            KeyFactsJson = "[\"Savings rate: 34.2% Q4\",\"Reserve due: $4,620.00 by Dec 31\"]",
+            FilePath = @"C:\Users\quinn\Documents\LifeStack\finance\q4-2026-pnl.md", Position = 3,
+        },
+        new Document
+        {
+            Id = "doc-5", Title = "March Break Muskoka Cabin Shortlist", Domain = "Family", Agent = "Clara",
             Updated = "Dec 25", Type = "Plan",
-            Excerpt = "Three Muskoka & Prince Edward County cabins compared for Vanessa, Olivia, and Makayla.", Position = 3,
+            Excerpt = "Three Muskoka & Prince Edward County cabins compared for Vanessa, Olivia, and Makayla.",
+            Summary = "Shortlist comparing lakefront cabins with fireplaces, sledding slopes, and flexible check-in for March Break.",
+            KeyFactsJson = "[\"3 shortlisted properties\",\"Drive time: 2h15m–2h40m from Toronto\"]",
+            FilePath = @"C:\Users\quinn\Documents\LifeStack\family\march-break-cabins.md", Position = 4,
         },
         new Document
         {
-            Id = "doc-5", Title = "Q4 Tax Reserve & Photography P&L Sheet", Domain = "Finance and Saving", Agent = "Penn",
-            Updated = "Dec 24", Type = "Report",
-            Excerpt = "Itemized consulting revenue, gear depreciation, and HST reserve transfer checklist.", Position = 4,
+            Id = "doc-6", Title = "Event-Bus Cutover Migration Runbook", Domain = "Consulting", Agent = "Atlas",
+            Updated = "Dec 23", Type = "Runbook",
+            Excerpt = "Rollback triggers, observability dashboards, and dead-letter replay steps for production cutover.",
+            Summary = "Step-by-step operator playbook covering feature-flag ramp, alerting thresholds, and deterministic replay commands.",
+            KeyFactsJson = "[\"Signed off by Northstar VP Eng\",\"Zero schema downtime required\"]",
+            FilePath = @"C:\consulting\northstar-api\docs\event-bus-runbook.md", Position = 5,
+        },
+        new Document
+        {
+            Id = "doc-7", Title = "Chen Family Gallery Delivery & Print Note", Domain = "Photography", Agent = "Luma",
+            Updated = "Dec 22", Type = "Client Note",
+            Excerpt = "Warm delivery email draft with mobile gallery access, 65 selects, and print-credit expiry.",
+            Summary = "Client-ready Pixieset delivery message covering download PIN, print store credit window, and thank-you note.",
+            KeyFactsJson = "[\"65 web + print selects\",\"Balance due: $475.00\"]",
+            FilePath = @"C:\photos\2026-chen-family\delivery-note.md", Position = 6,
         },
     ];
 

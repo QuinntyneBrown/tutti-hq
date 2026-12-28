@@ -1,4 +1,4 @@
-// Traces to: L2-027, L2-032, L2-036
+// Traces to: L2-027, L2-032, L2-036, L2-049
 using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
@@ -14,7 +14,7 @@ namespace TuttiHq.Api.Tests;
 public sealed class DocumentsApiTests
 {
     [Fact]
-    public async Task Seeded_five_documents_filter_case_insensitively_by_title_and_domain()
+    public async Task Seeded_seven_documents_filter_case_insensitively_by_title_and_domain()
     {
         // Traces to: L2-027
         using var factory = new TuttiHqFactory();
@@ -22,24 +22,59 @@ public sealed class DocumentsApiTests
 
         var all = await client.GetFromJsonAsync<PagedResult<DocumentDto>>("/api/documents?skip=0&take=50");
         Assert.NotNull(all);
-        Assert.Equal(5, all.Total);
-        Assert.Equal(5, all.Items.Count);
+        Assert.Equal(7, all.Total);
+        Assert.Equal(7, all.Items.Count);
+        Assert.All(all.Items, d => Assert.False(string.IsNullOrWhiteSpace(d.Summary)));
+        Assert.All(all.Items, d => Assert.False(string.IsNullOrWhiteSpace(d.FilePath)));
 
         var titleMatch = await client.GetFromJsonAsync<PagedResult<DocumentDto>>("/api/documents?q=CABIN&skip=0&take=50");
         Assert.NotNull(titleMatch);
         Assert.Equal(1, titleMatch.Total);
         var doc = titleMatch.Items[0];
-        Assert.Equal("March Break Family Cabin Shortlist", doc.Title);
-        Assert.Equal("Wife and Kids", doc.Domain);
+        Assert.Equal("March Break Muskoka Cabin Shortlist", doc.Title);
+        Assert.Equal("Family", doc.Domain);
         Assert.Equal("Clara", doc.Agent);
 
         var domainMatch = await client.GetFromJsonAsync<PagedResult<DocumentDto>>("/api/documents?q=photography&skip=0&take=50");
         Assert.NotNull(domainMatch);
-        Assert.True(domainMatch.Total >= 1);
+        Assert.True(domainMatch.Total >= 2);
         Assert.All(domainMatch.Items, d =>
             Assert.True(
                 d.Title.Contains("photography", StringComparison.OrdinalIgnoreCase)
                 || d.Domain.Contains("photography", StringComparison.OrdinalIgnoreCase)));
+    }
+
+    [Fact]
+    public async Task Soft_delete_and_restore_document_works_and_audits()
+    {
+        // Traces to: L2-027, L2-049
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        var del = await client.DeleteAsync("/api/documents/doc-1");
+        Assert.Equal(HttpStatusCode.NoContent, del.StatusCode);
+
+        var afterDelete = await client.GetFromJsonAsync<PagedResult<DocumentDto>>("/api/documents?skip=0&take=50");
+        Assert.Equal(6, afterDelete!.Total);
+        Assert.DoesNotContain(afterDelete.Items, d => d.Id == "doc-1");
+
+        var missingDel = await client.DeleteAsync("/api/documents/doc-1");
+        Assert.Equal(HttpStatusCode.NotFound, missingDel.StatusCode);
+
+        var restore = await client.PostAsync("/api/documents/doc-1/restore", null);
+        Assert.Equal(HttpStatusCode.OK, restore.StatusCode);
+        var restored = await restore.Content.ReadFromJsonAsync<DocumentDto>();
+        Assert.Equal("doc-1", restored!.Id);
+
+        var afterRestore = await client.GetFromJsonAsync<PagedResult<DocumentDto>>("/api/documents?skip=0&take=50");
+        Assert.Equal(7, afterRestore!.Total);
+
+        await factory.WithDbAsync(async db =>
+        {
+            var actions = await db.AuditEvents.Select(e => e.ActionType).ToListAsync();
+            Assert.Contains("document.delete", actions);
+            Assert.Contains("document.restore", actions);
+        });
     }
 
     [Fact]
@@ -104,13 +139,13 @@ public sealed class DocumentsApiTests
         using (var scope = factory.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<TuttiHqDbContext>();
-            var extras = Enumerable.Range(1, 995).Select(i => new Document
+            var extras = Enumerable.Range(1, 993).Select(i => new Document
             {
                 Id = $"bulk-doc-{i}",
                 Title = i % 25 == 0 ? $"Cabin Retreat Note {i}" : $"Workspace Draft {i}",
                 Type = "Report",
                 Excerpt = $"Summary excerpt for document {i}.",
-                Domain = i % 2 == 0 ? "Software Consulting" : "Wife and Kids",
+                Domain = i % 2 == 0 ? "Consulting" : "Family",
                 Agent = "Vera",
                 Updated = "Dec 20",
                 Position = 10 + i,

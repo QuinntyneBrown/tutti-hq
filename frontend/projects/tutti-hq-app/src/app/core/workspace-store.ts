@@ -233,8 +233,13 @@ export class WorkspaceStore {
 
   // ---------------------------------------------------------------- theme
   async toggleTheme(): Promise<void> {
+    const next = this.theme.theme() === 'dark' ? 'light' : 'dark';
+    await this.setTheme(next);
+  }
+
+  async setTheme(next: 'light' | 'dark'): Promise<void> {
     const prev = this.theme.theme();
-    const next = prev === 'dark' ? 'light' : 'dark';
+    if (prev === next) return;
     await this.optimistic(
       () => this.theme.set(next),
       () => this.theme.set(prev),
@@ -589,6 +594,31 @@ export class WorkspaceStore {
       return true;
     }
     return false;
+  }
+
+  // ---------------------------------------------------------------- documents
+  async deleteDocumentWithUndo(doc: WorkspaceDocument): Promise<void> {
+    const prev = this.documents();
+    const ok = await this.optimistic(
+      () => this.documents.set(prev.filter((d) => d.id !== doc.id)),
+      () => this.documents.set(prev),
+      this.api.deleteDocument(doc.id),
+      `Could not delete "${doc.title}"`,
+    );
+    if (ok !== undefined) {
+      this.toast.show(`Deleted "${doc.title}"`, 'success', undefined, {
+        label: 'Undo',
+        handler: async () => {
+          try {
+            const restored = await firstValueFrom(this.api.restoreDocument(doc.id));
+            this.documents.update((list) => [restored, ...list.filter((d) => d.id !== restored.id)]);
+            this.toast.show(`Restored "${restored.title}"`);
+          } catch (err) {
+            this.toast.danger('Could not restore document', problemMessage(err));
+          }
+        },
+      });
+    }
   }
 
   async addTrustedFolder(path: string): Promise<void> {
