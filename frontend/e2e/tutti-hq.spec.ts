@@ -62,9 +62,27 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await page.getByRole('button', { name: /Hold Transfer \$4,620/ }).click();
     await expect(page.getByTestId('all-clear')).toBeVisible();
 
-    // Run & pause a scheduled job
+    // Run, pause (with persistence across reload), and resume a scheduled job
     await page.getByRole('button', { name: 'Run Morning standup brief' }).click();
     await expect(page.getByText('Running')).toBeVisible();
+    await expect(page.getByTestId('toast-region')).toContainText('Started Morning standup brief');
+
+    const schedRow = page.locator('.hq-sched-row', { hasText: 'Morning standup brief' });
+    await schedRow.getByRole('button', { name: 'Pause' }).click();
+    await expect(schedRow).toHaveAttribute('data-paused', 'true');
+    await expect(schedRow.locator('.hq-sched-row__title')).toHaveCSS('text-decoration-line', 'line-through');
+    await expect(schedRow.getByRole('button', { name: 'Resume' })).toBeVisible();
+    await expect(page.getByTestId('toast-region')).toContainText('Paused Morning standup brief');
+
+    await page.reload();
+    const schedRowAfterReload = page.locator('.hq-sched-row', { hasText: 'Morning standup brief' });
+    await expect(schedRowAfterReload).toHaveAttribute('data-paused', 'true');
+    await expect(schedRowAfterReload.getByRole('button', { name: 'Resume' })).toBeVisible();
+
+    await schedRowAfterReload.getByRole('button', { name: 'Resume' }).click();
+    await expect(schedRowAfterReload).toHaveAttribute('data-paused', 'false');
+    await expect(schedRowAfterReload.getByRole('button', { name: 'Pause' })).toBeVisible();
+    await expect(page.getByTestId('toast-region')).toContainText('Resumed Morning standup brief');
 
     // Create a named dashboard
     await page.getByRole('button', { name: 'New dashboard' }).click();

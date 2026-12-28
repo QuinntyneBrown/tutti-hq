@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { TuttiAgentAvatarComponent, TuttiIconComponent } from '@tutti/ui';
+import { TuttiAgentAvatarComponent, TuttiBadgeComponent, TuttiIconComponent } from '@tutti/ui';
 import { Card } from '../../core/models';
 import { MORNING_BRIEFING, WorkspaceStore } from '../../core/workspace-store';
 
@@ -104,7 +104,7 @@ export class ApprovalsCardComponent {
 @Component({
   selector: 'hq-scheduled-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TuttiIconComponent],
+  imports: [TuttiBadgeComponent, TuttiIconComponent],
   template: `
     <div class="hq-sched-list">
       @for (j of store.jobs(); track j.id) {
@@ -113,7 +113,9 @@ export class ApprovalsCardComponent {
             <div class="hq-sched-row__title truncate" [class.hq-paused]="j.paused">{{ j.title }}</div>
             <div class="hq-sched-row__meta">
               <span>{{ j.agentName }}</span><span class="mono">{{ j.cadence }}</span>
-              @if (j.running) {<span class="hq-running">Running</span>}
+              @if (j.running) {
+                <tutti-badge tone="success"><span class="hq-running" role="status">Running</span></tutti-badge>
+              }
             </div>
           </div>
           <div class="cluster">
@@ -130,6 +132,7 @@ export class ApprovalsCardComponent {
   styles: `
     .hq-paused { text-decoration: line-through; opacity: 0.6; }
     .hq-running { color: var(--color-success-fg); font-weight: var(--font-weight-medium); }
+    .hq-sched-row__meta { align-items: center; flex-wrap: wrap; }
   `,
 })
 export class ScheduledCardComponent {
