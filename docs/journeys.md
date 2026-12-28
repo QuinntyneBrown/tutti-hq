@@ -15,7 +15,7 @@
 | J13 — Videos Gallery & Playback | Filter 16:9 videos by domain, play inline with progress bar, and seek clickable chapters. | 60% | 1 |
 | J14 — Shared System UI, Dialogs & Undo Toasts | Reusable @tutti/ui StatHero, DisclosureList, VideoCard, ChatComposer, focus-trapped dialogs, and Undo toasts. | 100% | 0 |
 | J15 — Photography Shoot Pipeline Workspace | Track photography revenue and balances, book shoots, filter statuses, and delete with Undo. | 100% | 0 |
-| J16 — Software Consulting Hours, PRs & Invoices | Track weekly billable hours and unbilled total, log hours, and filter Hours/PRs/Invoices. | 0% | 1 |
+| J16 — Software Consulting Hours, PRs & Invoices | Track weekly billable hours and unbilled total, log hours, and filter Hours/PRs/Invoices. | 100% | 0 |
 | J17 — Health Workouts & Checkups Tracker | Track weekly sessions, Zone 2, sleep and RHR, log workouts, and filter Cycling/Strength/Checkups. | 0% | 1 |
 | J18 — Nutrition Macros, Hydration & Dinners | Track protein and calories, increment water +0.5L, log meals, and filter Today/Weeknight dinners. | 0% | 1 |
 | J19 — Shopping Store Checklist & Bulk Clear | Manage checkable store checklist, add items, filter by status/store, and Clear bought with Undo. | 0% | 1.5 |

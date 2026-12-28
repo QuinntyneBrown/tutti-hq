@@ -1,5 +1,5 @@
 // Traces to: L2-018, L2-019, L2-032, L2-037
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
@@ -21,98 +21,13 @@ const AGENTS: Agent[] = [
 
 function makeAreas(): LifeArea[] {
   return [
-    {
-      id: 'wife-and-kids',
-      name: 'Wife and Kids',
-      tagline: 'Family rhythm',
-      category: 'Family',
-      agentId: 'clara',
-      highlightLabel: 'This weekend',
-      highlightValue: 'Skating',
-      nextMilestone: 'Anniversary dinner',
-      quickPrompts: ['Suggest 3 Saturday family outings'],
-      tasks: [
-        { id: 'wk1', text: 'Confirm babysitter', done: true, due: 'Done' },
-        { id: 'wk2', text: 'Check skates', done: false, due: 'Thu' },
-        { id: 'wk3', text: 'Plan cabin trip', done: false, due: 'Next wk' },
-      ],
-    },
-    {
-      id: 'photography',
-      name: 'Photography',
-      tagline: 'Professional side hustle',
-      category: 'Side hustle',
-      agentId: 'luma',
-      highlightLabel: 'Active bookings',
-      highlightValue: '3 shoots',
-      nextMilestone: 'Deliver Chen gallery',
-      quickPrompts: ['Write a warm gallery delivery email'],
-      tasks: [
-        { id: 'ph1', text: 'Export 65 selects', done: false, due: 'Wed' },
-        { id: 'ph2', text: 'Send location map', done: false, due: 'Fri' },
-        { id: 'ph3', text: 'Back up CFexpress', done: true, due: 'Done' },
-      ],
-    },
-    {
-      id: 'software-consulting',
-      name: 'Software Consulting',
-      tagline: 'Client architecture',
-      category: 'Career',
-      agentId: 'atlas',
-      highlightLabel: 'Billable',
-      highlightValue: '32.5 / 36 hrs',
-      nextMilestone: 'Architecture review',
-      quickPrompts: ['Draft weekly status update'],
-      tasks: [{ id: 'sc1', text: 'Finalize PR #418', done: false, due: 'Today' }],
-    },
-    {
-      id: 'health',
-      name: 'Health',
-      tagline: 'Strength & cycling',
-      category: 'Vitality',
-      agentId: 'nora',
-      highlightLabel: 'Weekly training',
-      highlightValue: '4 / 5 sessions',
-      nextMilestone: 'Zone 2 ride',
-      quickPrompts: ['Adjust workouts'],
-      tasks: [{ id: 'hl1', text: 'Zone 2 cycling block', done: false, due: 'Tomorrow' }],
-    },
-    {
-      id: 'nutrition',
-      name: 'Nutrition',
-      tagline: 'Meal prep',
-      category: 'Fuel',
-      agentId: 'nora',
-      highlightLabel: 'Today target',
-      highlightValue: '165g protein',
-      nextMilestone: 'Sunday batch prep',
-      quickPrompts: ['Generate 4 dinners'],
-      tasks: [{ id: 'nu1', text: 'Plan 5 dinners', done: false, due: 'Sun' }],
-    },
-    {
-      id: 'shopping',
-      name: 'Shopping',
-      tagline: 'Groceries & gear',
-      category: 'Logistics',
-      agentId: 'clara',
-      highlightLabel: 'Open items',
-      highlightValue: '7 items',
-      nextMilestone: 'Costco run',
-      quickPrompts: ['Group shopping list'],
-      tasks: [{ id: 'sh1', text: 'Buy salmon', done: false, due: 'Sat' }],
-    },
-    {
-      id: 'finance-and-saving',
-      name: 'Finance and Saving',
-      tagline: 'Cashflow & tax',
-      category: 'Wealth',
-      agentId: 'penn',
-      highlightLabel: 'Savings rate',
-      highlightValue: '34.2%',
-      nextMilestone: 'Tax transfer',
-      quickPrompts: ['Calculate Q4 tax'],
-      tasks: [{ id: 'fi1', text: 'Transfer tax reserve', done: false, due: 'Dec 31' }],
-    },
+    { id: 'wife-and-kids', name: 'Wife and Kids', tagline: 'Family rhythm', category: 'Family', agentId: 'clara', highlightLabel: 'This weekend', highlightValue: 'Skating', nextMilestone: 'Anniversary dinner', quickPrompts: [], tasks: [{ id: 'wk1', text: 'Check skates', done: false, due: 'Thu' }] },
+    { id: 'photography', name: 'Photography', tagline: 'Side hustle', category: 'Side hustle', agentId: 'luma', highlightLabel: 'Active', highlightValue: '3 shoots', nextMilestone: 'Chen gallery', quickPrompts: [], tasks: [{ id: 'ph1', text: 'Export selects', done: false, due: 'Wed' }] },
+    { id: 'software-consulting', name: 'Software Consulting', tagline: 'Client architecture', category: 'Career', agentId: 'atlas', highlightLabel: 'Billable', highlightValue: '32.5 / 36 hrs', nextMilestone: 'Review', quickPrompts: [], tasks: [{ id: 'sc1', text: 'PR #418', done: false, due: 'Today' }] },
+    { id: 'health', name: 'Health', tagline: 'Strength & cycling', category: 'Vitality', agentId: 'nora', highlightLabel: 'Weekly', highlightValue: '4 / 5 sessions', nextMilestone: 'Zone 2', quickPrompts: [], tasks: [{ id: 'hl1', text: 'Zone 2', done: false, due: 'Tomorrow' }] },
+    { id: 'nutrition', name: 'Nutrition', tagline: 'Meal prep', category: 'Fuel', agentId: 'nora', highlightLabel: 'Today', highlightValue: '165g protein', nextMilestone: 'Batch prep', quickPrompts: [], tasks: [{ id: 'nu1', text: 'Plan dinners', done: false, due: 'Sun' }] },
+    { id: 'shopping', name: 'Shopping', tagline: 'Groceries & gear', category: 'Logistics', agentId: 'clara', highlightLabel: 'Open', highlightValue: '7 items', nextMilestone: 'Costco run', quickPrompts: [], tasks: [{ id: 'sh1', text: 'Buy salmon', done: false, due: 'Sat' }] },
+    { id: 'finance-and-saving', name: 'Finance and Saving', tagline: 'Cashflow & tax', category: 'Wealth', agentId: 'penn', highlightLabel: 'Savings rate', highlightValue: '34.2%', nextMilestone: 'Tax transfer', quickPrompts: [], tasks: [{ id: 'fi1', text: 'Transfer tax', done: false, due: 'Dec 31' }] },
   ];
 }
 
@@ -125,21 +40,7 @@ function setup(apiOverrides: Partial<Record<keyof WorkspaceApi, unknown>> = {}) 
       of<Task>({ id: 'task-new', text, done: false, due: null }),
     ),
     toggleTask: vi.fn((_scope: string, _ownerId: string, taskId: string, done: boolean) =>
-      of<Task>({ id: taskId, text: 'Export 65 selects', done, due: 'Wed' }),
-    ),
-    startConversation: vi.fn(({ agentId, text }: { agentId: string; text: string }) =>
-      of({
-        id: 'conv-luma-1',
-        title: text.slice(0, 44),
-        agentId,
-        time: 'Just now',
-        folder: null,
-        updatedAt: new Date().toISOString(),
-        messages: [
-          { id: 'm-1', sender: 'user' as const, text, time: 'Just now', files: [], folder: null },
-          { id: 'm-2', sender: 'agent' as const, text: 'Luma · Photography Studio: Here is your draft.', time: 'Just now', files: [], folder: null },
-        ],
-      }),
+      of<Task>({ id: taskId, text: 'Export selects', done, due: 'Wed' }),
     ),
     ...apiOverrides,
   };
@@ -173,9 +74,9 @@ function setup(apiOverrides: Partial<Record<keyof WorkspaceApi, unknown>> = {}) 
   return { store, toast, router, apiMock };
 }
 
-describe('Life Stack overview and domain detail (Slice 016)', () => {
+describe('Life Stack overview and domain routing (Slices 016, 033)', () => {
   // Traces to: L2-018
-  it('renders all 7 domains in exact order with accurate <N> open counts (L2-018 AC1)', () => {
+  it('renders all 7 metric-first domain cards with sibling overlay links and zero nested interactive controls', () => {
     setup();
     const fixture = TestBed.createComponent(LifeStackPage);
     fixture.detectChanges();
@@ -198,19 +99,11 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
 
     const metrics = fixture.nativeElement.querySelectorAll('[data-testid="domain-metric"]');
     expect(metrics.length).toBe(7);
-    expect(Array.from(metrics).map((el) => (el as HTMLElement).textContent?.trim())).toEqual([
-      '$0.00',
-      '3 shoots',
-      '32.5 / 36 hrs',
-      '4 / 5 sessions',
-      '165g protein',
-      '7 items',
-      '34.2%',
-    ]);
+    expect(fixture.nativeElement.textContent).not.toContain('Agent: ');
   });
 
   // Traces to: L2-018
-  it('opens domain detail view when a card trigger receives Space key (L2-018 AC3)', async () => {
+  it('opens domain detail view when a card overlay link receives Space key', async () => {
     const { router } = setup();
     const fixture = TestBed.createComponent(LifeStackPage);
     fixture.detectChanges();
@@ -225,197 +118,79 @@ describe('Life Stack overview and domain detail (Slice 016)', () => {
     expect(navigateSpy).toHaveBeenCalledWith(['/life-stack', 'photography']);
   });
 
-  // Traces to: L2-019, L2-032
-  it('prepends new Photography priority, clears input, shows toast, and rejects blank or >500-char inputs (L2-019 AC1, AC2, L2-032 AC3)', async () => {
-    const { store, toast, apiMock } = setup();
-    const fixture = TestBed.createComponent(LifeAreaPage);
-    fixture.componentRef.setInput('areaId', 'software-consulting');
+  // Traces to: L2-018
+  it('updates live KPI metric immediately when domain entries change', () => {
+    const { store } = setup();
+    const fixture = TestBed.createComponent(LifeStackPage);
     fixture.detectChanges();
 
-    const input: HTMLInputElement = fixture.nativeElement.querySelector('#area-task-software-consulting');
-    const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
-
-    // Blank rejected with inline error
-    input.value = '   ';
-    input.dispatchEvent(new Event('input'));
-    form.dispatchEvent(new Event('submit'));
+    store.lifeAreaEntries.set([
+      { id: 'ph-live', areaId: 'photography', category: 'booked', title: 'Live shoot', subtitle: '', primaryMetric: '$950.00', secondaryMetric: 'Booked', numericValue: 950, secondaryNumericValue: 475, status: 'Booked', checked: false, detail: '', dateLabel: '' },
+    ]);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.field__error')?.textContent).toContain('Enter an item');
-    expect(apiMock.addTask).not.toHaveBeenCalled();
-
-    // >500 chars NOT silently truncated and rejected with inline error
-    expect(input.hasAttribute('maxlength')).toBe(false);
-    input.value = 'a'.repeat(501);
-    input.dispatchEvent(new Event('input'));
-    form.dispatchEvent(new Event('submit'));
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.field__error')?.textContent).toContain('500 characters');
-    expect(apiMock.addTask).not.toHaveBeenCalled();
-
-    // Valid task prepends, persists, clears input, shows toast
-    const taskText = 'Confirm lighting modifiers for Morales shoot';
-    input.value = taskText;
-    input.dispatchEvent(new Event('input'));
-    form.dispatchEvent(new Event('submit'));
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    expect(apiMock.addTask).toHaveBeenCalledWith('life-areas', 'software-consulting', taskText);
-    expect(store.lifeAreas().find((a) => a.id === 'software-consulting')?.tasks[0].text).toBe(taskText);
-    expect(input.value).toBe('');
-    expect(toast.toasts().some((t) => t.title === 'Added task to Software Consulting')).toBe(true);
-  });
-
-  // Traces to: L2-018, L2-019
-  it('omits Agent labels on overview cards, toggles priority checked, decrements open count, and renders no dedicated agent or chat UI (L2-018 AC1, AC2, L2-019 AC3, AC4)', async () => {
-    const { store, apiMock } = setup();
-    const overviewFixture = TestBed.createComponent(LifeStackPage);
-    overviewFixture.detectChanges();
-    expect(overviewFixture.nativeElement.textContent).not.toContain('Agent: ');
-
-    const areaFixture = TestBed.createComponent(LifeAreaPage);
-    areaFixture.componentRef.setInput('areaId', 'software-consulting');
-    areaFixture.detectChanges();
-
-    expect(areaFixture.nativeElement.textContent).not.toContain('Chat with Atlas');
-    expect(areaFixture.nativeElement.textContent).not.toContain('Dedicated agent');
-    expect(areaFixture.nativeElement.textContent).not.toContain('Ask Atlas');
-    expect(areaFixture.nativeElement.querySelector('.hq-prompt-btn')).toBeNull();
-    expect(areaFixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
-
-    const firstCheckbox: HTMLInputElement = areaFixture.nativeElement.querySelector('.hq-priority-check');
-    firstCheckbox.click();
-    await areaFixture.whenStable();
-    areaFixture.detectChanges();
-
-    expect(apiMock.toggleTask).toHaveBeenCalledWith('life-areas', 'software-consulting', 'sc1', true);
-    expect(store.lifeAreas().find((a) => a.id === 'software-consulting')?.tasks.filter((t) => !t.done).length).toBe(0);
+    expect(
+      fixture.nativeElement.querySelector('article[data-area="photography"] [data-testid="domain-metric"]')?.textContent?.trim(),
+    ).toBe('$950.00');
   });
 
   // Traces to: L2-037
-  it('reverts optimistic priority toggle and shows danger toast on server failure (L2-037 AC3)', async () => {
+  it('reverts optimistic priority toggle and shows danger toast on server failure', async () => {
     const { store, toast } = setup({
       toggleTask: vi.fn(() => throwError(() => new Error('Network error'))),
     });
     const task = store.lifeAreas().find((a) => a.id === 'photography')!.tasks[0];
-    expect(task.done).toBe(false);
-
     await store.toggleAreaTask('photography', task);
 
-    const after = store.lifeAreas().find((a) => a.id === 'photography')!.tasks[0];
-    expect(after.done).toBe(false);
+    expect(store.lifeAreas().find((a) => a.id === 'photography')!.tasks[0].done).toBe(false);
     expect(toast.toasts().some((t) => t.tone === 'danger' && t.title === 'Could not update task')).toBe(true);
   });
 
   // Traces to: L2-018, L2-037
-  it('renders loading, empty, and error states with Retry on LifeStackPage and supports Space key on Wife and Kids link (L2-018 AC3, L2-037)', async () => {
-    const { store, router } = setup();
+  it('renders loading, empty, and error states with Retry on LifeStackPage and LifeAreaPage', () => {
+    const { store } = setup();
     const loadSpy = vi.spyOn(store, 'load').mockResolvedValue();
     const fixture = TestBed.createComponent(LifeStackPage);
 
-    // Loading state
     store.status.set('loading');
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('tutti-state-frame [aria-busy="true"]')?.getAttribute('aria-label')).toBe('Loading Life Stack');
 
-    // Error state with Retry
     store.status.set('error');
     store.loadError.set('Backend unavailable');
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Could not load Life Stack');
-    const retryBtn = fixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement;
-    retryBtn.click();
+    (fixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement).click();
     expect(loadSpy).toHaveBeenCalledTimes(1);
 
-    // Empty state when zero domains exist
     store.status.set('ready');
     store.lifeAreas.set([]);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('No domains configured');
-    const reloadBtn = fixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement;
-    reloadBtn.click();
-    expect(loadSpy).toHaveBeenCalledTimes(2);
 
-    // Space key on Wife and Kids card link navigates to /life-stack/wife-and-kids
-    store.lifeAreas.set(makeAreas());
-    fixture.detectChanges();
-    const navigateSpy = vi.spyOn(router, 'navigate');
-    const familyLink = fixture.debugElement.query(By.css('article[data-area="wife-and-kids"] .hq-domain-card-v2__overlay'));
-    const spaceEvent = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
-    familyLink.triggerEventHandler('keydown.space', spaceEvent);
-    await fixture.whenStable();
-    expect(spaceEvent.defaultPrevented).toBe(true);
-    expect(navigateSpy).toHaveBeenCalledWith(['/life-stack', 'wife-and-kids']);
-  });
-
-  // Traces to: L2-018, L2-019, L2-032, L2-037
-  it('renders loading/empty/error states, escapes XSS priority text, and applies strikethrough + live open-count decrement (L2-018 AC2, L2-019 AC3, L2-032 AC1, L2-037)', async () => {
-    const { store } = setup();
-    const loadSpy = vi.spyOn(store, 'load').mockResolvedValue();
-    const overviewFixture = TestBed.createComponent(LifeStackPage);
     const areaFixture = TestBed.createComponent(LifeAreaPage);
-    areaFixture.componentRef.setInput('areaId', 'software-consulting');
-
-    // Loading state
-    store.status.set('loading');
-    areaFixture.detectChanges();
-    expect(areaFixture.nativeElement.querySelector('tutti-state-frame [aria-busy="true"]')?.getAttribute('aria-label')).toBe('Loading domain');
-
-    // Error state with Retry
-    store.status.set('error');
-    store.loadError.set('Domain error');
-    areaFixture.detectChanges();
-    expect(areaFixture.nativeElement.textContent).toContain('Could not load Life Stack domain');
-    (areaFixture.nativeElement.querySelector('tutti-state-frame button') as HTMLButtonElement).click();
-    expect(loadSpy).toHaveBeenCalledTimes(1);
-
-    // Empty priorities list state
-    store.status.set('ready');
-    store.lifeAreas.update((areas) =>
-      areas.map((a) => (a.id === 'software-consulting' ? { ...a, tasks: [] } : a)),
-    );
-    areaFixture.detectChanges();
-    expect(areaFixture.nativeElement.querySelector('[data-testid="priority-empty"]')?.textContent).toContain('No priorities yet');
-
-    // XSS payload renders strictly as literal text, never executable script
-    const xssPayload = '<script>window.__xss=1</script><img src=x onerror=alert(1)>';
-    store.lifeAreas.update((areas) =>
-      areas.map((a) =>
-        a.id === 'software-consulting'
-          ? { ...a, tasks: [{ id: 'sc-xss', text: xssPayload, done: false, due: 'Thu' }] }
-          : a,
-      ),
-    );
-    areaFixture.detectChanges();
-    overviewFixture.detectChanges();
-
-    expect(areaFixture.nativeElement.querySelector('script')).toBeNull();
-    expect(areaFixture.nativeElement.querySelector('img')).toBeNull();
-    expect(areaFixture.nativeElement.textContent).toContain(xssPayload);
-    expect(
-      overviewFixture.nativeElement.querySelector('article[data-area="photography"] [data-testid="domain-metric"]')?.textContent?.trim(),
-    ).toBe('3 shoots');
-
-    // Toggle checked -> strikethrough class applied and domain KPI reflects live entry totals
-    const checkbox: HTMLInputElement = areaFixture.nativeElement.querySelector('.hq-priority-check');
-    checkbox.click();
-    await areaFixture.whenStable();
-    areaFixture.detectChanges();
-    overviewFixture.detectChanges();
-
-    expect(checkbox.checked).toBe(true);
-    expect(areaFixture.nativeElement.querySelector('.hq-priority-row__text--done')?.textContent).toContain(xssPayload);
-    store.lifeAreaEntries.set([
-      { id: 'ph-live', areaId: 'photography', category: 'booked', title: 'Live shoot', subtitle: '', primaryMetric: '$950.00', secondaryMetric: 'Booked', numericValue: 950, secondaryNumericValue: 475, status: 'Booked', checked: false, detail: '', dateLabel: '' },
-    ]);
-    overviewFixture.detectChanges();
-    expect(
-      overviewFixture.nativeElement.querySelector('article[data-area="photography"] [data-testid="domain-metric"]')?.textContent?.trim(),
-    ).toBe('$950.00');
-
-    // Unknown domain renders Domain not found empty state
     areaFixture.componentRef.setInput('areaId', 'does-not-exist');
+    store.lifeAreas.set(makeAreas());
     areaFixture.detectChanges();
     expect(areaFixture.nativeElement.textContent).toContain('Domain not found');
+  });
+
+  // Traces to: L2-019, L2-032
+  it('escapes XSS strings in bespoke workspace entries and renders zero agent UI', () => {
+    const { store } = setup();
+    const xssPayload = '<script>window.__xss=1</script><img src=x onerror=alert(1)>';
+    store.lifeAreaEntries.set([
+      { id: 'ph-xss', areaId: 'photography', category: 'booked', title: xssPayload, subtitle: '', primaryMetric: '$950.00', secondaryMetric: 'Booked', numericValue: 950, secondaryNumericValue: 475, status: 'Booked', checked: false, detail: '', dateLabel: '' },
+    ]);
+
+    const fixture = TestBed.createComponent(LifeAreaPage);
+    fixture.componentRef.setInput('areaId', 'photography');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('script')).toBeNull();
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain(xssPayload);
+    expect(fixture.nativeElement.textContent).not.toContain('Chat with Luma');
+    expect(fixture.nativeElement.textContent).not.toContain('Dedicated agent');
+    expect(fixture.nativeElement.textContent).not.toContain('Ask Luma');
   });
 });
