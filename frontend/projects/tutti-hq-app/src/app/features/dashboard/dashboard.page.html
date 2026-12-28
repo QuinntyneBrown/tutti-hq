@@ -1,0 +1,102 @@
+<div class="hq-dash-bar">
+  <div class="cluster">
+    @if (creating()) {
+      <form class="hq-inline-form" novalidate (submit)="submitCreate($event)" (keydown.escape)="cancelCreate()">
+        <div class="field">
+          <label class="visually-hidden" for="new-dashboard-name">Dashboard name</label>
+          <input class="input input--sm" id="new-dashboard-name" type="text" placeholder="Dashboard name…" maxlength="120"
+                 [value]="createName()" (input)="createName.set($any($event.target).value); createError.set('')"
+                 [attr.aria-invalid]="createError() ? 'true' : null" [attr.aria-describedby]="createError() ? 'new-dashboard-err' : null" />
+          @if (createError()) {<span class="field__error" id="new-dashboard-err">{{ createError() }}</span>}
+        </div>
+        <button class="btn btn--primary btn--sm" type="submit">Create</button>
+        <button class="btn btn--sm" type="button" (click)="cancelCreate()">Cancel</button>
+      </form>
+    }
+    <tutti-segment-tabs label="Named dashboards" [items]="tabs()" [selectedId]="dash()?.id ?? null"
+                        [addLabel]="creating() ? '' : 'New dashboard'" (select)="selectDashboard($event)" (add)="startCreate()" />
+    @if (dash()) {
+      <tutti-overflow-menu label="Dashboard options" align="start" [items]="menuItems()" (selected)="onMenu($event)" />
+    }
+  </div>
+  <tutti-mode-toggle label="Dashboard mode" [on]="store.editMode()" (changed)="setMode($event)" />
+</div>
+
+@if (renaming()) {
+  <form class="hq-inline-form hq-rename" novalidate (submit)="submitRename($event)" (keydown.escape)="cancelRename()">
+    <div class="field">
+      <label class="visually-hidden" for="rename-dashboard">Dashboard name</label>
+      <input class="input" id="rename-dashboard" type="text" maxlength="120" [value]="renameValue()"
+             (input)="renameValue.set($any($event.target).value); renameError.set('')"
+             [attr.aria-invalid]="renameError() ? 'true' : null" [attr.aria-describedby]="renameError() ? 'rename-dashboard-err' : null" />
+      @if (renameError()) {<span class="field__error" id="rename-dashboard-err">{{ renameError() }}</span>}
+    </div>
+    <button class="btn btn--primary" type="submit">Save</button>
+    <button class="btn" type="button" (click)="cancelRename()">Cancel</button>
+  </form>
+} @else {
+  <h1 class="hq-dash-title">{{ dash()?.name ?? 'Dashboard' }}</h1>
+}
+
+@switch (store.status()) {
+  @case ('loading') {
+    <div class="hq-grid-stage" aria-busy="true" aria-label="Loading dashboard" data-testid="state-loading">
+      <div class="hq-grid-12">
+        <div class="hq-card hq-span-12 stack stack--sm"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--block"></span></div>
+        <div class="hq-card hq-span-7 stack stack--sm"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--block"></span></div>
+        <div class="hq-card hq-span-5 stack stack--sm"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--block"></span></div>
+      </div>
+    </div>
+  }
+  @case ('error') {
+    <div class="hq-grid-stage">
+      <tutti-state-frame state="error" heading="Could not load your dashboards" [text]="store.loadError()" actionLabel="Try again" (action)="store.load()" />
+    </div>
+  }
+  @default {
+    @if (dash(); as d) {
+      @if (d.cards.length === 0) {
+        <div class="hq-grid-stage">
+          <tutti-state-frame state="empty" icon="dashboard" heading="No cards yet" text="Add a card to start shaping this dashboard."
+                             actionLabel="Add card" (action)="fabOpen.set(true)" />
+        </div>
+      } @else {
+        <div class="hq-grid-stage" [attr.data-mode]="store.editMode() ? 'edit' : 'live'">
+          @if (store.editMode()) {<tutti-grid-guides />}
+          <div class="hq-grid-12" #grid>
+            @for (card of d.cards; track card.id) {
+              <tutti-dashboard-card [cardId]="card.id" [title]="card.title" [colSpan]="card.colSpan" [editMode]="store.editMode()"
+                                    [editingTitle]="editingCardId() === card.id" [draftTitle]="draftTitle()" [titleError]="editingCardId() === card.id ? titleError() : ''"
+                                    [highlighted]="overId() === card.id || resizingId() === card.id"
+                                    (menuSelected)="onCardMenu(card, $event)" (titleInput)="onTitleInput($event)" (titleCommit)="commitTitle(card)" (titleCancel)="cancelTitleEdit(card)"
+                                    (resizeStart)="onResizeStart($event, card)" (resizeBy)="onResizeBy(card, $event)"
+                                    (dragstart)="onDragStart($event, card)" (dragover)="onDragOver($event, card)" (drop)="onDrop($event, card)"
+                                    (dragend)="onDragEnd()" (dragleave)="overId() === card.id && overId.set(null)">
+                @switch (card.kind) {
+                  @case ('quick-chat') {<hq-quick-chat-card [cardId]="card.id" />}
+                  @case ('meetings') {<hq-meetings-card />}
+                  @case ('approvals') {<hq-approvals-card />}
+                  @case ('scheduled') {<hq-scheduled-card />}
+                  @case ('life-pulse') {<hq-life-pulse-card />}
+                  @case ('agents') {<hq-agents-card />}
+                  @case ('metrics') {<hq-metrics-card />}
+                  @case ('note') {
+                    <hq-note-card [card]="card" [editing]="editingCardId() === card.id" (bodyInput)="onNoteInput(card, $event)" (bodyCommit)="commitNote(card)" />
+                  }
+                }
+              </tutti-dashboard-card>
+            }
+          </div>
+        </div>
+      }
+    }
+  }
+}
+
+@if (store.status() === 'ready') {
+  <tutti-fab-menu label="Add card" [templates]="templates" [(open)]="fabOpen" (selected)="addTemplate($event)" />
+}
+
+<tutti-confirm-dialog [heading]="'Delete “' + (dash()?.name ?? '') + '”?'"
+                      [text]="'Its ' + (dash()?.cards?.length ?? 0) + ' cards will be removed from this dashboard layout. Your Life Stack notes and agents stay intact.'"
+                      confirmLabel="Delete dashboard" (confirmed)="confirmDelete()" />

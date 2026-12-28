@@ -64,7 +64,7 @@ Implementation order (20 slices in user-value and dependency order, 5 epic conta
 | [004 — @tutti/ui tokens, brand vectors, theme service and core primitives](004-tutti-ui-tokens-brand-and-theme.md) | Slice | J01 | 3 d | #002 | Open |
 | [005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame](005-workspace-shell-nav-recents-and-toasts.md) | Slice | J01 | 3 d | #003, #004 | Open |
 | [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md) | Epic | J02, J06 | 7 d | None | Open |
-| [007 — Simulated agent chat with Recents sync](007-simulated-agent-chat-and-recents.md) | Slice | J02 | 3 d | #005 | Open |
+| [007 — Simulated agent chat with Recents sync](007-simulated-agent-chat-and-recents.md) | Slice | J02 | 3 d | #005 | Completed |
 | [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md) | Epic | J03, J07–J09 | 10 d | None | Open |
 | [009 — Named dashboards: switch, create, rename, delete, set default](009-named-dashboards-management.md) | Slice | J07 | 2 d | #005 | Completed |
 | [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md) | Slice | J08 | 2.5 d | #009 | Completed |

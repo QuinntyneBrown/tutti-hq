@@ -1,6 +1,6 @@
 # 010 — Live/Edit 12-column grid, FAB card templates and card overflow menu
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 2.5 days · **Depends on:** #009
+**Status:** Completed · **Type:** Slice · **Journey:** J08 · **Effort:** 2.5 days · **Depends on:** #009
 
 **Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
@@ -34,25 +34,25 @@ The operator toggles `Live` and `Edit` modes on the 12-column desktop grid, adds
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given Live mode at `>=992px`, when viewing `Daily HQ`, then cards render at spans `12 / 7 / 5 / 7 / 5` with zero dashed borders, zero guides, and quiet (`opacity: 0`) `...` triggers at rest (`L2-011` AC1, `L2-003` AC3).
-- [ ] Given Edit mode at `>=992px`, then exactly 12 unnumbered guide columns, dashed card outlines, grip handles, resize handles, and visible `...` triggers render with zero column numbers or helper banners; switching back to Live closes open menus and inline editors (`L2-011` AC2, AC3, `L2-003` AC1, AC2).
-- [ ] Given the `56×56px` circular Signal FAB is clicked, then `+` rotates `45°`, `aria-expanded="true"`, and all 8 template `menuitem` buttons appear (`Ask Tutti Bot` 12, `Meetings` 6, `Approvals` 6, `Scheduled work` 6, `Life Stack` 6, `Agents` 6, `Telemetry` 12, `Note` 4); outside click or `Escape` closes it (`L2-012` AC1, AC3).
-- [ ] Given `"Note"` is selected in the FAB menu, then a 4-column `Note` card appends, persists via `.NET` API, closes the menu, and shows toast `"Added Note"` (`L2-012` AC2).
-- [ ] Given `...` > `"Edit"` on a card in Live mode, then Edit mode activates with a focused title input (`1–80` chars); clearing the title to empty rejects with inline error and preserves the previous title; `Enter`/`Escape` commits/exits (`L2-013` AC1–AC3, `L2-032` AC3).
-- [ ] Given `...` > `"Delete"`, then the card is removed, persists via `.NET` API, and displays toast `"Deleted <card title>"` (`L2-013` AC4).
+- [x] Given Live mode at `>=992px`, when viewing `Daily HQ`, then cards render at spans `12 / 7 / 5 / 7 / 5` with zero dashed borders, zero guides, and quiet (`opacity: 0`) `...` triggers at rest (`L2-011` AC1, `L2-003` AC3).
+- [x] Given Edit mode at `>=992px`, then exactly 12 unnumbered guide columns, dashed card outlines, grip handles, resize handles, and visible `...` triggers render with zero column numbers or helper banners; switching back to Live closes open menus and inline editors (`L2-011` AC2, AC3, `L2-003` AC1, AC2).
+- [x] Given the `56×56px` circular Signal FAB is clicked, then `+` rotates `45°`, `aria-expanded="true"`, and all 8 template `menuitem` buttons appear (`Ask Tutti Bot` 12, `Meetings` 6, `Approvals` 6, `Scheduled work` 6, `Life Stack` 6, `Agents` 6, `Telemetry` 12, `Note` 4); outside click or `Escape` closes it (`L2-012` AC1, AC3).
+- [x] Given `"Note"` is selected in the FAB menu, then a 4-column `Note` card appends, persists via `.NET` API, closes the menu, and shows toast `"Added Note"` (`L2-012` AC2).
+- [x] Given `...` > `"Edit"` on a card in Live mode, then Edit mode activates with a focused title input (`1–80` chars); clearing the title to empty rejects with inline error and preserves the previous title; `Enter`/`Escape` commits/exits (`L2-013` AC1–AC3, `L2-032` AC3).
+- [x] Given `...` > `"Delete"`, then the card is removed, persists via `.NET` API, and displays toast `"Deleted <card title>"` (`L2-013` AC4).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J08` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J08` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
