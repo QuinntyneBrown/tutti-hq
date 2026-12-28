@@ -2,14 +2,15 @@
 
 **Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days · **Depends on:** #018
 
+**Epic:** [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md)
+
 ## Goal
 
-The operator binds a trusted local folder to a conversation; the backend canonicalizes paths and rejects anything outside the allowlist.
+The operator binds an allowlisted local filesystem folder to a `Chat` conversation from the `Add folder` popover (synchronized with `Settings` trusted folders), while `.NET` `TrustedFolderGuard` canonicalizes paths, rejects traversal/symlink/unallowlisted paths with HTTP `403`, and logs structured audit and execution telemetry.
 
 ## Dependencies
 
 - [018 — Chat file attachments via picker and drag-and-drop](018-chat-file-attachments.md)
-- Parent epic: [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md)
 
 ## Requirements
 
@@ -20,40 +21,40 @@ The operator binds a trusted local folder to a conversation; the backend canonic
 
 ## Design
 
-- [Magic Patterns file](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8) · [Design index](../designs.md) · [User journeys](../journeys.md)
-- [Attach files and local folder design](../detailed-designs/agent-chat/attach-files-and-local-folder/README.md)
-- [Folder picker mock](../mocks/dialogs/folder-picker/default.html)
-- [Popover](../design-system/components/popover.html)
-- [AGENTS.md UI restraint](../../AGENTS.md)
+- **Magic Patterns:** [Tutti HQ Dashboard](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=mnzP8htErNoFPXX9Kikn6J) · [Design index](../designs.md) · [User journeys](../journeys.md)
+- **Detailed design:** [Attach files and local folder](../detailed-designs/agent-chat/attach-files-and-local-folder/README.md)
+- **HTML mocks:** [Folder picker default](../mocks/dialogs/folder-picker/default.html) · [Folder picker busy](../mocks/dialogs/folder-picker/busy.html) · [Folder picker invalid](../mocks/dialogs/folder-picker/invalid.html) · [Chat default](../mocks/pages/chat/default.html)
+- **Design system tokens:** [tokens.css](../design-system/tokens/tokens.css) · [tokens.json](../design-system/tokens/tokens.json) (`--font-family-mono`, `--color-bg-surface`, `--color-danger-fg`, `--z-popover`, `--target-min`)
+- **Library components imported from `@tutti/ui`:** [Popover](../design-system/components/popover.html) · [Text field](../design-system/components/text-field.html) · [Form field](../design-system/components/form-field.html) · [Inline message](../design-system/components/inline-message.html) · [Chip](../design-system/components/chip.html) · [Button](../design-system/components/button.html) · [Toast](../design-system/components/toast.html)
+- **Patterns & foundations:** [Dialogs and overlays](../design-system/patterns/dialogs-and-overlays.html) · [Forms](../design-system/patterns/forms.html) · [Notifications](../design-system/patterns/notifications.html) · [Typography](../design-system/foundations/typography.html)
+- **UI restraint:** [AGENTS.md](../../AGENTS.md) — compact inline popover listing monospace trusted folder presets + custom path input, single removable working folder chip (`aria-label="Remove working folder"`), zero explanatory paragraphs.
 
 ## Acceptance tests (ATDD)
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given Add folder, then trusted folders show as presets plus a custom path input (L2-024 AC1).
-- [ ] Given `C:\projects\tutti-hq`, then the chip and toast `Working folder set: C:\projects\tutti-hq` show (L2-024 AC2).
-- [ ] Given an empty, relative or untrusted path, then an inline error shows and the folder is unchanged (L2-024 AC3).
-- [ ] Given chip removal, then later messages have no folder (L2-024 AC4).
-- [ ] Given `C:\projects\tutti-hq\..\..\Windows\System32`, then the API returns 403 and audits it (L2-033 AC1).
-- [ ] Given a removed trusted folder, then folder-scoped sends return 403 (L2-033 AC3).
+- [ ] Given `Add folder` is clicked in the `Chat` composer, then all trusted folders from `Settings` render as selectable presets alongside the custom path input (`Use folder`) (`L2-024` AC1).
+- [ ] Given `C:\projects\tutti-hq` is selected, then the popover closes, the monospace chip with `aria-label="Remove working folder"` displays, and toast `"Working folder set: C:\projects\tutti-hq"` shows (`L2-024` AC2).
+- [ ] Given an empty, relative, or non-allowlisted custom path is submitted, then an inline error displays and the active working folder remains unchanged (`L2-024` AC3).
+- [ ] Given the working folder chip's remove button is activated, then the folder clears and subsequent messages send without a folder binding (`L2-024` AC4).
+- [ ] Given `C:\projects\tutti-hq\..\..\Windows\System32` or a symlink resolving outside trusted roots is submitted, then `.NET` `TrustedFolderGuard` returns HTTP `403 Forbidden` and logs a security audit event (`L2-033` AC1, AC2, `L2-039` AC1).
+- [ ] Given a folder removed from `Settings` trusted folders is referenced by an existing conversation, then folder-scoped sends return HTTP `403 Forbidden`; valid folder-scoped runs reference the folder in the simulated reply and emit structured telemetry (agent ID, folder, duration ms, outcome) (`L2-033` AC3, `L2-039` AC2, `L2-040` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
 - [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
+- [ ] 2. `docs/journeys.md` updated at start (target journey `J06` and current estimate)
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
+- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
 - [ ] 6. Detailed design or notes updated
 - [ ] 7. Automated tests written and passing
 - [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
-- **Architecture (non-negotiable):** .NET 10 ASP.NET Core Web API backend (`backend/`, SQLite via EF Core) + Angular multi-project workspace (`frontend/`) with the dedicated shared components library `projects/tutti-ui` (`@tutti/ui`) and the app `projects/tutti-hq-app`.
-- **Single source of truth:** every design system primitive from `docs/design-system/` is implemented once in `@tutti/ui` and imported everywhere; never duplicate components, brand SVGs or tokens in feature views.
-- **Scope:** only what is in Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); no sign-in/login/auth; agent interactions are deterministic simulations from the .NET `SimulatedAgentEngine` (no LLM/provider keys).
-- **UI restraint:** follow [AGENTS.md](../../AGENTS.md) — no meta labels, no filler copy, drag handles instead of steppers, quiet `...` menus.
-- **Living journeys:** update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Architecture (non-negotiable):** `.NET` `TrustedFolderGuard` (`Path.GetFullPath` + symlink resolution + OS system directory blocklist) in `TuttiHq.Infrastructure`; Angular folder picker composes `@tutti/ui` `Popover`, `TextField`, and `Chip` exclusively.
+- **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.

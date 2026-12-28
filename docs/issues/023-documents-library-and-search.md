@@ -2,14 +2,15 @@
 
 **Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 1 day · **Depends on:** #005
 
+**Epic:** [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md)
+
 ## Goal
 
-The operator filters workspace documents live by title or domain and opens them.
+The operator browses the bordered workspace documents list, filters documents live case-insensitively across title and domain (scaling smoothly to 1,000+ documents with pagination), and opens documents via click or keyboard while preserving the active search query.
 
 ## Dependencies
 
 - [005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame](005-workspace-shell-nav-recents-and-toasts.md)
-- Parent epic: [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md)
 
 ## Requirements
 
@@ -19,38 +20,38 @@ The operator filters workspace documents live by title or domain and opens them.
 
 ## Design
 
-- [Magic Patterns file](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8) · [Design index](../designs.md) · [User journeys](../journeys.md)
-- [Browse documents library design](../detailed-designs/workspace-media/browse-documents-library/README.md)
-- [Documents mock](../mocks/pages/documents/default.html)
-- [List](../design-system/components/list.html)
-- [AGENTS.md UI restraint](../../AGENTS.md)
+- **Magic Patterns:** [Tutti HQ Dashboard](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=mnzP8htErNoFPXX9Kikn6J) · [Design index](../designs.md) · [User journeys](../journeys.md)
+- **Detailed design:** [Browse documents library](../detailed-designs/workspace-media/browse-documents-library/README.md)
+- **HTML mocks:** [Documents default](../mocks/pages/documents/default.html) · [Documents loading](../mocks/pages/documents/loading.html) · [Documents empty](../mocks/pages/documents/empty.html) · [Documents error](../mocks/pages/documents/error.html) · [Documents no-results](../mocks/pages/documents/no-results.html)
+- **Design system tokens:** [tokens.css](../design-system/tokens/tokens.css) · [tokens.json](../design-system/tokens/tokens.json) (`--font-family-mono`, `--color-bg-surface`, `--color-border-default`, `--color-fg-muted`)
+- **Library components imported from `@tutti/ui`:** [List](../design-system/components/list.html) · [Table](../design-system/components/table.html) · [Pagination](../design-system/components/pagination.html) · [Text field](../design-system/components/text-field.html) · [Badge](../design-system/components/badge.html) · [Divider](../design-system/components/divider.html) · [Empty state](../design-system/components/empty-state.html) · [Toast](../design-system/components/toast.html)
+- **Patterns & foundations:** [Data tables and lists](../design-system/patterns/data-tables-and-lists.html) · [Empty and error states](../design-system/patterns/empty-and-error-states.html) · [Typography](../design-system/foundations/typography.html)
+- **UI restraint:** [AGENTS.md](../../AGENTS.md) — clean single-input live filter (`placeholder="Filter documents…"`), scannable bordered rows with type badge and monospace updated timestamp, zero extra filter toolbars or column banners.
 
 ## Acceptance tests (ATDD)
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `cabin`, then only `March Break Family Cabin Shortlist` shows (L2-027 AC1).
-- [ ] Given zero matches, then a no-results state with clear-search renders (L2-027 AC2).
-- [ ] Given a row activation, then toast `Opened "<title>"` shows and the query stays (L2-027 AC3).
-- [ ] Given 1,000 documents, then filtering responds within 150ms and lists >50 items paginate (L2-036 AC1).
+- [ ] Given the 5 seeded workspace documents, when `"cabin"` is typed into `Filter documents…`, then only `"March Break Family Cabin Shortlist"` (domain `Wife and Kids`, drafted with `Clara`) displays (`L2-027` AC1).
+- [ ] Given a search query matching zero documents, then a no-results empty state renders with a one-click clear-search button (`L2-027` AC2).
+- [ ] Given a document row is clicked or activated via `Enter`/`Space`, then toast `"Opened \"<title>\""` displays while preserving the active search query (`L2-027` AC3).
+- [ ] Given 1,000 seeded documents, when filtering runs, then results render within `<= 150ms` (p95) without blocking input and lists `> 50` items paginate via `@tutti/ui` `Pagination` (`L2-036` AC1).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
 - [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
+- [ ] 2. `docs/journeys.md` updated at start (target journey `J12` and current estimate)
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
+- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
 - [ ] 6. Detailed design or notes updated
 - [ ] 7. Automated tests written and passing
 - [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
-- **Architecture (non-negotiable):** .NET 10 ASP.NET Core Web API backend (`backend/`, SQLite via EF Core) + Angular multi-project workspace (`frontend/`) with the dedicated shared components library `projects/tutti-ui` (`@tutti/ui`) and the app `projects/tutti-hq-app`.
-- **Single source of truth:** every design system primitive from `docs/design-system/` is implemented once in `@tutti/ui` and imported everywhere; never duplicate components, brand SVGs or tokens in feature views.
-- **Scope:** only what is in Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); no sign-in/login/auth; agent interactions are deterministic simulations from the .NET `SimulatedAgentEngine` (no LLM/provider keys).
-- **UI restraint:** follow [AGENTS.md](../../AGENTS.md) — no meta labels, no filler copy, drag handles instead of steppers, quiet `...` menus.
-- **Living journeys:** update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
+- **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.

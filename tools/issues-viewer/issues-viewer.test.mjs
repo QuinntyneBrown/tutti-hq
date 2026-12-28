@@ -191,25 +191,126 @@ test('HTTP API serves viewer HTML, tokens CSS, issues list, linked docs, and enf
   assert.equal(methodRes.status, 405);
 });
 
-test('repository docs/issues backlog parses with resolvable, acyclic dependencies (TEMPLATE excluded)', async () => {
+test('repository docs/issues backlog parses with resolvable, acyclic dependencies and 100% journey/L2/design-system coverage', async () => {
   const issues = await listIssues(repoRoot);
   assert.ok(!issues.some((i) => i.filename === 'TEMPLATE.md'));
   const readme = issues.find((i) => i.filename === 'README.md');
   assert.equal(readme.status, 'overview');
+  const plan = issues.find((i) => i.filename === 'implementation-plan.md');
+  assert.equal(plan.status, 'overview');
+
   const numbered = issues.filter((i) => /^\d{3}-/.test(i.filename));
-  assert.ok(numbered.length > 0);
-  const byNumber = new Map(numbered.map((i) => [Number(i.filename.slice(0, 3)), i]));
+  const epics = numbered.filter((i) => i.isTracking);
+  const slices = numbered.filter((i) => !i.isTracking);
+  assert.ok(epics.length > 0, 'backlog has epic containers');
+  assert.ok(slices.length > 0, 'backlog has implementation slices');
+
+  const byNum = new Map(numbered.map((i) => [i.number, i]));
+  const epicNums = new Set(epics.map((e) => e.number));
+
+  // Verify every issue's parsed dependsOn (meta + ## Dependencies) is resolvable, acyclic, and never depends on an epic.
   for (const issue of numbered) {
-    const raw = await fs.readFile(path.join(repoRoot, 'docs', 'issues', issue.filename), 'utf8');
-    const meta = raw.split(/\r?\n/).find((l) => l.includes('**Status:**'));
-    assert.ok(meta, `${issue.filename} has a meta line`);
-    assert.match(meta, /\*\*Type:\*\* (Slice|Epic)/);
-    const depLine = /\*\*Depends on:\*\* ([^·\n]+)/.exec(meta);
-    const deps = depLine ? [...depLine[1].matchAll(/#(\d{3})/g)].map((m) => Number(m[1])) : [];
-    const self = Number(issue.filename.slice(0, 3));
-    for (const d of deps) {
-      assert.ok(byNumber.has(d), `${issue.filename} depends on existing #${d}`);
-      assert.ok(d < self, `${issue.filename} depends only on earlier issues (acyclic)`);
+    assert.ok(issue.metaLine, `${issue.filename} has a metadata line`);
+    assert.match(issue.metaLine, /\*\*Type:\*\* (Slice|Epic)/);
+    for (const dep of issue.dependsOn) {
+      assert.ok(byNum.has(dep), `${issue.filename} depends on existing #${dep}`);
+      assert.ok(!epicNums.has(dep), `${issue.filename} must not depend on epic container #${dep}`);
+      assert.ok(Number(dep) < Number(issue.number), `${issue.filename} depends only on earlier issues`);
     }
+    for (const depObj of issue.dependencies) {
+      assert.notEqual(depObj.status, 'missing', `${issue.filename} has no missing dependency #${depObj.number}`);
+    }
+  }
+
+  // DFS cycle verification over full parsed dependency graph
+  const state = new Map();
+  const visit = (num) => {
+    const s = state.get(num) || 0;
+    if (s === 1) throw new Error(`Dependency cycle detected at #${num}`);
+    if (s === 2) return;
+    state.set(num, 1);
+    for (const dep of byNum.get(num).dependsOn) visit(dep);
+    state.set(num, 2);
+  };
+  for (const issue of numbered) visit(issue.number);
+
+  // Verify first slice (#002) has zero blockers
+  const firstSlice = byNum.get('002');
+  assert.deepEqual(firstSlice.dependsOn, []);
+  assert.deepEqual(firstSlice.blockedBy, []);
+
+  // Verify 100% journey coverage from docs/journeys.md
+  const journeysMd = await fs.readFile(path.join(repoRoot, 'docs', 'journeys.md'), 'utf8');
+  const journeyCodes = [...journeysMd.matchAll(/^\|\s*(J\d{2})\s*—/gm)].map((m) => m[1]);
+  assert.ok(journeyCodes.length >= 13, 'docs/journeys.md defines all 13 journeys');
+  const coveredJourneys = new Set(slices.map((s) => s.journey).filter(Boolean));
+  for (const j of journeyCodes) {
+    assert.ok(coveredJourneys.has(j), `journey ${j} is covered by an implementation slice`);
+  }
+
+  // Verify 100% active L2 requirement coverage and valid anchors
+  const l2Md = await fs.readFile(path.join(repoRoot, 'docs', 'specs', 'L2.md'), 'utf8');
+  const l2Headings = [...l2Md.matchAll(/^## (L2-\d{3}):\s*(.+)$/gm)].map((m) => ({
+    id: m[1],
+    anchor: `${m[1]}-${m[2]}`.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-'),
+  }));
+  const validL2Anchors = new Set(l2Headings.map((h) => h.anchor));
+  const coveredL2 = new Set();
+
+  // Verify zero broken relative links across all docs/issues/*.md and full design-system coverage
+  const issuesDir = path.join(repoRoot, 'docs', 'issues');
+  const linkedDsFiles = new Set();
+  for (const issue of issues) {
+    const prose = issue.content.replace(/```[\s\S]*?```/g, '').replace(/`[^`]+`/g, '');
+    for (const m of prose.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+      const target = m[1];
+      if (/^https?:\/\//i.test(target) || target.startsWith('#')) continue;
+      const [filePart, hash] = target.split('#');
+      if (!filePart) continue;
+      const resolved = path.resolve(issuesDir, filePart);
+      await assert.doesNotReject(fs.stat(resolved), `${issue.filename}: broken link ${target}`);
+      if (filePart.endsWith('L2.md') && hash) {
+        assert.ok(validL2Anchors.has(hash), `${issue.filename}: invalid L2 anchor #${hash}`);
+      }
+      if (filePart.includes('design-system/')) {
+        linkedDsFiles.add(path.relative(path.join(repoRoot, 'docs', 'design-system'), resolved).split(path.sep).join('/'));
+      }
+    }
+    if (!issue.isTracking && issue.number) {
+      for (const m of issue.content.matchAll(/\b(L2-\d{3})\b/g)) coveredL2.add(m[1]);
+      // Every slice must require updating docs/journeys.md in its DoD and must not introduce auth screens
+      assert.match(issue.content, /docs\/journeys\.md/, `${issue.filename} enforces updating docs/journeys.md`);
+      assert.doesNotMatch(issue.title, /\b(sign[- ]?in|login|register|password reset|oauth)\b/i);
+    }
+  }
+  for (const h of l2Headings) {
+    assert.ok(coveredL2.has(h.id), `active requirement ${h.id} is traced in at least one slice`);
+  }
+
+  // Verify all 40 design-system components, 8 patterns, and 12 foundations are linked from slices
+  for (const subdir of ['components', 'patterns', 'foundations']) {
+    const entries = await fs.readdir(path.join(repoRoot, 'docs', 'design-system', subdir));
+    for (const file of entries.filter((f) => f.endsWith('.html'))) {
+      const rel = `${subdir}/${file}`;
+      assert.ok(linkedDsFiles.has(rel), `design system ${rel} is linked from docs/issues/`);
+    }
+  }
+
+  // Verify implementation-plan.md lists every slice, excludes all epics, and respects topological order
+  const orderedPaths = [...plan.content.matchAll(/^\d+\.\s+(docs\/issues\/(\d{3}-[^\s]+\.md))$/gm)].map((m) => ({
+    path: m[1],
+    filename: m[2],
+    number: m[2].slice(0, 3),
+  }));
+  assert.equal(orderedPaths.length, slices.length, 'implementation-plan.md lists every slice');
+  const seenOrder = new Set();
+  for (const entry of orderedPaths) {
+    assert.ok(!epicNums.has(entry.number), `implementation-plan.md excludes epic #${entry.number}`);
+    const slice = byNum.get(entry.number);
+    assert.ok(slice, `plan path ${entry.path} matches an existing slice`);
+    for (const dep of slice.dependsOn) {
+      assert.ok(seenOrder.has(dep), `dependency #${dep} appears before #${entry.number} in implementation-plan.md`);
+    }
+    seenOrder.add(entry.number);
   }
 });

@@ -2,14 +2,15 @@
 
 **Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days · **Depends on:** #007
 
+**Epic:** [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md)
+
 ## Goal
 
-The operator attaches multiple files by picker or full-canvas drop, sees classified chips with sizes, and unsafe files are rejected.
+Implement `TuttiFileUploadComponent` (file picker, full-canvas drag-and-drop overlay, and removable attachment chips) once in `@tutti/ui` and wire multi-file attachments into `Chat` with extension classification (`image`, `code`, `data`, `doc`), formatted sizes, client + `.NET` upload hardening (`25 MB` per file / `100 MB` per message, executable rejection), and simulated agent file acknowledgement.
 
 ## Dependencies
 
 - [007 — Simulated agent chat with Recents sync](007-simulated-agent-chat-and-recents.md)
-- Parent epic: [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md)
 
 ## Requirements
 
@@ -19,40 +20,39 @@ The operator attaches multiple files by picker or full-canvas drop, sees classif
 
 ## Design
 
-- [Magic Patterns file](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8) · [Design index](../designs.md) · [User journeys](../journeys.md)
-- [Attach files and local folder design](../detailed-designs/agent-chat/attach-files-and-local-folder/README.md)
-- [Chat drag-drop mock](../mocks/pages/chat/drag-drop.html)
-- [File upload](../design-system/components/file-upload.html)
-- [Chip](../design-system/components/chip.html)
-- [AGENTS.md UI restraint](../../AGENTS.md)
+- **Magic Patterns:** [Tutti HQ Dashboard](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=mnzP8htErNoFPXX9Kikn6J) · [Design index](../designs.md) · [User journeys](../journeys.md)
+- **Detailed design:** [Attach files and local folder](../detailed-designs/agent-chat/attach-files-and-local-folder/README.md)
+- **HTML mocks:** [Chat default](../mocks/pages/chat/default.html) · [Chat drag-drop](../mocks/pages/chat/drag-drop.html)
+- **Design system tokens:** [tokens.css](../design-system/tokens/tokens.css) · [tokens.json](../design-system/tokens/tokens.json) (`--color-accent`, `--color-border-strong`, `--target-min`, `--font-family-mono`, `--z-overlay`)
+- **Library components built / imported from `@tutti/ui`:** [File upload](../design-system/components/file-upload.html) (built in `@tutti/ui`) · [Chip](../design-system/components/chip.html) · [Button](../design-system/components/button.html) · [Inline message](../design-system/components/inline-message.html) · [Progress bar](../design-system/components/progress-bar.html) · [Toast](../design-system/components/toast.html)
+- **Patterns & foundations:** [Forms](../design-system/patterns/forms.html) · [Feedback and loading](../design-system/patterns/feedback-and-loading.html) · [Dialogs and overlays](../design-system/patterns/dialogs-and-overlays.html) · [Iconography](../design-system/foundations/iconography.html)
+- **UI restraint:** [AGENTS.md](../../AGENTS.md) — full-canvas drop overlay appears ONLY while dragging files (`"Drop files to attach"`), compact removable chips with `24px` (`--target-min`) dismiss hit targets, zero upload-zone clutter at rest.
 
 ## Acceptance tests (ATDD)
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given files dragged over the canvas, then `Drop files to attach` shows and dismisses on drop/leave (L2-023 AC1).
-- [ ] Given `architecture-notes.md` and `studio-select.jpg`, then code and image chips with sizes show and Send enables (L2-023 AC2).
-- [ ] Given remove on one chip, then only that file is removed (L2-023 AC3).
-- [ ] Given `.exe` or >25 MB, then it is rejected inline and the API returns 400 (L2-032 AC2).
-- [ ] Given files are sent, then the simulated reply acknowledges their count and names (L2-040 AC2).
+- [ ] Given one or more files are dragged over the `Chat` canvas, when `dragover` fires, then the full-canvas dashed overlay (`"Drop files to attach"`) becomes visible and dismisses automatically on `drop` or `dragleave` (`L2-023` AC1).
+- [ ] Given `architecture-notes.md` (`14.2 KB`) and `studio-select.jpg` (`2.4 MB`) are attached, then both chips appear with `code` and `image` icons, formatted sizes, and `aria-label="Remove <filename>"` buttons, and `Send` enables even with empty prompt text (`L2-023` AC2).
+- [ ] Given remove is activated on one chip before sending, then only that file leaves the pending attachment list (`L2-023` AC3).
+- [ ] Given an executable file (`.exe`, `.bat`, `.ps1`, `.cmd`, `.sh`, `.dll`) or a file exceeding `25 MB` (or message `> 100 MB`), then client validation rejects inline and the `.NET` API returns HTTP `400 Bad Request` (`L2-032` AC2).
+- [ ] Given attached files are sent to `Atlas` (`retry.ts`, `trace.json`), then the deterministic `.NET` simulated reply explicitly acknowledges the file count and names and persists both messages (`L2-040` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
 - [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
+- [ ] 2. `docs/journeys.md` updated at start (target journey `J06` and current estimate)
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
+- [ ] 5. Shared Angular components library (`projects/tutti-ui`) updated with `TuttiFileUploadComponent` (single source of truth; zero duplication in `tutti-hq-app`)
 - [ ] 6. Detailed design or notes updated
 - [ ] 7. Automated tests written and passing
 - [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
-- **Architecture (non-negotiable):** .NET 10 ASP.NET Core Web API backend (`backend/`, SQLite via EF Core) + Angular multi-project workspace (`frontend/`) with the dedicated shared components library `projects/tutti-ui` (`@tutti/ui`) and the app `projects/tutti-hq-app`.
-- **Single source of truth:** every design system primitive from `docs/design-system/` is implemented once in `@tutti/ui` and imported everywhere; never duplicate components, brand SVGs or tokens in feature views.
-- **Scope:** only what is in Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); no sign-in/login/auth; agent interactions are deterministic simulations from the .NET `SimulatedAgentEngine` (no LLM/provider keys).
-- **UI restraint:** follow [AGENTS.md](../../AGENTS.md) — no meta labels, no filler copy, drag handles instead of steppers, quiet `...` menus.
-- **Living journeys:** update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
+- **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.

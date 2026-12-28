@@ -6,20 +6,20 @@
 
 | Name | Description | Completion % | Estimate (days) |
 | --- | --- | --- | --- |
-| J01 — Workspace Shell & Paper/Night Theming | Open as QB with nav rail, toasts, Paper and Night themes. | 0% | 6 |
-| J02 — Simulated Agent Chat & Recents | Chat with simulated specialists, reset threads, and sync Recents history. | 0% | 4 |
-| J03 — Operational Command Cards | Run Quick Chat, join Meetings, resolve Approvals, control Scheduled work. | 0% | 4 |
-| J04 — Life Stack Domains & Priorities | Browse seven Life Stack domains, track priorities, launch specialist prompts. | 0% | 4 |
-| J05 — Wife and Kids Family Workspaces | Manage Vanessa Brown, Olivia Brown (10), Makayla Brown (6) with Clara. | 0% | 3 |
+| J01 — Workspace Shell & Paper/Night Theming | Open as QB with nav rail, toasts, Paper and Night themes. | 0% | 10 |
+| J02 — Simulated Agent Chat & Recents | Chat with simulated specialists, reset threads, and sync Recents history. | 0% | 3 |
+| J03 — Operational Command Cards | Run Quick Chat, join Meetings, resolve Approvals, control Scheduled work. | 0% | 3 |
+| J04 — Life Stack Domains & Priorities | Browse seven Life Stack domains, track priorities, launch specialist prompts. | 0% | 2.5 |
+| J05 — Wife and Kids Family Workspaces | Manage Vanessa Brown, Olivia Brown (10), Makayla Brown (6) with Clara. | 0% | 2 |
 | J06 — Chat File Attachments & Folder Picker | Attach files via picker or dropzone, bind trusted local folders. | 0% | 4 |
-| J07 — Named Dashboards Management | Switch, create, rename, delete, and set default named dashboards. | 0% | 3 |
-| J08 — 12-Column Live/Edit Dashboard Grid | Toggle Live and Edit grid, add FAB cards, edit, reorder, resize. | 0% | 5 |
-| J09 — Workspace Summary & Note Cards | Navigate Life Stack pulse and Agents, inspect Telemetry, edit Notes. | 0% | 2 |
-| J10 — Specialist Agents Directory & Creation | Filter specialist agents by domain, start chats, create custom agents. | 0% | 3 |
-| J11 — Workspace Settings | Switch Paper and Night appearance and manage trusted local folders. | 0% | 3 |
-| J12 — Documents Library & Search | Filter workspace documents live by title or domain and open. | 0% | 2 |
-| J13 — Videos Gallery & Playback | Browse 16:9 workspace videos with status badges and start playback. | 0% | 2 |
+| J07 — Named Dashboards Management | Switch, create, rename, delete, and set default named dashboards. | 0% | 2 |
+| J08 — 12-Column Live/Edit Dashboard Grid | Toggle Live and Edit grid, add FAB cards, edit, reorder, resize. | 0% | 4 |
+| J09 — Workspace Summary & Note Cards | Navigate Life Stack pulse and Agents, inspect Telemetry, edit Notes. | 0% | 1 |
+| J10 — Specialist Agents Directory & Creation | Filter specialist agents by domain, start chats, create custom agents. | 0% | 2 |
+| J11 — Workspace Settings | Switch Paper and Night appearance and manage trusted local folders. | 0% | 1.5 |
+| J12 — Documents Library & Search | Filter workspace documents live by title or domain and open. | 0% | 1 |
+| J13 — Videos Gallery & Playback | Browse 16:9 workspace videos with status badges and start playback. | 0% | 1 |
 
 ---
 
-*Verified 2026-12-28: 0% complete across 13 journeys (45 developer-days remaining). MVP delivery planned in [docs/issues/implementation-plan.md](issues/implementation-plan.md) (20 slices, 100% journey coverage); no `.NET` API or Angular runtime implemented yet. Update this table on every change.*
+*Verified 2026-12-28: 0% complete across 13 journeys (37 journey developer-days + 1.5 cross-cutting audit days in `#025` = 38.5 developer-days remaining). MVP delivery planned in [docs/issues/implementation-plan.md](issues/implementation-plan.md) (20 slices, 5 epics, 100% journey, L2, and design-system coverage); no `.NET` API or Angular runtime merged on `main` yet. Update this table on every change.*

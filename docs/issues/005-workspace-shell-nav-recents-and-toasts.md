@@ -2,15 +2,16 @@
 
 **Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #003, #004
 
+**Epic:** [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md)
+
 ## Goal
 
-The operator lands on `/` as QB in a sticky top bar + 7-section rail (Life Stack and Wife and Kids expanded), collapsible Recents, bottom-center toasts and accessible loading/empty/error frames, at every breakpoint.
+Build the remaining `@tutti/ui` navigation, feedback, and data-display primitives and compose the persistent Tutti HQ workspace shell in `tutti-hq-app` so the operator lands directly at `/` as `QB` (`Quinntyne Brown`) with the sticky top bar, 7-section left rail (Life Stack and Wife and Kids expanded), collapsible Recents, bottom-center toasts, and accessible loading/empty/error state frames across XS–XL breakpoints.
 
 ## Dependencies
 
 - [003 — Workspace API, Magic Patterns seed, ProblemDetails and audit log](003-workspace-api-seed-and-observability.md)
-- [004 — @tutti/ui tokens, brand vector components and theme service](004-tutti-ui-tokens-brand-and-theme.md)
-- Parent epic: [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md)
+- [004 — @tutti/ui tokens, brand vectors, theme service and core primitives](004-tutti-ui-tokens-brand-and-theme.md)
 
 ## Requirements
 
@@ -26,45 +27,47 @@ The operator lands on `/` as QB in a sticky top bar + 7-section rail (Life Stack
 
 ## Design
 
-- [Magic Patterns file](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8) · [Design index](../designs.md) · [User journeys](../journeys.md)
-- [Top bar](../design-system/components/top-bar.html)
-- [Sidebar navigation](../design-system/components/sidebar-navigation.html)
-- [Toast](../design-system/components/toast.html)
-- [Skip link](../design-system/components/skip-link.html)
-- [Empty state](../design-system/components/empty-state.html)
-- [Navigation pattern](../design-system/patterns/navigation-and-page-structure.html)
-- [Toast mocks](../mocks/notifications/hq-toast/stacked.html)
-- [AGENTS.md UI restraint](../../AGENTS.md)
+- **Magic Patterns:** [Tutti HQ Dashboard](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=mnzP8htErNoFPXX9Kikn6J) · [Screen](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=tSpvsD7TMReURBYatEkqwU) · [Design index](../designs.md) · [User journeys](../journeys.md)
+- **Detailed design:** [Render workspace shell](../detailed-designs/workspace-shell/render-workspace-shell/README.md)
+- **HTML mocks:** [Dashboard default](../mocks/pages/dashboard/default.html) · [Dashboard loading](../mocks/pages/dashboard/loading.html) · [Dashboard error](../mocks/pages/dashboard/error.html) · [Toast info](../mocks/notifications/hq-toast/info.html) · [Toast success](../mocks/notifications/hq-toast/success.html) · [Toast warning](../mocks/notifications/hq-toast/warning.html) · [Toast danger](../mocks/notifications/hq-toast/danger.html) · [Toast stacked](../mocks/notifications/hq-toast/stacked.html)
+- **Design system tokens:** [tokens.css](../design-system/tokens/tokens.css) · [tokens.json](../design-system/tokens/tokens.json) (`--layout-topbar-height`, `--layout-rail-width`, `--layout-breakpoint-lg`, `--z-topbar`, `--z-drawer`, `--z-toast`, `--color-toast-*-icon`)
+- **Foundations:** [Responsive](../design-system/foundations/responsive.html) · [Accessibility](../design-system/foundations/accessibility.html) · [Layout](../design-system/foundations/layout.html)
+- **Library components built in `@tutti/ui`:**
+  - Navigation: [Top bar](../design-system/components/top-bar.html) · [Sidebar navigation](../design-system/components/sidebar-navigation.html) · [Skip link](../design-system/components/skip-link.html) · [Tabs](../design-system/components/tabs.html) · [Breadcrumb](../design-system/components/breadcrumb.html) · [Pagination](../design-system/components/pagination.html)
+  - Feedback & state frame (`TuttiStateFrameComponent`): [Toast](../design-system/components/toast.html) · [Skeleton](../design-system/components/skeleton.html) · [Spinner](../design-system/components/spinner.html) · [Progress bar](../design-system/components/progress-bar.html) · [Empty state](../design-system/components/empty-state.html) · [Error page](../design-system/components/error-page.html)
+  - Data display: [List](../design-system/components/list.html) · [Description list](../design-system/components/description-list.html) · [Table](../design-system/components/table.html)
+- **Patterns:** [Navigation and page structure](../design-system/patterns/navigation-and-page-structure.html) · [Feedback and loading](../design-system/patterns/feedback-and-loading.html) · [Empty and error states](../design-system/patterns/empty-and-error-states.html) · [Notifications](../design-system/patterns/notifications.html) · [Dialogs and overlays](../design-system/patterns/dialogs-and-overlays.html) · [Data tables and lists](../design-system/patterns/data-tables-and-lists.html)
+- **UI restraint:** [AGENTS.md](../../AGENTS.md) — icon-only Moon/Sun theme toggle, quiet nav hierarchy with single active destination highlight, zero extra sections beyond the 7 Magic Patterns destinations, zero nested interactive controls.
 
 ## Acceptance tests (ATDD)
 
-Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
+Write these first as failing tests tagged `// Traces to: L2-XXX` (Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `/`, when the app initializes, then Dashboard/Daily HQ renders with avatar `QB` (label `Quinntyne Brown`) and no login redirect (L2-043 AC1, L2-004 AC2).
-- [ ] Given desktop, when the rail renders, then 7 sections appear in order with Dashboard active and Life Stack and Wife and Kids expanded (L2-005 AC1).
-- [ ] Given the Life Stack chevron is activated, then domains collapse and its label becomes `Expand Life Stack` (L2-005 AC2).
-- [ ] Given the Recents toggle is clicked, then rows hide and the header stays (L2-006 AC3).
-- [ ] Given two confirmations within 3200ms, then the timer resets and danger toasts use `role="alert"` (L2-007).
-- [ ] Given 390px viewport, then the rail is an off-canvas drawer that closes on link selection and there is no horizontal overflow (L2-030 AC1).
-- [ ] Given the API fails, when a view loads, then an error frame with a working `Retry` renders (L2-037 AC2).
+- [ ] Given `/`, when the app initializes, then `Dashboard` (`Daily HQ`) renders directly with `QB` avatar (`aria-label="Quinntyne Brown"`), sticky `56px` top bar, and zero login redirect (`L2-043` AC1, `L2-004` AC2, AC3).
+- [ ] Given the operator clicks `TuttiHqLockup` in the top bar from any section or nested family view, then navigation returns to `Dashboard` on the default dashboard and clears domain/member selection (`L2-004` AC1).
+- [ ] Given a desktop viewport (`>=992px`), when the rail renders, then all 7 sections (`Dashboard`, `Life Stack`, `Chat`, `Documents`, `Videos`, `Settings`, `Agents`) appear in order with `Dashboard` active and `Life Stack` + `Wife and Kids` expanded (`L2-005` AC1, AC3, `L2-043` AC3).
+- [ ] Given the `Life Stack` chevron is activated, then the 7 domains collapse and its `aria-label` updates to `"Expand Life Stack"` (`L2-005` AC2).
+- [ ] Given the `Recents` toggle is clicked, then conversation rows hide while the `Recents` header stays visible (`L2-006` AC3).
+- [ ] Given two routine confirmation toasts trigger within `3200ms`, then the dismiss timer resets (`role="status"`), concurrent toasts stack cleanly without overlap, and `danger` toasts expose `role="alert"` (`L2-007` AC1–AC3).
+- [ ] Given a `390px` viewport, then the rail operates as an off-canvas drawer that closes on link selection with `scrollWidth <= innerWidth` (`L2-030` AC1).
+- [ ] Given `GET /api/workspace` fails with HTTP `500`, when the shell loads, then `TuttiStateFrameComponent` renders an accessible error state with a working `Retry` button (`L2-037` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
 - [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
+- [ ] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
+- [ ] 5. Shared Angular components library (`projects/tutti-ui`) updated with all shell, navigation, feedback, and data-display primitives (single source of truth; zero duplication in `tutti-hq-app`)
 - [ ] 6. Detailed design or notes updated
 - [ ] 7. Automated tests written and passing
 - [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
-- **Architecture (non-negotiable):** .NET 10 ASP.NET Core Web API backend (`backend/`, SQLite via EF Core) + Angular multi-project workspace (`frontend/`) with the dedicated shared components library `projects/tutti-ui` (`@tutti/ui`) and the app `projects/tutti-hq-app`.
-- **Single source of truth:** every design system primitive from `docs/design-system/` is implemented once in `@tutti/ui` and imported everywhere; never duplicate components, brand SVGs or tokens in feature views.
-- **Scope:** only what is in Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); no sign-in/login/auth; agent interactions are deterministic simulations from the .NET `SimulatedAgentEngine` (no LLM/provider keys).
-- **UI restraint:** follow [AGENTS.md](../../AGENTS.md) — no meta labels, no filler copy, drag handles instead of steppers, quiet `...` menus.
-- **Living journeys:** update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Architecture (non-negotiable):** Shell primitives live in `projects/tutti-ui` (`@tutti/ui`); `projects/tutti-hq-app` wires `WorkspaceStore` to `.NET` `/api/workspace` and composes `@tutti/ui` shell components exclusively.
+- **State resilience:** `WorkspaceStore` implements optimistic mutation snapshots and rollback with `danger` toast dispatch (`L2-037` AC3).
+- **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.

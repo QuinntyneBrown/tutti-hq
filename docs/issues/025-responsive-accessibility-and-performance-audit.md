@@ -4,7 +4,7 @@
 
 ## Goal
 
-Every view passes the XS/MD/XL overflow checks, WCAG 2.2 AA keyboard and nesting audits and the performance budgets end-to-end.
+Verify the complete Tutti HQ MVP end-to-end across all 13 journeys (`J01`–`J13`): zero horizontal overflow across XS/SM/MD/LG/XL, full WCAG 2.2 AA contrast and keyboard/DOM compliance in Paper Light and Night Dark, FCP/LCP/navigation/search/drag performance budgets, XSS output-encoding verification, zero `@tutti/ui` duplication in `tutti-hq-app`, and zero auth/scope creep.
 
 ## Dependencies
 
@@ -21,46 +21,50 @@ Every view passes the XS/MD/XL overflow checks, WCAG 2.2 AA keyboard and nesting
 
 ## Requirements
 
+- [L2-003](../specs/L2.md#l2-003-ui-and-design-restraint-compliance) — UI and Design Restraint Compliance
 - [L2-030](../specs/L2.md#l2-030-viewport-adaptation-across-xs-sm-md-lg-and-xl-breakpoints) — Viewport Adaptation Across XS, SM, MD, LG, and XL Breakpoints
+- [L2-032](../specs/L2.md#l2-032-input-validation-output-encoding-and-file-upload-hardening) — Input Validation, Output Encoding, and File Upload Hardening
 - [L2-035](../specs/L2.md#l2-035-page-load-interaction-latency-and-frame-rate-budgets) — Page Load, Interaction Latency, and Frame-Rate Budgets
 - [L2-036](../specs/L2.md#l2-036-filtering-search-and-workspace-data-scalability) — Filtering, Search, and Workspace Data Scalability
 - [L2-038](../specs/L2.md#l2-038-wcag-22-aa-accessibility-in-light-and-dark-themes) — WCAG 2.2 AA Accessibility in Light and Dark Themes
-- [L2-032](../specs/L2.md#l2-032-input-validation-output-encoding-and-file-upload-hardening) — Input Validation, Output Encoding, and File Upload Hardening
+- [L2-042](../specs/L2.md#l2-042-angular-multi-project-workspace-and-dedicated-shared-components-library) — Angular Multi-Project Workspace and Dedicated Shared Components Library
+- [L2-043](../specs/L2.md#l2-043-strict-magic-patterns-mvp-scope-and-direct-operator-entry) — Strict Magic Patterns MVP Scope and Direct Operator Entry
 
 ## Design
 
-- [Magic Patterns file](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8) · [Design index](../designs.md) · [User journeys](../journeys.md)
-- [Accessibility foundation](../design-system/foundations/accessibility.html)
-- [Responsive foundation](../design-system/foundations/responsive.html)
-- [AGENTS.md UI restraint](../../AGENTS.md)
+- **Magic Patterns:** [Tutti HQ Dashboard](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=mnzP8htErNoFPXX9Kikn6J) · [Logo Sheet](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=jTyT3eWCVKLvZVqLR8yJmF) · [Design index](../designs.md) · [User journeys](../journeys.md)
+- **Detailed design:** [Detailed designs overview](../detailed-designs/README.md)
+- **HTML mocks:** [HTML mocks index](../mocks/index.html)
+- **Design system tokens & foundations:** [tokens.css](../design-system/tokens/tokens.css) · [tokens.json](../design-system/tokens/tokens.json) · [Accessibility](../design-system/foundations/accessibility.html) · [Responsive](../design-system/foundations/responsive.html) · [Color](../design-system/foundations/color.html) · [Elevation](../design-system/foundations/elevation.html) · [Motion](../design-system/foundations/motion.html)
+- **Patterns:** [Navigation and page structure](../design-system/patterns/navigation-and-page-structure.html) · [Content and tone](../design-system/patterns/content-and-tone.html)
+- **Library audit:** [Design system index](../design-system/index.html) — verify all 40 design system components live solely in `projects/tutti-ui` (`@tutti/ui`).
+- **UI restraint:** [AGENTS.md](../../AGENTS.md) — audit every rendered view for zero redundant meta labels, zero helper banners, zero stepper buttons, quiet `...` menus, and zero auth routes.
 
 ## Acceptance tests (ATDD)
 
-Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
+Write these first as failing tests tagged `// Traces to: L2-XXX` (Playwright end-to-end + `axe-core` + static architecture audit).
 
-- [ ] Given 390/768/1280px, then every view has `scrollWidth <= innerWidth` and correct column counts (L2-030 AC1–AC3).
-- [ ] Given keyboard-only traversal, then every control is reachable with visible focus and no traps (L2-038 AC2).
-- [ ] Given an automated DOM audit, then zero nested interactive controls and zero missing names (L2-038 AC3).
-- [ ] Given XSS payloads in names, notes, tasks and messages, then they render as inert text (L2-032 AC1).
-- [ ] Given 20 view transitions, then p95 render <= 100ms (L2-035 AC2).
+- [ ] Given `390px` (XS), `768px` (MD), and `1280px` (XL) viewports across every route (`Dashboard`, `Life Stack`, `Wife and Kids`, `Vanessa Brown`, `Olivia Brown`, `Makayla Brown`, `Chat`, `Documents`, `Videos`, `Settings`, `Agents`), then `scrollWidth <= innerWidth` and column counts match breakpoints (`L2-030` AC1–AC3).
+- [ ] Given Paper Light and Night Dark themes across every view, when audited with `axe-core` and keyboard-only traversal (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`), then all contrast ratios pass WCAG 2.2 AA (`>= 4.5:1` / `>= 3:1`), zero nested interactive controls exist, zero missing accessible names exist, and zero keyboard traps occur (`L2-038` AC1–AC3).
+- [ ] Given XSS payloads (`<script>alert(1)</script>`, inline event handlers) in dashboard names, note cards, tasks, and chat messages, then every payload renders strictly as inert literal text (`L2-032` AC1).
+- [ ] Given cold load and 20 consecutive view transitions, then `FCP <= 1000ms`, `LCP <= 2000ms`, p95 view-render latency `<= 100ms`, and Edit-mode card resize maintains `>= 60fps` (`L2-035` AC1–AC3).
+- [ ] Given static inspection of `projects/tutti-hq-app`, then zero duplicated brand SVGs or design system primitives exist outside `projects/tutti-ui` and zero `/login`, `/signin`, `/register`, or `/auth/*` routes exist (`L2-042` AC3, `L2-043` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
 - [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
+- [ ] 2. `docs/journeys.md` updated at start (verify all 13 journeys `J01`–`J13`)
+- [ ] 3. Magic Patterns design confirmed (final visual parity across Paper Light and Night Dark)
 - [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
+- [ ] 5. Shared Angular components library (`@tutti/ui`) verified as single source of truth (zero duplication in `tutti-hq-app`)
 - [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [ ] 7. Automated tests written and passing (full API + `@tutti/ui` + Playwright E2E + `issues-viewer` suite)
+- [ ] 8. `docs/journeys.md` updated on completion (verified `100%` completion across `J01`–`J13`, `0` days remaining), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
-- **Architecture (non-negotiable):** .NET 10 ASP.NET Core Web API backend (`backend/`, SQLite via EF Core) + Angular multi-project workspace (`frontend/`) with the dedicated shared components library `projects/tutti-ui` (`@tutti/ui`) and the app `projects/tutti-hq-app`.
-- **Single source of truth:** every design system primitive from `docs/design-system/` is implemented once in `@tutti/ui` and imported everywhere; never duplicate components, brand SVGs or tokens in feature views.
-- **Scope:** only what is in Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); no sign-in/login/auth; agent interactions are deterministic simulations from the .NET `SimulatedAgentEngine` (no LLM/provider keys).
-- **UI restraint:** follow [AGENTS.md](../../AGENTS.md) — no meta labels, no filler copy, drag handles instead of steppers, quiet `...` menus.
-- **Living journeys:** update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
+- **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.

@@ -2,52 +2,56 @@
 
 **Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 1 day · **Depends on:** #010
 
+**Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
+
 ## Goal
 
-Summary cards navigate to domains and agent chats, show telemetry in mono numerals and keep editable notes.
+Complete the remaining four operational summary and freeform cards so the operator can jump straight to Life Stack domains (`Life Stack pulse`) or specialist chats (`Agents`), scan `Telemetry` metrics in monospace tabular numerals, and edit persistent `Note` cards.
 
 ## Dependencies
 
 - [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md)
-- Parent epic: [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
 ## Requirements
 
 - [L2-017](../specs/L2.md#l2-017-scheduled-work-life-stack-pulse-agents-telemetry-and-note-cards) — Scheduled Work, Life Stack Pulse, Agents, Telemetry, and Note Cards
+- [L2-013](../specs/L2.md#l2-013-card-overflow-actions-inline-editing-and-deletion) — Card Overflow Actions, Inline Editing, and Deletion
+- [L2-002](../specs/L2.md#l2-002-light-and-dark-workspace-theme-tokens-and-typography) — Light and Dark Workspace Theme Tokens and Typography
 
 ## Design
 
-- [Magic Patterns file](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8) · [Design index](../designs.md) · [User journeys](../journeys.md)
-- [Operate dashboard widgets design](../detailed-designs/dashboards/operate-dashboard-widgets/README.md)
-- [Dashboard mock](../mocks/pages/dashboard/default.html)
-- [AGENTS.md UI restraint](../../AGENTS.md)
+- **Magic Patterns:** [Tutti HQ Dashboard](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8?file=mnzP8htErNoFPXX9Kikn6J) · [Design index](../designs.md) · [User journeys](../journeys.md)
+- **Detailed design:** [Operate dashboard widgets](../detailed-designs/dashboards/operate-dashboard-widgets/README.md)
+- **HTML mocks:** [Dashboard default](../mocks/pages/dashboard/default.html) · [Dashboard edit](../mocks/pages/dashboard/edit.html)
+- **Design system tokens:** [tokens.css](../design-system/tokens/tokens.css) · [tokens.json](../design-system/tokens/tokens.json) (`--font-family-mono`, `--color-agent-*`, `--color-bg-subtle`, `--color-border-default`)
+- **Library components imported from `@tutti/ui`:** [Card](../design-system/components/card.html) · [Avatar](../design-system/components/avatar.html) · [Description list](../design-system/components/description-list.html) · [Textarea](../design-system/components/textarea.html) · [Layout primitives](../design-system/components/layout-primitives.html)
+- **Patterns & foundations:** [Typography](../design-system/foundations/typography.html) · [Spacing](../design-system/foundations/spacing.html) · [Content and tone](../design-system/patterns/content-and-tone.html)
+- **UI restraint:** [AGENTS.md](../../AGENTS.md) — clean 2-column pulse/agent tile grids, tabular monospace telemetry figures, zero decorative sparklines or unrequested chart chrome.
 
 ## Acceptance tests (ATDD)
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given the Wife and Kids pulse tile, then Life Stack opens with that domain selected and no member (L2-017 AC2).
-- [ ] Given an Agents tile, then Chat opens with that agent (L2-017 AC3).
-- [ ] Given Telemetry, then 32.5 hrs / 3 shoots / 34.2% render in mono tabular numerals (L2-017 AC4).
-- [ ] Given a Note body edit, then it persists across reload (L2-013 AC2).
+- [ ] Given `Life Stack pulse` on `Daily HQ`, when `"Wife and Kids"` is clicked, then navigation opens `Life Stack` with `"Wife and Kids"` selected and no individual family member pre-selected (`L2-017` AC2).
+- [ ] Given `Agents` on `Consulting Command`, when any specialist tile is clicked, then navigation opens `Chat` with that specialist pre-selected (`L2-017` AC3).
+- [ ] Given `Telemetry` on `Consulting Command`, when inspected, then `Consulting` (`32.5 hrs`), `Photography` (`3 shoots`), and `Savings rate` (`34.2%`) render in `JetBrains Mono` with tabular numerals (`L2-017` AC4, `L2-002` AC3).
+- [ ] Given a `Note` card body is edited in Edit mode and saved, when reloaded, then the updated title and body persist from the `.NET` API (`L2-013` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
 - [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey and current estimate)
+- [ ] 2. `docs/journeys.md` updated at start (target journey `J09` and current estimate)
 - [ ] 3. Magic Patterns design confirmed (UI)
 - [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library updated (UI, single source of truth)
+- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
 - [ ] 6. Detailed design or notes updated
 - [ ] 7. Automated tests written and passing
 - [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
-- **Architecture (non-negotiable):** .NET 10 ASP.NET Core Web API backend (`backend/`, SQLite via EF Core) + Angular multi-project workspace (`frontend/`) with the dedicated shared components library `projects/tutti-ui` (`@tutti/ui`) and the app `projects/tutti-hq-app`.
-- **Single source of truth:** every design system primitive from `docs/design-system/` is implemented once in `@tutti/ui` and imported everywhere; never duplicate components, brand SVGs or tokens in feature views.
-- **Scope:** only what is in Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); no sign-in/login/auth; agent interactions are deterministic simulations from the .NET `SimulatedAgentEngine` (no LLM/provider keys).
-- **UI restraint:** follow [AGENTS.md](../../AGENTS.md) — no meta labels, no filler copy, drag handles instead of steppers, quiet `...` menus.
-- **Living journeys:** update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
+- **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
+- **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
