@@ -321,15 +321,26 @@ export class DashboardPage {
   protected onResizeStart(event: PointerEvent, card: Card): void {
     const grid = this.grid()?.nativeElement;
     if (!grid) return;
+    const colWidth = grid.getBoundingClientRect().width / 12;
+    if (colWidth <= 0) return;
     event.preventDefault();
     event.stopPropagation();
     const startX = event.clientX;
     const startSpan = card.colSpan;
-    const colWidth = grid.getBoundingClientRect().width / 12;
     const before = card.colSpan;
     this.resizingId.set(card.id);
     let frame = 0;
     let lastX = startX;
+    const cleanup = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', cancel);
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      this.resizingId.set(null);
+    };
     const move = (ev: PointerEvent) => {
       lastX = ev.clientX;
       if (frame) return;
@@ -340,16 +351,18 @@ export class DashboardPage {
       });
     };
     const up = (ev: PointerEvent) => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', up);
-      if (frame) cancelAnimationFrame(frame);
+      cleanup();
       const final = clampColSpan(startSpan + Math.round((ev.clientX - startX) / colWidth));
       this.store.resizeCardLocal(card.id, final);
-      this.resizingId.set(null);
       if (final !== before) void this.store.persistCard(card.id, { colSpan: final }, { ...card, colSpan: before });
+    };
+    const cancel = () => {
+      cleanup();
+      this.store.resizeCardLocal(card.id, before);
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', cancel);
   }
 
   protected onResizeBy(card: Card, delta: number): void {
