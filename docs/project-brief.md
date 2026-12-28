@@ -17,17 +17,20 @@
 
 **Tutti HQ** is a personal AI operations and Life Stack command center for Quinntyne Brown. It brings together named operational dashboards, seven Life Stack domains (including nested family member workspaces under **Wife and Kids**), multi-agent chat with file and local filesystem folder context, a specialist agents roster, documents, videos, and workspace settings inside a single calm, restrained interface.
 
-## Technical Stack
+## Technical Stack & Workspace Architecture
 
-- **Backend:** .NET (ASP.NET Core Web API)
-- **Frontend:** Angular multi-project workspace containing a **dedicated shared components library project** where all design system components are implemented once and reused everywhere — never duplicated across feature modules or apps.
+- **Backend:** .NET (ASP.NET Core Web API) serving workspace state (named dashboards, cards, Life Stack domains and family member priorities, simulated agent conversations, agents roster, documents, videos, and workspace settings/trusted folders) with deterministic simulated agent responses and **zero authentication or sign-in endpoints** for MVP.
+- **Frontend:** Angular multi-project workspace containing:
+  - **Dedicated shared components library project** — the single source of truth for all Tutti HQ design system primitives (brand vector components `TuttiHqMark` / `TuttiHqWordmark` / `TuttiHqLockup` / `TuttiHqStacked` / `TuttiHqAppIcon`, Paper Light & Night Dark theme tokens, top bar, collapsible navigation rail, cards, quiet `...` overflow menus, FAB template menu, chips, badges, form controls, dialogs/popovers, and bottom-center toasts). Every design system component is implemented once here and reused everywhere — **never duplicated** across feature code or application shells.
+  - **Tutti HQ application project** — composes the shared components library to deliver the exact views and interactions designed in Magic Patterns.
 
 ## Strict MVP Scope
 
 The MVP implements **ONLY** what is designed in the Magic Patterns file ([https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8)):
 
-- **No sign-in, login, or authentication flows.** Do not build login, registration, password reset, session gates, or auth boilerplate. The operator (`Quinntyne Brown`, initials `QB`) opens directly into the workspace. (Production authentication requirements noted in `docs/specs/L1.md` / `docs/specs/L2.md`, such as `L1-014` / `L2-031`, are explicitly deferred out of MVP scope.)
-- **Fake / simulated agent interactions.** Use deterministic, simulated agent responses and activity for all specialist agents (`Tutti Bot`, `Atlas`, `Luma`, `Clara`, `Nora`, `Penn`, `Vera`, and `Milo`) rather than live external LLM integrations.
+- **No sign-in, login, or authentication flows.** Do not build login, registration, password reset, session gates, or auth boilerplate. The operator (`Quinntyne Brown`, initials `QB`) opens directly into the workspace. Production auth/session requirements in `docs/specs/L1.md` / `docs/specs/L2.md` (`L1-014` / `L2-031`) are explicitly deferred out of MVP scope.
+- **Fake / simulated agent interactions.** Use deterministic, simulated agent responses and activity for all 8 specialist agents (`Tutti Bot`, `Atlas`, `Luma`, `Clara`, `Nora`, `Penn`, `Vera`, and `Milo`) rather than live external LLM or provider integrations.
+- **No unrequested screens or boilerplate.** Do not add pages or flows outside the Magic Patterns designs (no auth pages, marketing pages, billing, or extra administrative consoles).
 - **UI and design restraint.** Follow [AGENTS.md](../AGENTS.md) strictly: generous whitespace, no filler copy or redundant meta labels (such as `"12-col grid"`, card count banners, or column numbers `1..12`), direct drag handles instead of stepper buttons, and quiet `...` overflow menus for secondary actions.
 
 ## MVP Capabilities (from Magic Patterns)
