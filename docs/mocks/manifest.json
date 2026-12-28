@@ -1,0 +1,126 @@
+{
+  "project": "Tutti HQ",
+  "required_states": {
+    "page": ["default", "loading", "empty", "error"],
+    "dialog": ["default", "busy", "invalid"],
+    "notification": ["info", "success", "warning", "danger"]
+  },
+  "screens": [
+    {
+      "id": "dashboard",
+      "kind": "page",
+      "title": "Dashboard",
+      "route": "/dashboard",
+      "states": ["default", "edit", "loading", "empty", "error"],
+      "not_applicable": {}
+    },
+    {
+      "id": "life-stack",
+      "kind": "page",
+      "title": "Life Stack",
+      "route": "/life-stack",
+      "states": ["default", "loading", "empty", "error"],
+      "not_applicable": {}
+    },
+    {
+      "id": "life-domain",
+      "kind": "page",
+      "title": "Life Stack domain",
+      "route": "/life-stack/photography",
+      "states": ["default", "loading", "empty", "error"],
+      "not_applicable": {}
+    },
+    {
+      "id": "chat",
+      "kind": "page",
+      "title": "Chat",
+      "route": "/chat",
+      "states": ["default", "empty", "loading", "error", "drag-drop"],
+      "not_applicable": {}
+    },
+    {
+      "id": "documents",
+      "kind": "page",
+      "title": "Documents",
+      "route": "/documents",
+      "states": ["default", "loading", "empty", "error", "no-results"],
+      "not_applicable": {}
+    },
+    {
+      "id": "videos",
+      "kind": "page",
+      "title": "Videos",
+      "route": "/videos",
+      "states": ["default", "loading", "empty", "error"],
+      "not_applicable": {}
+    },
+    {
+      "id": "settings",
+      "kind": "page",
+      "title": "Settings",
+      "route": "/settings",
+      "states": ["default", "loading", "error", "invalid", "submitting", "success"],
+      "not_applicable": {
+        "empty": "Settings always has appearance and default workspace preferences."
+      }
+    },
+    {
+      "id": "agents",
+      "kind": "page",
+      "title": "Agents",
+      "route": "/agents",
+      "states": ["default", "loading", "empty", "error", "no-results"],
+      "not_applicable": {}
+    },
+    {
+      "id": "add-card",
+      "kind": "dialog",
+      "title": "Add card (FAB menu)",
+      "opens_from": "dashboard",
+      "states": ["default", "busy"],
+      "not_applicable": {
+        "invalid": "The add-card menu picks from preset card types and has no text input."
+      }
+    },
+    {
+      "id": "dashboard-menu",
+      "kind": "dialog",
+      "title": "Dashboard actions",
+      "opens_from": "dashboard",
+      "states": ["default", "busy", "invalid", "confirm"],
+      "not_applicable": {}
+    },
+    {
+      "id": "card-menu",
+      "kind": "dialog",
+      "title": "Card actions",
+      "opens_from": "dashboard",
+      "states": ["default", "busy", "invalid", "confirm"],
+      "not_applicable": {}
+    },
+    {
+      "id": "folder-picker",
+      "kind": "dialog",
+      "title": "Add filesystem folder",
+      "opens_from": "chat",
+      "states": ["default", "busy", "invalid"],
+      "not_applicable": {}
+    },
+    {
+      "id": "new-agent",
+      "kind": "dialog",
+      "title": "New specialist agent",
+      "opens_from": "agents",
+      "states": ["default", "busy", "invalid"],
+      "not_applicable": {}
+    },
+    {
+      "id": "hq-toast",
+      "kind": "notification",
+      "title": "Workspace toast",
+      "opens_from": "dashboard",
+      "states": ["info", "success", "warning", "danger", "stacked"],
+      "not_applicable": {}
+    }
+  ]
+}
