@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# A pull or merge into main redeploys the local Tutti HQ install, in the background.
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+"$repo_root/scripts/lib/deploy-background.sh" post-merge
+exit 0

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Build and reinstall Tutti HQ on this Mac from the current checkout, then check https://tutti-hq.local.
+# Run by .githooks/post-commit, post-merge and post-rewrite; safe to run by hand.
+# Use --force to redeploy even when DEPLOYED_COMMIT already matches HEAD.
+set -euo pipefail
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.dotnet:$PATH"
+cd "$repo"
+
+lock="$HOME/Library/Application Support/Tutti HQ/deploy.flock"
+mkdir -p "$(dirname "$lock")"
+exec 9>>"$lock"
+/usr/bin/python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX)'
+
+deployed="$HOME/Library/Application Support/Tutti HQ/DEPLOYED_COMMIT"
+checkout() { echo "$(git rev-parse HEAD)$(git diff --quiet HEAD -- . ':!docs' 2>/dev/null || echo -dirty)"; }
+
+force=0
+if [ "${1:-}" = --force ]; then
+  force=1
+  shift
+fi
+
+head="$(checkout)"
+if [ "$force" = 0 ] && [ "$(cat "$deployed" 2>/dev/null || true)" = "$head" ]; then
+  echo "deploy-local: $head is already deployed"
+  exit 0
+fi
+
+"$repo/installer/macos/install.sh" "$@"
+
+for _ in $(seq 1 30); do
+  if curl -fsS https://tutti-hq.local/healthz >/dev/null 2>&1; then
+    if [ "$(checkout)" = "$head" ]; then
+      echo "$head" > "$deployed"
+    fi
+    echo "deploy-local: https://tutti-hq.local is up ($head)"
+    exit 0
+  fi
+  sleep 1
+done
+
+echo "deploy-local: https://tutti-hq.local/healthz did not report healthy" >&2
+exit 1

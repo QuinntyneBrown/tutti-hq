@@ -8,6 +8,7 @@
     "test": "node --test tools/issues-viewer/issues-viewer.test.mjs",
     "test:api": "dotnet test backend",
     "test:ui": "npm --prefix frontend exec ng -- test tutti-ui --watch=false && npm --prefix frontend exec ng -- test tutti-hq-app --watch=false",
-    "test:e2e": "npm --prefix frontend exec playwright -- test -c e2e/playwright.config.ts"
+    "test:e2e": "npm --prefix frontend exec playwright -- test -c e2e/playwright.config.ts",
+    "deploy:local": "scripts/deploy-local"
   }
 }
