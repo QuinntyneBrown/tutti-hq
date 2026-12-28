@@ -1,3 +1,4 @@
 docs/mocks/.cache/
 docs/design-system/.cache/
 __pycache__/
+frontend/test-results/
