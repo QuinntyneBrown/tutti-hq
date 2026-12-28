@@ -141,6 +141,22 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     store.agents.set(structuredClone(SEED_AGENTS));
     store.lifeAreas.set(structuredClone(SEED_AREAS));
     store.familyMembers.set(structuredClone(SEED_MEMBERS));
+    store.sharedFamilyWeek.set([
+      { id: 'sfw-1', timeLabel: 'Sat 09:30', title: 'Dance — Ballet & Jazz', subtitle: 'Makayla · Studio Mouvement', category: 'lessons', detail: 'Pack slippers.' },
+      { id: 'sfw-2', timeLabel: 'Sat 13:30', title: 'Evergreen Brick Works Winter Rink', subtitle: 'All 4 · 550 Bayview Ave', category: 'together', detail: '' },
+      { id: 'sfw-3', timeLabel: 'Tue 16:30', title: 'Swimming — AquaTots', subtitle: 'Olivia & Makayla', category: 'lessons', detail: '' },
+      { id: 'sfw-4', timeLabel: 'Wed 16:00', title: 'Gymnastics — Junior Foundations', subtitle: 'Makayla', category: 'lessons', detail: '' },
+      { id: 'sfw-5', timeLabel: 'Thu 17:30', title: 'Volleyball — U11 Winter Clinic', subtitle: 'Olivia', category: 'lessons', detail: '' },
+      { id: 'sfw-6', timeLabel: 'Sun 10:30', title: 'Sunday Family Brunch', subtitle: 'All 4', category: 'together', detail: '' },
+    ]);
+    store.lifeAreaEntries.set([
+      { id: 'ob-1', areaId: 'olivia-brown', category: 'lessons', title: 'Volleyball — U11 Winter Clinic', subtitle: 'Thu 17:30', primaryMetric: 'Active', secondaryMetric: '', numericValue: 0, secondaryNumericValue: 0, status: 'Active', checked: false, detail: '', dateLabel: '' },
+      { id: 'ob-2', areaId: 'olivia-brown', category: 'lessons', title: 'Swimming — Level 6', subtitle: 'Tue 16:30', primaryMetric: 'Jan $0 free', secondaryMetric: '', numericValue: 0, secondaryNumericValue: 0, status: 'Active', checked: false, detail: '', dateLabel: '' },
+      { id: 'ob-3', areaId: 'olivia-brown', category: 'gear', title: 'Youth knee pads', subtitle: 'Size Y4', primaryMetric: 'To buy', secondaryMetric: '', numericValue: 0, secondaryNumericValue: 0, status: 'To buy', checked: false, detail: '', dateLabel: '' },
+      { id: 'ob-4', areaId: 'olivia-brown', category: 'school', title: 'Percy Jackson reading', subtitle: 'Ch 9 of 20', primaryMetric: 'In progress', secondaryMetric: '', numericValue: 0, secondaryNumericValue: 0, status: 'In progress', checked: false, detail: '', dateLabel: '' },
+      { id: 'ob-5', areaId: 'olivia-brown', category: 'school', title: 'Winter term returns', subtitle: 'Jan 4', primaryMetric: 'Jan 4', secondaryMetric: '', numericValue: 0, secondaryNumericValue: 0, status: 'Upcoming', checked: false, detail: '', dateLabel: '' },
+      { id: 'ob-6', areaId: 'olivia-brown', category: 'gear', title: 'Skates sharpened', subtitle: 'Size Y3', primaryMetric: 'Ready', secondaryMetric: '', numericValue: 0, secondaryNumericValue: 0, status: 'Done', checked: true, detail: '', dateLabel: '' },
+    ]);
     store.conversations.set([]);
     store.conversationTotal.set(0);
   });
@@ -209,14 +225,16 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     expect(cards[2].querySelector('.hq-member-avatar--makayla')).not.toBeNull();
 
     expect(cards[0].querySelector('[data-testid="vanessa-balance"]')?.textContent?.trim()).toBe('$528.00');
-    expect(cards.slice(1).map((c) => c.querySelector('[data-testid="member-open-count"]')?.textContent?.trim())).toEqual([
-      '2 open',
-      '2 open',
+    expect(cards.slice(1).map((c) => c.querySelector('[data-testid="member-lessons"]')?.textContent?.trim())).toEqual([
+      'Tue · Thu',
+      'Tue · Wed · Sat',
     ]);
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="shared-week-row"]').length).toBe(5);
+    expect(fixture.nativeElement.textContent).toContain('1–5 of 6');
   });
 
   // L2-021 AC1, AC3
-  it('renders Makayla Brown breadcrumb, header, and role/age subtitle without Clara agent or chat UI', () => {
+  it('renders Makayla Brown breadcrumb, compact weekly-rhythm hero, and role/age subtitle without Clara agent or chat UI', () => {
     const fixture = TestBed.createComponent(FamilyMemberPage);
     fixture.componentRef.setInput('memberId', 'makayla-brown');
     fixture.detectChanges();
@@ -225,39 +243,59 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     expect(crumbs.map((a) => a.textContent?.trim())).toEqual(['Life Stack', 'Wife and Kids']);
     expect(fixture.nativeElement.querySelector('h1')?.textContent?.trim()).toBe('Makayla Brown');
     expect(fixture.nativeElement.textContent).toContain('Daughter · 6 years old');
+    expect(fixture.nativeElement.textContent).toContain('Tue Swim · Wed Gym · Sat Dance');
     expect(fixture.nativeElement.textContent).not.toContain('Chat with Clara');
     expect(fixture.nativeElement.textContent).not.toContain('Dedicated agent');
     expect(fixture.nativeElement.textContent).not.toContain('Ask Clara');
-    expect(fixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.hq-hero-compact')).not.toBeNull();
   });
 
   // L2-021 AC2, L2-037 AC1
-  it('adds a priority inside Olivia Brown and updates live open count on Wife and Kids', async () => {
+  it('adds and filters tracked items inside Olivia Brown workspace', async () => {
     const fixture = TestBed.createComponent(FamilyMemberPage);
     fixture.componentRef.setInput('memberId', 'olivia-brown');
     fixture.detectChanges();
 
-    const input = fixture.nativeElement.querySelector('#member-task-olivia-brown') as HTMLInputElement;
+    expect(fixture.nativeElement.textContent).toContain('1–5 of 6');
+    expect(fixture.nativeElement.textContent).toContain('Tue Swim · Thu Volleyball');
+
+    // Filter to Gear
+    const gearBtn = Array.from(fixture.nativeElement.querySelectorAll('.hq-dueq-filter') as NodeListOf<HTMLButtonElement>)
+      .find((b) => b.textContent?.trim() === 'Gear')!;
+    gearBtn.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('[data-testid="kid-tracker-row"]').length).toBe(2);
+
+    // Add item
+    (fixture.nativeElement.querySelector('[data-testid="kid-add-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#kid-item-title-olivia-brown') as HTMLInputElement;
     input.value = 'Pack library books for Thursday';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
-    form.dispatchEvent(new Event('submit'));
+    (fixture.nativeElement.querySelector('[data-testid="kid-add-form"]') as HTMLFormElement).dispatchEvent(new Event('submit'));
 
-    const req = httpMock.expectOne('/api/family-members/olivia-brown/tasks');
+    const req = httpMock.expectOne('/api/life-areas/olivia-brown/entries');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ text: 'Pack library books for Thursday' });
-    const created: Task = { id: 'task-new', text: 'Pack library books for Thursday', done: false, due: null };
-    req.flush(created);
+    req.flush({
+      id: 'ob-new',
+      areaId: 'olivia-brown',
+      category: 'school',
+      title: 'Pack library books for Thursday',
+      subtitle: '',
+      primaryMetric: 'Active',
+      secondaryMetric: '',
+      numericValue: 0,
+      secondaryNumericValue: 0,
+      status: 'Active',
+      checked: false,
+      detail: '',
+      dateLabel: '',
+    });
     await flushMicrotasks();
-
-    const parentFixture = TestBed.createComponent(LifeAreaPage);
-    parentFixture.componentRef.setInput('areaId', 'wife-and-kids');
-    parentFixture.detectChanges();
-
-    const oliviaCount = parentFixture.nativeElement.querySelector('[data-member="olivia-brown"] [data-testid="member-open-count"]');
-    expect(oliviaCount?.textContent?.trim()).toBe('3 open');
+    fixture.detectChanges();
+    expect(store.entriesForArea('olivia-brown').some((e) => e.title === 'Pack library books for Thursday')).toBe(true);
   });
 
   // L2-021 AC3
@@ -273,11 +311,11 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
       expect(fixture.nativeElement.querySelector('.hq-prompt-btn')).toBeNull();
       expect(fixture.nativeElement.querySelector('.hq-split-15')).toBeNull();
       if (memberId === 'vanessa-brown') {
-        expect(fixture.nativeElement.querySelector('.hq-strip-2')).toBeNull();
+        expect(fixture.nativeElement.querySelector('.hq-hero-compact')).toBeNull();
         expect(fixture.nativeElement.querySelector('hq-dueq-ledger')).not.toBeNull();
         expect(fixture.nativeElement.querySelector('hq-oggio-outings')).not.toBeNull();
       } else {
-        expect(fixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
+        expect(fixture.nativeElement.querySelector('.hq-hero-compact')).not.toBeNull();
       }
     }
   });
