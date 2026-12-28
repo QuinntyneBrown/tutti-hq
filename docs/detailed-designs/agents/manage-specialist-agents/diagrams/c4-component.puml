@@ -3,9 +3,14 @@
 LAYOUT_WITH_LEGEND()
 title Components — Manage specialist agents
 
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(roster_ui, "TuttiDisclosureListComponent", "Angular component", "5-row paginated hairline roster with expandable capabilities")
+  Component(dialog, "TuttiDialogComponent", "Angular component", "Modal host for NewAgentDialog and ConfirmDeleteDialog")
+}
+
 Container_Boundary(spa, "Tutti HQ App") {
-  Component(dir, "AgentsDirectoryPage", "Angular page", "Responsive roster grid, domain pills, no-results reset, and Chat launch")
-  Component(form, "NewAgentFormPanel", "Angular component", "Inline name, specialty, and domain creation form")
+  Component(dir, "AgentsDirectoryPage", "Angular page", "1-5 of 8 roster, status dots, domain pills, and Chat launch")
+  Component(form, "NewAgentDialog", "Angular component", "Modal creation form with duplicate-name validation")
   Component(store, "WorkspaceStore", "Angular signal store", "Synchronizes roster with Chat agent selector")
   Component(client, "AgentsApiClient", "Angular HTTP client", "Calls GET and POST /api/agents")
 }
@@ -17,7 +22,9 @@ Container_Boundary(api, "TuttiHq.Api") {
   ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists SpecialistAgent records")
 }
 
-Rel(dir, form, "Toggles")
+Rel(dir, roster_ui, "Renders paginated roster in")
+Rel(dir, form, "Opens modal")
+Rel(form, dialog, "Hosts inside")
 Rel(dir, store, "Reads filtered roster from")
 Rel(form, store, "Dispatches agent creation to")
 Rel(store, client, "Invokes")

@@ -1,0 +1,69 @@
+@startuml
+title UML sequence behaviour — Vanessa Brown DueQ ledger and Oggio outings
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "DueQLedgerComponent" as dueq
+  participant "OggioOutingsComponent" as oggio
+  participant "WorkspaceStore" as store
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "VanessaEndpoints" as ep
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "AuditLogService" as audit
+  participant "DueQLedgerEntry" as entry
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> dueq : Submit 50/50 bill ($84.00 Gymnastics) (L2-044)
+dueq -> store : addDueQBill(req)
+store -> ep : POST /api/vanessa/ledger/bills
+ep -> entry : Compute PartnerShare = 42.00 (50/50 split)
+ep -> db : Insert DueQLedgerEntry
+ep -> audit : Append("dueq.bill.add", entry.Id)
+db --> ep : Commit result
+ep --> store : 201 Created (DueQLedgerEntryDto)
+store -> toast : show(Success, Saved 50/50 bill)
+store --> dueq : Update hero balance (+$42.00) and Wife and Kids card
+
+actor -> dueq : Toggle 3+1 promo rule or Log $0 promo (L2-044)
+dueq -> store : logDueQRuleDebit(ruleId)
+store -> ep : POST /api/vanessa/rules/{id}/log-debit
+ep -> db : Insert $0.00 promo DueQLedgerEntry
+ep -> audit : Append("dueq.rule.log-debit", rule.Id)
+db --> ep : Commit result
+ep --> store : 201 Created (DueQLedgerEntryDto)
+store --> dueq : Refresh paginated timeline
+
+actor -> oggio : Expand outing row and click Save (L2-045)
+oggio -> store : toggleSaveOuting(outingId, true)
+store -> ep : PUT /api/vanessa/outings/{id}/saved
+ep -> db : Upsert SavedOuting
+alt Valid outing ID
+  db --> ep : Commit result
+  ep --> store : 200 OK (savedOutingIds)
+  store -> toast : show(Success, Saved outing)
+  store --> oggio : Show Saved state and bookmark icon
+else Unknown outing ID
+  ep --> store : 404 ProblemDetails
+  store -> toast : show(Danger, Family outing not found)
+end
+@enduml

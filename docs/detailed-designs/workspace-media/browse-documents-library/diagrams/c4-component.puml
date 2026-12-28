@@ -4,7 +4,7 @@ LAYOUT_WITH_LEGEND()
 title Components — Browse documents library
 
 Container_Boundary(spa, "Tutti HQ App") {
-  Component(page, "DocumentsLibraryPage", "Angular page", "Real-time search input, virtualized list (>50 items), and keyboard open")
+  Component(page, "DocumentsLibraryPage", "Angular page", "1-5 of 7 paginated list, domain tabs, search, and inline reader")
   Component(client, "MediaApiClient", "Angular HTTP client", "Calls GET /api/documents and POST /api/documents/{id}/open")
 }
 

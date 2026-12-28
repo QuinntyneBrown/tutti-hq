@@ -6,27 +6,38 @@ title Components — Manage family member workspaces
 Container_Boundary(ui_lib, "@tutti/ui Library") {
   Component(tree, "TuttiNavTreeNodeComponent", "Angular component", "Nested Wife and Kids rail tree")
   Component(chip, "TuttiFilterChipComponent", "Angular component", "Sibling quick-jump chips without nested buttons")
+  Component(pag, "TuttiPaginationComponent", "Angular component", "5-per-page pagination controls")
+  Component(oggio_mark, "TuttiOggioMarkComponent", "Angular component", "Oggio outing score ring indicator")
 }
 
 Container_Boundary(spa, "Tutti HQ App") {
-  Component(members_row, "WifeAndKidsMembersRow", "Angular component", "3-column row of Vanessa, Olivia, and Makayla cards")
-  Component(member_page, "FamilyMemberPage", "Angular page", "2-step breadcrumb, member checklist, and Ask Clara prompts")
-  Component(client, "LifeStackApiClient", "Angular HTTP client", "Calls /api/life-stack/family/{memberSlug}/priorities")
+  Component(members_row, "WifeAndKidsMembersRow", "Angular component", "3-member switcher with live Vanessa balance and Shared Family Week")
+  Component(member_page, "FamilyMemberPage", "Angular page", "Routes Vanessa to DueQ/Oggio and Olivia/Makayla to rhythm trackers")
+  Component(dueq, "DueQLedgerComponent", "Angular component", "DueQ balance hero, drawers, timeline, and 3+1 auto-debits")
+  Component(oggio, "OggioOutingsComponent", "Angular component", "Today, 7 days, Search tabs, and Save toggle")
+  Component(store, "WorkspaceStore", "Angular signal store", "Manages member tasks, DueQ balance, and saved outings")
 }
 
 Container_Boundary(api, "TuttiHq.Api") {
-  Component(ctrl, "LifeStackController", "ASP.NET Core controller", "Exposes family member endpoints")
-  Component(svc, "FamilyMemberService", "Application service", "Loads FamilyMember and persists priority mutations")
-  Component(entity, "FamilyMember", "Domain entity", "Owns member metadata, Clara prompts, and PriorityItems")
-  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists FamilyMember and PriorityItem tables")
+  Component(ls_ep, "LifeStackEndpoints", "ASP.NET Core minimal API", "Exposes /api/family-members/{id}/tasks")
+  Component(v_ep, "VanessaEndpoints", "ASP.NET Core minimal API", "Exposes /api/vanessa ledger, rules, and outings routes")
+  Component(catalog, "VanessaCatalog", "Static catalog", "Provides Toronto Today, 7-day forecast, and browse outings")
+  Component(audit, "AuditLogService", "Application service", "Appends DueQ ledger and rule audit events")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists FamilyMember, WorkspaceTask, DueQLedgerEntry, DueQRecurringRule, SavedOuting")
 }
 
 Rel(tree, member_page, "Routes to /life-stack/wife-and-kids/:memberSlug")
 Rel(chip, member_page, "Quick-jumps directly to")
 Rel(members_row, member_page, "Opens")
-Rel(member_page, client, "Persists priorities via")
-Rel(client, ctrl, "Calls family endpoints", "JSON / HTTPS")
-Rel(ctrl, svc, "Delegates commands to")
-Rel(svc, entity, "Loads and updates")
-Rel(svc, db, "Saves unit of work to", "EF Core")
+Rel(member_page, dueq, "Renders for Vanessa Brown")
+Rel(member_page, oggio, "Renders for Vanessa Brown")
+Rel(dueq, pag, "Paginates entries via")
+Rel(oggio, oggio_mark, "Displays scores via")
+Rel(member_page, store, "Dispatches mutations to")
+Rel(store, ls_ep, "Calls family task routes", "JSON / HTTPS")
+Rel(store, v_ep, "Calls Vanessa routes", "JSON / HTTPS")
+Rel(v_ep, catalog, "Reads outings from")
+Rel(v_ep, audit, "Records ledger events via")
+Rel(v_ep, db, "Persists DueQ and outings in", "EF Core")
+Rel(ls_ep, db, "Persists WorkspaceTask in", "EF Core")
 @enduml

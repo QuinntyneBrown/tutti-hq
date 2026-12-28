@@ -6,9 +6,10 @@ title Components — Render workspace shell
 Container_Boundary(ui_lib, "@tutti/ui Library") {
   Component(brand, "TuttiHqLockupComponent", "Angular component", "Renders TuttiHqMark and TuttiHqWordmark")
   Component(topbar, "TuttiTopBarComponent", "Angular component", "Sticky 56px bar with theme toggle and QB avatar")
-  Component(rail, "TuttiNavRailComponent", "Angular component", "7 sections, Life Stack tree, and collapsible Recents")
-  Component(toast, "TuttiToastHostComponent", "Angular component", "Stacked bottom-center status and alert toasts")
-  Component(theme, "TuttiThemeService", "Angular service", "Hydrates Paper Light and Night Dark CSS tokens")
+  Component(rail, "TuttiNavRailComponent", "Angular component", "7 sections, Life Stack tree, and 4 seeded Recents")
+  Component(toast, "TuttiToastHostComponent", "Angular component", "Stacked bottom-center status, Undo, and alert toasts")
+  Component(dialog, "TuttiDialogComponent", "Angular component", "Accessible modal overlay host with focus trap and Escape")
+  Component(theme, "TuttiThemeService", "Angular service", "Hydrates 315 DTCG Paper Light and Night Dark tokens")
 }
 
 Container_Boundary(spa, "Tutti HQ App") {
@@ -28,6 +29,7 @@ Container_Boundary(api, "TuttiHq.Api") {
 Rel(shell, topbar, "Renders")
 Rel(shell, rail, "Renders")
 Rel(shell, toast, "Hosts")
+Rel(shell, dialog, "Hosts modal overlays via")
 Rel(topbar, brand, "Displays")
 Rel(topbar, theme, "Toggles theme via")
 Rel(shell, store, "Reads workspace state from")

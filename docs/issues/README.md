@@ -47,7 +47,7 @@ You can also open `tools/issues-viewer/index.html` directly from disk and choose
 
 Every epic and slice enforces the non-negotiable project rules:
 
-1. **Angular multi-project workspace + `@tutti/ui` shared library:** All 40 design system components from [docs/design-system/](../design-system/index.html) live once in `projects/tutti-ui` (`@tutti/ui`) and are imported everywhere in `projects/tutti-hq-app` — never duplicated in feature views. Slices `#002`, `#004`, and `#005` land the workspace scaffold, tokens, brand SVGs, and library primitives before any feature screen consumes them.
+1. **Angular multi-project workspace + `@tutti/ui` shared library:** All 44 design system components from [docs/design-system/](../design-system/index.html) live once in `projects/tutti-ui` (`@tutti/ui`) and are imported everywhere in `projects/tutti-hq-app` — never duplicated in feature views. Slices `#002`, `#004`, and `#005` land the workspace scaffold, tokens, brand SVGs, and library primitives before any feature screen consumes them.
 2. **`.NET` ASP.NET Core Web API backend:** Serves all persistent workspace state (SQLite via EF Core) and deterministic simulated specialist agent replies (`SimulatedAgentEngine`, zero external LLM calls).
 3. **Strict Magic Patterns MVP scope:** Implements only what is designed in Magic Patterns ([o23nt8cjBzPcRRCSzVuSa8](https://www.magicpatterns.com/os/o23nt8cjBzPcRRCSzVuSa8)) — zero sign-in, login, registration, password reset, or authentication flows.
 4. **UI restraint & living journeys:** Every UI issue links applicable design system tokens, `@tutti/ui` components, patterns, mocks, and [AGENTS.md](../../AGENTS.md) restraint rules, and requires updating [docs/journeys.md](../journeys.md) in its Definition of Done.
@@ -87,3 +87,4 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [027 — Implement Vanessa Brown DueQ Ledger and Family Outings](027-vanessa-brown-dueq-ledger-and-family-outings.md) | Slice | J05 | 2.5 d | #017, #026 | Completed |
 | [028 — Rebuild HTML mocks from new Magic Patterns designs](028-rebuild-html-mocks-from-new-magic-patterns-designs.md) | Slice | J01 | 2 d | #027 | Completed |
 | [029 — Extract design system for rebuilt HTML mocks](029-extract-design-system-for-rebuilt-html-mocks.md) | Slice | J01 | 1.5 d | #028 | Completed |
+| [030 — Align requirements specs and detailed software design documents](030-align-specs-and-detailed-designs.md) | Slice | J01 | 1 d | #029 | Completed |

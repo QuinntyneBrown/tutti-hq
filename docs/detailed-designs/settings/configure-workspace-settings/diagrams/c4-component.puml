@@ -8,7 +8,7 @@ Container_Boundary(ui_lib, "@tutti/ui Library") {
 }
 
 Container_Boundary(spa, "Tutti HQ App") {
-  Component(page, "SettingsPage", "Angular page", "Appearance toggle and Trusted filesystem folders manager")
+  Component(page, "SettingsPage", "Angular page", "Appearance radiogroup and 4-seeded Trusted folders (Allow folder / Revoke)")
   Component(store, "WorkspaceStore", "Angular signal store", "Syncs trusted folders immediately with Chat folder picker")
   Component(client, "SettingsApiClient", "Angular HTTP client", "Calls /api/settings/theme and /api/settings/trusted-folders")
 }

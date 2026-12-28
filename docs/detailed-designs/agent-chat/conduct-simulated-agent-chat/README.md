@@ -16,8 +16,8 @@ The slice links `ChatPage` and `TuttiRecentsListComponent` (`@tutti/ui`) to `Cha
 ### Frontend — `@tutti/ui` and `projects/tutti-hq-app`
 
 - **`TuttiRecentsListComponent`** (`@tutti/ui`) — displays collapsible `Recents` entries using paginated/virtualized rendering (`@angular/cdk/scrolling` or windowed slice when exceeding 50 conversations) so workspaces with `500` conversations render within `<= 100 ms` without freezing scroll (`L2-036`).
-- **`ChatPage`** (`projects/tutti-hq-app`) — renders the centered `max-w-3xl` conversation column, top context row with active agent tinted `TuttiAvatarComponent` (or `TuttiHqMarkComponent` for `Tutti Bot`), accessible `<select aria-label="Choose agent">`, active conversation title (or `"New conversation"`), and `New chat` reset button. When no messages exist, it renders the uncluttered welcome state (`TuttiHqMarkComponent` and `"What are we working on?"`).
-- **`ChatComposerPanel`** (`projects/tutti-hq-app`) — multiline prompt textarea supporting `Ctrl+Enter` / `Cmd+Enter` submission, `Send` button disabled when both prompt text and pending attachments are empty (`disabled=true`), and distinct right-aligned user bubbles and left-aligned agent bubbles displaying agent name, monospace timestamp, folder badge, and file chips.
+- **`ChatPage`** (`projects/tutti-hq-app`) — renders the centered `max-w-3xl` conversation column, top context row with active agent tinted `TuttiAvatarComponent` (or `TuttiHqMarkComponent` for `Tutti Bot`), accessible `<select aria-label="Choose agent">`, active conversation title (or `"New conversation"`), and `New chat` reset button. When no messages exist, it renders the uncluttered welcome state featuring `TuttiHqMarkComponent`, the active specialist name, and three quick starters (`Summarize PR #418 diff`, `Calculate Q4 tax reserve`, `Prep Chen gallery delivery note`).
+- **`ChatComposerPanel` and `TuttiChatComposerComponent`** (`projects/tutti-hq-app`, `@tutti/ui`) — multiline prompt textarea supporting `Ctrl+Enter` / `Cmd+Enter` submission, `Send` button disabled when both prompt text and pending attachments are empty (`disabled=true`), and distinct right-aligned user bubbles and left-aligned agent turns with click-to-expand progressive disclosure revealing the monospace timestamp, attached folder/file context, `Copy`, and `Retry` controls.
 - **`ChatApiClient`** (`projects/tutti-hq-app`) — calls `GET /api/conversations?page=&pageSize=`, `GET /api/conversations/{id}`, `POST /api/conversations`, and `POST /api/conversations/{id}/messages`.
 
 ### Backend — `.NET` ASP.NET Core Web API
@@ -31,7 +31,7 @@ The slice links `ChatPage` and `TuttiRecentsListComponent` (`@tutti/ui`) to `Cha
 
 - Submitting when both text and attachments are empty is blocked in the composer (`disabled=true`) and rejected with HTTP `400 Bad Request` on the backend (`L2-022`, `L2-032`).
 - If `POST /api/conversations/{id}/messages` fails with HTTP `500`, `ChatPage` preserves the operator's draft text in the composer so nothing is lost and displays a `danger` toast (`role="alert"`) (`L2-037`).
-- Acceptance tests tagged `// Traces to: L2-006`, `L2-022`, `L2-036`, and `L2-040` verify welcome state, `Ctrl+Enter`/`Cmd+Enter` submit, disabled `Send` on empty input, `Recents` prepending with `"Just now"`, deterministic replies across all 8 seeded agents and custom agents with external egress blocked, and `500`-conversation list virtualization latency `<= 100 ms`.
+- Acceptance tests tagged `// Traces to: L2-006`, `L2-022`, `L2-036`, and `L2-040` verify welcome state quick starters, click-to-expand turn disclosure (`Copy`, `Retry`, timestamp/attachments), `Ctrl+Enter`/`Cmd+Enter` submit, disabled `Send` on empty input, `4` seeded `Recents` and prepending with `"Just now"`, deterministic replies across all `8` seeded agents and custom agents with external egress blocked, and `500`-conversation list virtualization latency `<= 100 ms`.
 
 ## Requirements
 
@@ -39,8 +39,8 @@ The feature realizes the following level-2 (L2) requirements. Each L2 requiremen
 
 | L2 ID | Refines (L1) | Requirement |
 |---|---|---|
-| `L2-006` | `L1-002` | Submitting a chat message from `Chat`, `Dashboard`, or `Life Stack` shall prepend the conversation to `Recents` with timestamp `"Just now"`, and clicking any entry in `Recents` shall restore its messages, agent, and working folder. |
-| `L2-022` | `L1-008` | `Chat` shall render a centered `max-w-3xl` column with agent selector (`aria-label="Choose agent"`), `New chat` reset, welcome state (`"What are we working on?"`), `Ctrl+Enter`/`Cmd+Enter` send, disabled `Send` when empty, and distinct user/agent message bubbles. |
+| `L2-006` | `L1-002` | Submitting a chat message from `Chat` or `Dashboard` shall prepend the conversation to the `4` seeded `Recents` entries with timestamp `"Just now"`, and clicking any entry in `Recents` shall restore its messages, agent, and working folder. |
+| `L2-022` | `L1-008` | `Chat` shall render a centered `max-w-3xl` column with agent selector (`aria-label="Choose agent"`), `New chat` reset, empty state (`TuttiHqMark`, specialist name, `3` quick starters), `Ctrl+Enter`/`Cmd+Enter` send, disabled `Send` when empty, and click-to-expand turn disclosure (`Copy`, `Retry`, timestamp, attachments/folder). |
 | `L2-036` | `L1-015` | `Recents` listing and conversation queries shall paginate or virtualize lists exceeding `50` items and stay within `<= 150 ms` (p95) at `500` conversations without freezing scroll. |
 | `L2-040` | `L1-008` | All specialist agent turns shall run via deterministic simulated logic in the `.NET` API with zero external LLM calls, supporting all 8 seeded specialists and custom agents while acknowledging agent specialty, attached files, and trusted working folder. |
 

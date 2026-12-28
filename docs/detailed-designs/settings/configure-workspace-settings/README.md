@@ -2,7 +2,7 @@
 
 ## Overview
 
-The *Settings* screen (`max-w-3xl`) exposes two operator configuration areas: `Appearance` (toggling between Paper Light and Night Dark workspace themes, synchronized with the top-bar toggle) and `Trusted filesystem folders` (managing the explicit allowlist of local workstation directories authorized for `Chat` agent context, seeded with `C:\projects\tutti-hq`, `C:\consulting\northstar-api`, and `C:\photos\2026-chen-family`).
+The *Settings* screen (`max-w-3xl`) exposes two operator configuration areas: `Appearance` (a single-row radiogroup toggling between `Paper Light` and `Night Dark`, synchronized with the top-bar toggle) and `Trusted folders` (`4 allowed`, seeded with `C:\projects\tutti-hq`, `C:\consulting\northstar-api`, `C:\photos\2026-chen-family`, and `C:\Users\quinn\Documents\LifeStack`), listing each authorized directory in monospace with a `Revoke` action and an `Allow folder` action opening path validation.
 
 This feature provides the vertical slice for persisting appearance preferences without theme flash on reload and adding or removing trusted filesystem folders with canonical path validation, duplicate rejection, path-traversal and OS-directory blocking, append-only audit logging, and immediate synchronization to the `Chat` folder picker and `TrustedFolderGuard`.
 
@@ -14,7 +14,7 @@ The slice connects `SettingsPage`, `TuttiThemeService`, and `@tutti/ui` controls
 
 - **`TuttiThemeService`** (`@tutti/ui`) — synchronizes `PaperLight` and `NightDark` selection across `SettingsPage` and `TuttiTopBarComponent`, stores only the non-sensitive theme preference key in `localStorage` for zero-flash startup (zero secrets or internal paths stored in browser storage per `L2-034`), and persists the preference via `SettingsApiClient`.
 - **`TuttiInlineFormComponent` and `TuttiToastService`** (`@tutti/ui`) — render the `Add folder` form with inline validation errors and confirmation toasts (`"Added trusted folder: <path>"`, `"Removed <folder>"`).
-- **`SettingsPage`** (`projects/tutti-hq-app`) — renders `Appearance` theme selectors and the monospace `Trusted filesystem folders` list with individual `Remove` buttons. Immediately reflects allowlist additions and removals in `WorkspaceStore`, keeping `FolderPickerPopover` in `Chat` synchronized without page reload (`L2-029`).
+- **`SettingsPage`** (`projects/tutti-hq-app`) — renders the single-row `Appearance` radiogroup (`Paper Light` / `Night Dark`) and the monospace `Trusted folders` list with individual `Revoke` buttons and an `Allow folder` trigger. Immediately reflects allowlist additions and removals in `WorkspaceStore`, keeping `FolderPickerPopover` in `Chat` synchronized without page reload (`L2-029`).
 - **`SettingsApiClient`** (`projects/tutti-hq-app`) — invokes `GET /api/settings`, `PUT /api/settings/theme`, `POST /api/settings/trusted-folders`, and `DELETE /api/settings/trusted-folders/{id}`.
 
 ### Backend — `.NET` ASP.NET Core Web API
@@ -36,7 +36,7 @@ The feature realizes the following level-2 (L2) requirements. Each L2 requiremen
 | L2 ID | Refines (L1) | Requirement |
 |---|---|---|
 | `L2-002` | `L1-001` | Appearance changes between Paper Light and Night Dark shall persist via the `.NET` backend and browser storage so reloads initialize in the chosen theme without unstyled flash. |
-| `L2-029` | `L1-012` | `Settings` (`max-w-3xl`) shall manage synchronized `Appearance` and `Trusted filesystem folders` (add with absolute/non-traversal/non-duplicate validation, remove), persisting via the `.NET` backend and syncing immediately with `Chat`. |
+| `L2-029` | `L1-012` | `Settings` (`max-w-3xl`) shall manage a single-row `Appearance` radiogroup (`Paper Light` / `Night Dark`) and `Trusted folders` (`4` seeded, `Allow folder` with absolute/non-traversal/non-duplicate validation, `Revoke`), persisting via the `.NET` backend and syncing immediately with `Chat`. |
 | `L2-033` | `L1-014` | Trusted folder registration shall canonicalize paths and reject traversal (`..`), UNC shares, and OS system directories, and removing a folder shall immediately block folder-scoped `Chat` messages referencing it with HTTP `403`. |
 | `L2-034` | `L1-014` | Settings persistence and client storage shall omit server secrets and internal host details and return sanitized RFC 7807 `ProblemDetails` on error. |
 | `L2-039` | `L1-016` | Trusted filesystem folder additions and removals shall record append-only audit log entries containing UTC timestamp, operator `"Quinntyne Brown"`, action type, target resource ID, outcome, and correlation ID. |

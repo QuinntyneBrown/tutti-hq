@@ -36,7 +36,7 @@ box "Backend — TuttiHq.Infrastructure" #FFF4E5
 end box
 
 actor -> shell : Navigate to / (L2-043 direct entry, zero auth)
-shell -> theme : Hydrate cached Paper Light or Night Dark token (L2-002)
+shell -> theme : Hydrate cached 315 DTCG Paper Light or Night Dark tokens (L2-002, L2-047)
 theme --> shell : Document theme applied before first paint
 shell -> store : loadWorkspace()
 store -> client : GET /api/workspace
@@ -60,7 +60,7 @@ else Backend error or timeout
   svc --> mw : Unhandled exception
   mw --> client : 500 RFC 7807 ProblemDetails with correlation ID (L2-034)
   client --> store : Capture error state
-  store -> toast : show(Danger, failure message) (L2-007)
+  store -> toast : show(Danger, failure message) (L2-007, L2-049)
   store --> shell : Render TuttiStateFrameComponent error with Retry (L2-037)
   shell --> actor : Display recoverable error state
 end

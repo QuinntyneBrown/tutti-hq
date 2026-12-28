@@ -11,46 +11,91 @@ skinparam class {
 }
 title Class structure — Manage family member workspaces
 
-class LifeDomain {
-  +string Slug
+class LifeArea {
+  +string Id
   +string Name
-  +List<FamilyMember> FamilyMembers
+  +string Category
 }
 
 class FamilyMember {
-  +string Slug
-  +string FullName
-  +string FirstName
+  +string Id
+  +string Name
   +string RoleLabel
-  +string ShortIndicator
+  +string ShortMeta
+  +int? Age
   +string Initials
-  +string TintHex
+  +string Tint
   +string HighlightLabel
   +string HighlightValue
   +string NextMilestone
-  +string AgentId
-  +List<string> PromptStarters
-  +List<PriorityItem> Priorities
-  +AddPriority(title: string): PriorityItem
-  +CountOpen(): int
+  +int Position
 }
 
-class PriorityItem {
-  +Guid Id
-  +string FamilyMemberSlug
+class WorkspaceTask {
+  +string Id
+  +string OwnerKind
+  +string OwnerId
+  +string Text
+  +bool Done
+  +string? Due
+  +int SortOrder
+}
+
+class DueQLedgerEntry {
+  +string Id
+  +string Kind
+  +int Seq
+  +string MonthGroup
+  +string DateLabel
   +string Title
-  +string? DueDateLabel
-  +bool IsCompleted
-  +Toggle(): void
+  +decimal? FullAmount
+  +decimal? PartnerShare
+  +decimal? Amount
+  +string? Cycle
+  +List<string> Kids
+  +string? Method
+  +string? PromoNote
+  +bool? Settled
+  +string? Note
 }
 
-class FamilyMemberService {
-  +GetMemberAsync(memberSlug: string, ct: CancellationToken): Task<FamilyMemberDto>
-  +AddPriorityAsync(memberSlug: string, title: string, ct: CancellationToken): Task<PriorityItemDto>
-  +TogglePriorityAsync(memberSlug: string, itemId: Guid, ct: CancellationToken): Task<PriorityItemDto>
+class DueQRecurringRule {
+  +string Id
+  +string Activity
+  +string Provider
+  +List<string> Kids
+  +string Cycle
+  +decimal FullAmount
+  +string NextDebitDate
+  +int? PromoPaidMonthsCompleted
+  +bool? PromoNextIsFreeMonth
+  +string? PromoSummary
+  +int Position
 }
 
-LifeDomain "1" o-- "0..3" FamilyMember : nests under wife-and-kids
-FamilyMember "1" *-- "*" PriorityItem : owns
-FamilyMemberService --> FamilyMember : loads / mutates
+class SavedOuting {
+  +string OutingId
+  +DateTime SavedAtUtc
+}
+
+class VanessaEndpoints {
+  +GetVanessa(): Task<IResult>
+  +AddBill(req: CreateBillRequest): Task<IResult>
+  +AddLoan(req: CreateLoanRequest): Task<IResult>
+  +RecordPayment(req: CreatePaymentRequest): Task<IResult>
+  +SetSettled(id: string, req: SetSettledRequest): Task<IResult>
+  +DeleteEntry(id: string): Task<IResult>
+  +LogRuleDebit(id: string): Task<IResult>
+  +ToggleRuleFreeMonth(id: string): Task<IResult>
+  +SetSavedOuting(id: string, req: SetSavedOutingRequest): Task<IResult>
+}
+
+LifeArea "1" o-- "0..3" FamilyMember : nests under wife-and-kids
+FamilyMember "1" *-- "*" WorkspaceTask : owns (Olivia, Makayla)
+FamilyMember "1" *-- "*" DueQLedgerEntry : tracks (Vanessa)
+FamilyMember "1" *-- "*" DueQRecurringRule : schedules (Vanessa)
+FamilyMember "1" *-- "*" SavedOuting : bookmarks (Vanessa)
+VanessaEndpoints --> DueQLedgerEntry : persists
+VanessaEndpoints --> DueQRecurringRule : toggles promo / logs debit
+VanessaEndpoints --> SavedOuting : saves / removes
 @enduml

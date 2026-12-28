@@ -62,4 +62,5 @@ db --> svc : Commit result
 svc --> controller : WorkspaceVideoDto
 controller --> client : 200 OK
 client -> toast : show(Success, Playing "Tutti HQ — Agent Queue Cutover Walkthrough" (04:18))
+page --> actor : Show Pause button, 4px Signal progress bar, and clickable chapter timeline
 @enduml

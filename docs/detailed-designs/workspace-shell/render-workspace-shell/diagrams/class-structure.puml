@@ -31,8 +31,15 @@ class TuttiThemeService {
 
 class TuttiToastService {
   +toasts: Signal<ToastMessage[]>
-  +show(severity: ToastSeverity, text: string): void
+  +show(severity: ToastSeverity, text: string, undoAction?: () => void): void
+  +undo(id: string): void
   +dismiss(id: string): void
+}
+
+class TuttiDialogService {
+  +activeDialog: Signal<DialogSpec | null>
+  +open(spec: DialogSpec): void
+  +close(): void
 }
 
 class WorkspaceShellPage {
@@ -77,6 +84,7 @@ class AuditEvent {
 WorkspaceShellPage --> WorkspaceStore : reads
 WorkspaceShellPage --> TuttiThemeService : switches theme
 WorkspaceShellPage --> TuttiToastService : notifies
+WorkspaceShellPage --> TuttiDialogService : presents overlays
 TuttiThemeService --> WorkspaceTheme : tracks
 TuttiToastService --> ToastSeverity : classifies
 WorkspaceController --> WorkspaceBootstrapService : delegates

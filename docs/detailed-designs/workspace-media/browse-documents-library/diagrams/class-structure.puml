@@ -24,6 +24,9 @@ class WorkspaceDocument {
   +string Title
   +WorkspaceDocumentType DocumentType
   +string Excerpt
+  +string Summary
+  +List<string> KeyFacts
+  +string FilePath
   +string Domain
   +string AuthorAgentName
   +string UpdatedLabel

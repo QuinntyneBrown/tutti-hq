@@ -18,10 +18,17 @@ class WorkspaceVideo {
   +string StatusLabel
   +string DurationLabel
   +string Domain
+  +List<VideoChapter> Chapters
   +string CreatedDateLabel
   +DateTimeOffset CreatedAtUtc
   +DateTimeOffset? LastPlayedAtUtc
   +MarkPlayed(now: DateTimeOffset): void
+}
+
+class VideoChapter {
+  +string Id
+  +string Label
+  +string TimestampLabel
 }
 
 class VideosQueryService {
@@ -36,4 +43,5 @@ class VideosController {
 
 VideosController --> VideosQueryService : delegates
 VideosQueryService --> WorkspaceVideo : lists / marks played
+WorkspaceVideo "1" *-- "*" VideoChapter : defines chapters
 @enduml

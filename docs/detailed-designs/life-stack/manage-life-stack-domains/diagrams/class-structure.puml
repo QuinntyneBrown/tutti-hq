@@ -11,45 +11,39 @@ skinparam class {
 }
 title Class structure — Manage Life Stack domains
 
-class LifeDomain {
-  +string Slug
+class LifeArea {
+  +string Id
   +string Name
   +string Category
   +string Tagline
   +string HighlightLabel
   +string HighlightValue
   +string NextMilestone
-  +string AgentId
-  +List<string> PromptStarters
-  +List<PriorityItem> Priorities
-  +AddPriority(title: string, dueDate: string?): PriorityItem
-  +CountOpen(): int
+  +int Position
 }
 
-class PriorityItem {
-  +Guid Id
-  +string? DomainSlug
-  +string? FamilyMemberSlug
-  +string Title
-  +string? DueDateLabel
-  +bool IsCompleted
+class WorkspaceTask {
+  +string Id
+  +string OwnerKind
+  +string OwnerId
+  +string Text
+  +bool Done
+  +string? Due
   +int SortOrder
-  +Toggle(): void
 }
 
 class LifeStackService {
-  +GetDomainsAsync(ct: CancellationToken): Task<List<LifeDomainDto>>
-  +AddDomainPriorityAsync(slug: string, title: string, ct: CancellationToken): Task<PriorityItemDto>
-  +ToggleDomainPriorityAsync(slug: string, itemId: Guid, ct: CancellationToken): Task<PriorityItemDto>
+  +GetAreasAsync(ct: CancellationToken): Task<List<LifeAreaDto>>
+  +AddTaskAsync(areaId: string, text: string, ct: CancellationToken): Task<TaskDto>
+  +ToggleTaskAsync(areaId: string, taskId: string, done: bool, ct: CancellationToken): Task<TaskDto>
 }
 
 class LifeStackController {
-  +GetDomains(): Task<ActionResult<List<LifeDomainDto>>>
-  +AddPriority(slug: string, req: AddPriorityRequest): Task<ActionResult<PriorityItemDto>>
-  +TogglePriority(slug: string, itemId: Guid): Task<ActionResult<PriorityItemDto>>
+  +AddTask(id: string, req: CreateTaskRequest): Task<IResult>
+  +ToggleTask(id: string, taskId: string, req: ToggleTaskRequest): Task<IResult>
 }
 
 LifeStackController --> LifeStackService : delegates
-LifeStackService --> LifeDomain : loads / mutates
-LifeDomain "1" *-- "*" PriorityItem : owns
+LifeStackService --> LifeArea : loads
+LifeArea "1" *-- "*" WorkspaceTask : owns (OwnerKind = life-area)
 @enduml

@@ -35,11 +35,13 @@ class SpecialistAgent {
 class AgentRosterService {
   +ListAsync(domain: string?, page: int, pageSize: int, ct: CancellationToken): Task<PagedResult<SpecialistAgentDto>>
   +CreateCustomAsync(req: CreateAgentRequest, ct: CancellationToken): Task<SpecialistAgentDto>
+  +DeleteCustomAsync(id: string, ct: CancellationToken): Task
 }
 
 class AgentsController {
   +List(domain: string?, page: int, pageSize: int): Task<ActionResult<PagedResult<SpecialistAgentDto>>>
   +Create(req: CreateAgentRequest): Task<ActionResult<SpecialistAgentDto>>
+  +DeleteCustom(id: string): Task<IActionResult>
 }
 
 AgentsController --> AgentRosterService : delegates

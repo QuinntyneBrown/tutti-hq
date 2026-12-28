@@ -27,7 +27,7 @@ box "Backend — TuttiHq.Api" #D1FADF
 end box
 box "Backend — TuttiHq.Application and Domain" #ECFDF3
   participant "LifeStackService" as svc
-  participant "LifeDomain" as domain
+  participant "LifeArea" as domain
 end box
 box "Backend — TuttiHq.Infrastructure" #FFF4E5
   database "TuttiHqDbContext (SQLite)" as db
@@ -39,35 +39,35 @@ alt Empty or invalid title
   page --> actor : Display inline validation error
 else Valid title
   page -> store : addDomainPriority(photography, title)
-  store -> client : POST /api/life-stack/domains/photography/priorities
-  client -> controller : AddPriorityRequest
-  controller -> svc : AddDomainPriorityAsync(photography, title)
-  svc -> domain : AddPriority(title) prepended at SortOrder 0 (L2-019)
-  svc -> db : Save PriorityItem
+  store -> client : POST /api/life-areas/photography/tasks
+  client -> controller : CreateTaskRequest
+  controller -> svc : AddTaskAsync(photography, text)
+  svc -> domain : Verify area exists (L2-019)
+  svc -> db : Save WorkspaceTask
   db --> svc : Commit result
-  svc --> controller : PriorityItemDto
+  svc --> controller : TaskDto
   controller --> client : 201 Created
-  client --> store : Prepend item and recompute open count (L2-018)
+  client --> store : Prepend item and recompute KPI (L2-018, L2-048)
   store -> toast : show(Success, Added task to Photography)
-  store --> page : Render updated checklist and clear input
+  store --> page : Render updated DisclosureList and clear input
 end
 
-actor -> page : Click priority row to toggle completion (L2-019)
+actor -> page : Click row to toggle completion (L2-019)
 page -> store : Snapshot state and optimistically toggle item
-store -> client : PATCH /api/life-stack/domains/photography/priorities/{itemId}
-client -> controller : Toggle request
-controller -> svc : ToggleDomainPriorityAsync(photography, itemId)
+store -> client : PATCH /api/life-areas/photography/tasks/{taskId}
+client -> controller : ToggleTaskRequest
+controller -> svc : ToggleTaskAsync(photography, taskId, done)
 alt Persistence succeeds
-  svc -> db : Update IsCompleted flag
+  svc -> db : Update Done flag
   db --> svc : Commit result
-  svc --> controller : PriorityItemDto
+  svc --> controller : TaskDto
   controller --> client : 200 OK
-  client --> store : Confirm toggled state and open count
+  client --> store : Confirm toggled state and live KPI
 else Server error
   svc --> controller : Failure
   controller --> client : 500 ProblemDetails
   client --> store : Restore pre-toggle snapshot (L2-037)
-  store -> toast : show(Danger, Could not update priority)
-  store --> page : Revert checkbox and open count
+  store -> toast : show(Danger, Could not update item)
+  store --> page : Revert row and KPI
 end
 @enduml

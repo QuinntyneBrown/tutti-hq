@@ -48,7 +48,7 @@ else Zero matches
   client --> page : Render No-results state with Clear search button (L2-027)
 end
 
-actor -> page : Press Enter on document row (L2-027)
+actor -> page : Press Enter on document row to expand inline reader (L2-027)
 page -> client : POST /api/documents/{id}/open
 client -> controller : Open request
 controller -> svc : OpenAsync(id)
@@ -56,6 +56,6 @@ svc -> db : Update LastOpenedAtUtc
 db --> svc : Commit result
 svc --> controller : WorkspaceDocumentDto
 controller --> client : 200 OK
-client -> toast : show(Success, Opened "March Break Family Cabin Shortlist")
-page --> actor : Preserve "cabin" query in search input
+client -> toast : show(Success, Opened "March Break Family Cabin Shortlist", Undo?)
+page --> actor : Display summary, keyFacts, path, Copy, Discuss, Delete; keep "cabin" filter
 @enduml

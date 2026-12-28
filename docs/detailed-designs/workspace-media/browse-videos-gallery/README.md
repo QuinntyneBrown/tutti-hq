@@ -4,17 +4,17 @@
 
 The *Videos* gallery presents workspace video assets — narrated walkthroughs, studio reels, meeting highlight clips, and weekly digest briefings — seeded with the four canonical Magic Patterns videos (including `"Tutti HQ — Agent Queue Cutover Walkthrough"` at `04:18`).
 
-This feature provides the vertical slice for displaying the responsive video gallery (`1` column on XS `<576px`, `2` columns on SM+ `>=576px`), rendering each card's 16:9 dark preview frame with a centered circular Signal play button (`aria-label="Play <title>"`), top-left status badge (`Captioned 1080p`, `Ready to post`, `Clipped`, `Narrated deck`), bottom-right monospace duration badge, title, summary, domain badge, and monospace creation date, rendering a clean empty state when zero videos exist, and initiating playback with toast feedback.
+This feature provides the vertical slice for displaying domain filter tabs (`All`, `Consulting`, `Photography`, `Briefings`) and the responsive video gallery (`1` column on XS `<576px`, `2` columns on SM+ `>=576px`), rendering each card's 16:9 dark preview stage with a centered circular Signal play button (`aria-label="Play <title>"`), top-left format pill (`1080p · Captioned`, `4K · Graded`, `Clip`, `Narrated deck`), bottom-right monospace duration badge, title, summary, domain badge, and monospace creation date, inline playback state (Pause button, `4px` Signal progress bar on `--color-bg-media-track`, elapsed/total timestamps), and expandable clickable chapter timelines.
 
 ## Description
 
-The slice connects `VideosGalleryPage` and `@tutti/ui` badge and state-frame primitives to `VideosController` and `VideosQueryService` in `TuttiHq.Api`.
+The slice connects `VideosGalleryPage` and `@tutti/ui` `TuttiVideoCardComponent`, filter chip, badge, and state-frame primitives to `VideosController` and `VideosQueryService` in `TuttiHq.Api`.
 
 ### Frontend — `@tutti/ui` and `projects/tutti-hq-app`
 
-- **`TuttiStatusBadgeComponent`, `TuttiStateFrameComponent`, and `TuttiToastService`** (`@tutti/ui`) — render video status and domain badges, accessible loading (`aria-busy="true"`), uncluttered empty state (zero broken card skeletons), and error state with `Retry`, plus the playback confirmation toast.
-- **`VideosGalleryPage`** (`projects/tutti-hq-app`) — lays out video cards in a 2-column grid (`>=576px`) collapsing to 1 column (`<576px`) with zero horizontal overflow (`L2-030`). Each preview container enforces `aspect-ratio: 16 / 9` so thumbnails never distort or overlap text. Activating the circular Signal play button calls `POST /api/videos/{id}/play` via `MediaApiClient` and displays toast `"Playing \"<title>\" (<duration>)"` (`L2-028`).
-- **`MediaApiClient`** (`projects/tutti-hq-app`) — invokes `GET /api/videos` and `POST /api/videos/{id}/play`.
+- **`TuttiVideoCardComponent`, `TuttiFilterChipComponent`, `TuttiStatusBadgeComponent`, `TuttiStateFrameComponent`, and `TuttiToastService`** (`@tutti/ui`) — render 16:9 media stages with format pills, inline playback progress bars (`--color-bg-media-track`), expandable clickable chapter markers, domain filter tabs, accessible loading (`aria-busy="true"`), uncluttered empty state, error state with `Retry`, and playback confirmation toasts.
+- **`VideosGalleryPage`** (`projects/tutti-hq-app`) — filters videos live by domain (`All`, `Consulting`, `Photography`, `Briefings`) and lays out cards in a 2-column grid (`>=576px`) collapsing to 1 column (`<576px`) with zero horizontal overflow (`L2-030`). Activating the circular Signal play button calls `POST /api/videos/{id}/play` via `MediaApiClient`, switches the card into inline playing mode (Pause button, `4px` Signal progress bar, elapsed/total timestamps), and displays toast `"Playing \"<title>\" (<duration>)"` (`L2-028`).
+- **`MediaApiClient`** (`projects/tutti-hq-app`) — invokes `GET /api/videos` and `POST /api/videos/{id}/play`; chapter seek telemetry (`POST /api/videos/{id}/chapters/{chapterId}/seek`) is documented as **Planned v2** in `api-contract.md`.
 
 ### Backend — `.NET` ASP.NET Core Web API
 
@@ -34,7 +34,7 @@ The feature realizes the following level-2 (L2) requirements. Each L2 requiremen
 
 | L2 ID | Refines (L1) | Requirement |
 |---|---|---|
-| `L2-028` | `L1-011` | `Videos` shall render a responsive 2-column (`1`-column `<576px`) gallery of 16:9 video cards with Signal play button (`aria-label="Play <title>"`), status badge, monospace duration, metadata, empty state without broken skeletons, and playback toast `"Playing \"<title>\" (<duration>)"`. |
+| `L2-028` | `L1-011` | `Videos` shall render domain filter tabs and a responsive 2-column (`1`-column `<576px`) gallery of 16:9 video cards with format pills, inline playback progress bar, Pause control, expandable clickable chapter timelines, empty state without broken skeletons, and playback toast `"Playing \"<title>\" (<duration>)"`. |
 | `L2-030` | `L1-013` | `Videos` shall stack to `1` column on XS (`<576px`) and expand to `2` columns on SM+ (`>=576px`) with zero horizontal overflow or aspect-ratio distortion. |
 | `L2-037` | `L1-016` | `Videos` shall hydrate persisted catalog data from the `.NET` API and provide accessible `loading`, `empty`, and `error` states with `Retry`. |
 

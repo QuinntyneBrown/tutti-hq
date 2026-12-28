@@ -4,13 +4,14 @@ LAYOUT_WITH_LEGEND()
 title Components — Conduct simulated agent chat
 
 Container_Boundary(ui_lib, "@tutti/ui Library") {
-  Component(recents, "TuttiRecentsListComponent", "Angular component", "Virtualized Recents list with monospace timestamps")
+  Component(recents, "TuttiRecentsListComponent", "Angular component", "Virtualized 4-seeded Recents list with monospace timestamps")
   Component(avatar, "TuttiAvatarComponent", "Angular component", "Tinted agent avatars and TuttiHqMark")
+  Component(composer_ui, "TuttiChatComposerComponent", "Angular component", "Shared multiline composer and quick-starter chips")
 }
 
 Container_Boundary(spa, "Tutti HQ App") {
-  Component(chat_page, "ChatPage", "Angular page", "max-w-3xl message stream, agent selector, and New chat reset")
-  Component(composer, "ChatComposerPanel", "Angular component", "Multiline input, Ctrl/Cmd+Enter submit, and empty-send guard")
+  Component(chat_page, "ChatPage", "Angular page", "max-w-3xl stream, 3 quick starters, and expandable turn disclosure")
+  Component(composer, "ChatComposerPanel", "Angular component", "Ctrl/Cmd+Enter submit and empty-send guard")
   Component(client, "ChatApiClient", "Angular HTTP client", "Calls /api/conversations endpoints")
 }
 
@@ -23,6 +24,7 @@ Container_Boundary(api, "TuttiHq.Api") {
 
 Rel(chat_page, avatar, "Displays active specialist with")
 Rel(chat_page, composer, "Captures prompts via")
+Rel(composer, composer_ui, "Composes")
 Rel(recents, chat_page, "Opens selected conversation in")
 Rel(chat_page, client, "Submits turns via")
 Rel(client, ctrl, "Calls /api/conversations", "JSON / HTTPS")

@@ -3,8 +3,12 @@
 LAYOUT_WITH_LEGEND()
 title Components — Browse videos gallery
 
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(vcard, "TuttiVideoCardComponent", "Angular component", "16:9 stage, format pill, inline progress bar, and chapters")
+}
+
 Container_Boundary(spa, "Tutti HQ App") {
-  Component(page, "VideosGalleryPage", "Angular page", "1-col XS / 2-col SM+ 16:9 video cards and play button triggers")
+  Component(page, "VideosGalleryPage", "Angular page", "Domain filter tabs and 1-col XS / 2-col SM+ gallery")
   Component(client, "MediaApiClient", "Angular HTTP client", "Calls GET /api/videos and POST /api/videos/{id}/play")
 }
 
@@ -15,6 +19,7 @@ Container_Boundary(api, "TuttiHq.Api") {
   ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists WorkspaceVideos table")
 }
 
+Rel(page, vcard, "Renders video cards with")
 Rel(page, client, "Loads gallery and initiates playback via")
 Rel(client, ctrl, "Calls /api/videos", "JSON / HTTPS")
 Rel(ctrl, svc, "Delegates queries and playback actions to")

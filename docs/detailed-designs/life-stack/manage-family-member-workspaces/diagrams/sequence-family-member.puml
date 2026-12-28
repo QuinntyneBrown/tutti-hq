@@ -24,10 +24,9 @@ box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
   participant "TuttiToastService" as toast
 end box
 box "Backend — TuttiHq.Api" #D1FADF
-  participant "LifeStackController" as controller
+  participant "LifeStackEndpoints" as controller
 end box
 box "Backend — TuttiHq.Application and Domain" #ECFDF3
-  participant "FamilyMemberService" as svc
   participant "FamilyMember" as entity
 end box
 box "Backend — TuttiHq.Infrastructure" #FFF4E5
@@ -37,27 +36,24 @@ end box
 actor -> overview : Click Olivia 10 sibling chip on Wife and Kids card (L2-020, L2-038)
 overview -> member_page : Navigate to /life-stack/wife-and-kids/olivia-brown
 member_page -> store : Select active member Olivia Brown
-store --> member_page : Highlight Olivia Brown in left rail and render 2-step breadcrumb (L2-021)
-member_page --> actor : Display Olivia Brown workspace
+store --> member_page : Highlight Olivia Brown in rail and render rhythm hero + sizes (L2-021)
+member_page --> actor : Display Olivia Brown tracker (All / Lessons / School / Gear)
 
-actor -> member_page : Add priority item for Olivia (L2-021)
-member_page -> store : addMemberPriority(olivia-brown, title)
-store -> client : POST /api/life-stack/family/olivia-brown/priorities
-client -> controller : AddPriorityRequest
-controller -> svc : AddPriorityAsync(olivia-brown, title)
-svc -> entity : AddPriority(title)
-svc -> db : Save PriorityItem
+actor -> member_page : Add tracked item for Olivia (L2-021)
+member_page -> store : addMemberTask(olivia-brown, text)
+store -> client : POST /api/family-members/olivia-brown/tasks
+client -> controller : CreateTaskRequest
+controller -> entity : Validate Olivia member exists
+controller -> db : Save WorkspaceTask
 alt Persistence succeeds
-  db --> svc : Commit result
-  svc --> controller : PriorityItemDto
-  controller --> client : 201 Created
-  client --> store : Prepend priority and increment Olivia open count
+  db --> controller : Commit result
+  controller --> client : 201 Created (TaskDto)
+  client --> store : Prepend item and update Olivia open count
   store -> toast : show(Success, Added task for Olivia Brown)
-  store --> member_page : Render updated priorities
+  store --> member_page : Render updated paginated tracker
 else Member not found or error
-  svc --> controller : ProblemDetails
-  controller --> client : 404 or 500 error
+  controller --> client : 404 or 500 ProblemDetails
   client --> store : Preserve previous state
-  store -> toast : show(Danger, Unable to save priority)
+  store -> toast : show(Danger, Unable to save task)
 end
 @enduml
