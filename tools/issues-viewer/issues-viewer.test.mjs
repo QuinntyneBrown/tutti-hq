@@ -191,9 +191,25 @@ test('HTTP API serves viewer HTML, tokens CSS, issues list, linked docs, and enf
   assert.equal(methodRes.status, 405);
 });
 
-test('repository docs/issues contains clean empty backlog (README only, TEMPLATE excluded)', async () => {
+test('repository docs/issues backlog parses with resolvable, acyclic dependencies (TEMPLATE excluded)', async () => {
   const issues = await listIssues(repoRoot);
-  assert.equal(issues.length, 1);
-  assert.equal(issues[0].filename, 'README.md');
-  assert.equal(issues[0].status, 'overview');
+  assert.ok(!issues.some((i) => i.filename === 'TEMPLATE.md'));
+  const readme = issues.find((i) => i.filename === 'README.md');
+  assert.equal(readme.status, 'overview');
+  const numbered = issues.filter((i) => /^\d{3}-/.test(i.filename));
+  assert.ok(numbered.length > 0);
+  const byNumber = new Map(numbered.map((i) => [Number(i.filename.slice(0, 3)), i]));
+  for (const issue of numbered) {
+    const raw = await fs.readFile(path.join(repoRoot, 'docs', 'issues', issue.filename), 'utf8');
+    const meta = raw.split(/\r?\n/).find((l) => l.includes('**Status:**'));
+    assert.ok(meta, `${issue.filename} has a meta line`);
+    assert.match(meta, /\*\*Type:\*\* (Slice|Epic)/);
+    const depLine = /\*\*Depends on:\*\* ([^·\n]+)/.exec(meta);
+    const deps = depLine ? [...depLine[1].matchAll(/#(\d{3})/g)].map((m) => Number(m[1])) : [];
+    const self = Number(issue.filename.slice(0, 3));
+    for (const d of deps) {
+      assert.ok(byNumber.has(d), `${issue.filename} depends on existing #${d}`);
+      assert.ok(d < self, `${issue.filename} depends only on earlier issues (acyclic)`);
+    }
+  }
 });

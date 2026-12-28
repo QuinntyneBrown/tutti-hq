@@ -22,4 +22,4 @@
 
 ---
 
-*Baseline verified against repository state: 0% complete across 13 journeys (45 developer-days remaining; no `.NET` API or Angular runtime implemented yet). Update this table on every change.*
+*Verified 2026-12-28: 0% complete across 13 journeys (45 developer-days remaining). MVP delivery planned in [docs/issues/implementation-plan.md](issues/implementation-plan.md) (20 slices, 100% journey coverage); no `.NET` API or Angular runtime implemented yet. Update this table on every change.*

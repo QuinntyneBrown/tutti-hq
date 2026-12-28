@@ -44,4 +44,32 @@ You can also open `tools/issues-viewer/index.html` directly from disk and choose
 
 ## Backlog
 
-No numbered epics or slices have been filed yet. Start with `001-<slug>.md` using [TEMPLATE.md](TEMPLATE.md).
+Implementation order (slices only, epics excluded) is recorded in [implementation-plan.md](implementation-plan.md).
+
+| Issue | Type | Journey | Effort | Status |
+| --- | --- | --- | --- | --- |
+| [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md) | Epic | J01 | 9 d | Open |
+| [002 — Scaffold .NET solution and Angular workspace with @tutti/ui library](002-scaffold-dotnet-and-angular-workspaces.md) | Slice | J01 | 1.5 d | Open |
+| [003 — Workspace API, Magic Patterns seed, ProblemDetails and audit log](003-workspace-api-seed-and-observability.md) | Slice | J01 | 2.5 d | Open |
+| [004 — @tutti/ui tokens, brand vector components and theme service](004-tutti-ui-tokens-brand-and-theme.md) | Slice | J01 | 2 d | Open |
+| [005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame](005-workspace-shell-nav-recents-and-toasts.md) | Slice | J01 | 3 d | Open |
+| [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md) | Epic | J02 | 7 d | Open |
+| [007 — Simulated agent chat with Recents sync](007-simulated-agent-chat-and-recents.md) | Slice | J02 | 3 d | Open |
+| [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md) | Epic | J03 | 10 d | Open |
+| [009 — Named dashboards: switch, create, rename, delete, set default](009-named-dashboards-management.md) | Slice | J07 | 2 d | Open |
+| [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md) | Slice | J08 | 2.5 d | Open |
+| [011 — Direct drag-to-reorder and drag-to-resize cards](011-dashboard-drag-reorder-and-resize.md) | Slice | J08 | 1.5 d | Open |
+| [012 — Ask Tutti Bot, Meetings and Approvals cards](012-ask-tutti-bot-meetings-and-approvals-cards.md) | Slice | J03 | 2 d | Open |
+| [013 — Scheduled work card: run, pause and resume](013-scheduled-work-card.md) | Slice | J03 | 1 d | Open |
+| [014 — Life Stack pulse, Agents, Telemetry and Note cards](014-pulse-agents-telemetry-and-note-cards.md) | Slice | J09 | 1 d | Open |
+| [015 — Life Stack domains and Wife and Kids family workspaces](015-epic-life-stack-and-family.md) | Epic | J04 | 4.5 d | Open |
+| [016 — Life Stack overview, domain detail and interactive priorities](016-life-stack-overview-and-domain-priorities.md) | Slice | J04 | 2.5 d | Open |
+| [017 — Wife and Kids nested family member workspaces](017-wife-and-kids-family-member-workspaces.md) | Slice | J05 | 2 d | Open |
+| [018 — Chat file attachments via picker and drag-and-drop](018-chat-file-attachments.md) | Slice | J06 | 2 d | Open |
+| [019 — Chat working folder picker and trusted folder guard](019-chat-working-folder-and-trusted-folder-guard.md) | Slice | J06 | 2 d | Open |
+| [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md) | Epic | J10 | 5.5 d | Open |
+| [021 — Specialist agents directory, filters and custom agent creation](021-specialist-agents-directory-and-creation.md) | Slice | J10 | 2 d | Open |
+| [022 — Settings: appearance and trusted filesystem folders](022-workspace-settings-appearance-and-trusted-folders.md) | Slice | J11 | 1.5 d | Open |
+| [023 — Documents library with live search](023-documents-library-and-search.md) | Slice | J12 | 1 d | Open |
+| [024 — Videos gallery and playback](024-videos-gallery-and-playback.md) | Slice | J13 | 1 d | Open |
+| [025 — Responsive, accessibility and performance acceptance audit](025-responsive-accessibility-and-performance-audit.md) | Slice | n/a | 1.5 d | Open |
