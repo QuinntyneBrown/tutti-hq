@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Resolve approval and run scheduled job
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "ApprovalsCard" as approvals
+  participant "ScheduledWorkCard" as jobs
+  participant "OperationsApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "OperationsController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "OperationalWidgetsService" as svc
+  participant "SimulatedAgentEngine" as sim
+  participant "AuditLogService" as audit
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> approvals : Click Approve on sign-off item (L2-016)
+approvals -> client : POST /api/approvals/{id}/decision (Approved)
+client -> controller : ApprovalDecisionRequest
+controller -> svc : DecideApprovalAsync(id, Approved)
+svc -> db : Load ApprovalItem and update Status=Approved
+svc -> audit : RecordAsync(ApprovalApproved, id, Success) (L2-039)
+audit -> db : Append AuditEvent with operator Quinntyne Brown
+db --> svc : Commit result
+svc --> controller : ApprovalItemDto
+controller --> client : 200 OK
+client --> approvals : Remove item from pending list
+opt Zero pending items remain
+  approvals --> actor : Render All clear with Forest check icon (L2-016)
+end
+approvals -> toast : show(Success, Approved item)
+
+actor -> jobs : Click Run on scheduled job (L2-017)
+jobs -> client : POST /api/scheduled-jobs/{id}/run
+client -> controller : Run request
+controller -> svc : RunJobAsync(id)
+svc -> sim : GenerateJobRunSummary(job) (L2-040, zero external LLM calls)
+sim --> svc : Deterministic run summary
+svc -> db : Update ScheduledJob Status=Running
+svc -> audit : RecordAsync(ScheduledJobRun, id, Success) (L2-039)
+audit -> db : Append AuditEvent
+db --> svc : Commit result
+svc --> controller : ScheduledJobDto
+controller --> client : 200 OK
+client --> jobs : Render Forest Running status badge
+jobs -> toast : show(Success, Started job title)
+@enduml

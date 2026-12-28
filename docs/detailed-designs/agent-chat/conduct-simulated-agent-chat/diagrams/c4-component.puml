@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Conduct simulated agent chat
+
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(recents, "TuttiRecentsListComponent", "Angular component", "Virtualized Recents list with monospace timestamps")
+  Component(avatar, "TuttiAvatarComponent", "Angular component", "Tinted agent avatars and TuttiHqMark")
+}
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(chat_page, "ChatPage", "Angular page", "max-w-3xl message stream, agent selector, and New chat reset")
+  Component(composer, "ChatComposerPanel", "Angular component", "Multiline input, Ctrl/Cmd+Enter submit, and empty-send guard")
+  Component(client, "ChatApiClient", "Angular HTTP client", "Calls /api/conversations endpoints")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "ChatController", "ASP.NET Core controller", "Exposes paginated conversations and message turn routes")
+  Component(svc, "ConversationService", "Application service", "Persists user turn and dispatches to SimulatedAgentEngine")
+  Component(sim, "SimulatedAgentEngine", "Application service", "Deterministic replies for 8 seeded and custom agents; zero external LLM calls")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists Conversation and ChatMessage tables")
+}
+
+Rel(chat_page, avatar, "Displays active specialist with")
+Rel(chat_page, composer, "Captures prompts via")
+Rel(recents, chat_page, "Opens selected conversation in")
+Rel(chat_page, client, "Submits turns via")
+Rel(client, ctrl, "Calls /api/conversations", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates turn to")
+Rel(svc, sim, "Generates deterministic reply via")
+Rel(svc, db, "Saves user and agent messages in", "EF Core")
+@enduml

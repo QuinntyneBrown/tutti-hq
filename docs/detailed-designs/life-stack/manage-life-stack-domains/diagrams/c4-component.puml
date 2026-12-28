@@ -1,0 +1,27 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage Life Stack domains
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(overview, "LifeStackOverviewPage", "Angular page", "7-domain responsive card grid with live open counts")
+  Component(detail, "LifeStackDomainPage", "Angular page", "Breadcrumb, summary strip, priorities checklist, and Ask Agent prompts")
+  Component(store, "WorkspaceStore", "Angular signal store", "Computes open counts and manages optimistic rollback")
+  Component(client, "LifeStackApiClient", "Angular HTTP client", "Calls domain and priority endpoints")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "LifeStackController", "ASP.NET Core controller", "Exposes /api/life-stack/domains routes")
+  Component(svc, "LifeStackService", "Application service", "Validates priority bounds (1..500) and toggles completion")
+  Component(domain, "LifeDomain", "Domain aggregate", "Owns PriorityItem collection and paired agent metadata")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists LifeDomain and PriorityItem tables")
+}
+
+Rel(overview, store, "Reads domain open counts from")
+Rel(detail, store, "Dispatches priority mutations to")
+Rel(store, client, "Calls")
+Rel(client, ctrl, "Sends JSON requests to", "HTTPS")
+Rel(ctrl, svc, "Delegates commands to")
+Rel(svc, domain, "Loads and mutates")
+Rel(svc, db, "Commits changes to", "EF Core")
+@enduml

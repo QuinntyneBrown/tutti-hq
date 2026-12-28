@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Manage named dashboards
+
+class Dashboard {
+  +Guid Id
+  +string Name
+  +bool IsDefault
+  +int SortOrder
+  +List<DashboardCard> Cards
+  +CreateWithStarterCards(name: string, sortOrder: int): Dashboard
+  +Rename(name: string): void
+  +MarkDefault(isDefault: bool): void
+}
+
+class DashboardCard {
+  +Guid Id
+  +Guid DashboardId
+  +CardTemplateType TemplateType
+  +string Title
+  +int ColSpan
+  +int Position
+  +string? NoteBody
+}
+
+class DashboardManagementService {
+  +CreateAsync(name: string, ct: CancellationToken): Task<DashboardDto>
+  +RenameAsync(id: Guid, name: string, ct: CancellationToken): Task<DashboardDto>
+  +SetDefaultAsync(id: Guid, ct: CancellationToken): Task<DashboardDto>
+  +DeleteAsync(id: Guid, ct: CancellationToken): Task<DeleteDashboardResult>
+}
+
+class DashboardsController {
+  +Create(request: CreateDashboardRequest): Task<ActionResult<DashboardDto>>
+  +Rename(id: Guid, request: RenameDashboardRequest): Task<ActionResult<DashboardDto>>
+  +SetDefault(id: Guid): Task<ActionResult<DashboardDto>>
+  +Delete(id: Guid): Task<ActionResult<DeleteDashboardResult>>
+}
+
+class DashboardsApiClient {
+  +createDashboard(name: string): Observable<DashboardDto>
+  +renameDashboard(id: string, name: string): Observable<DashboardDto>
+  +setDefaultDashboard(id: string): Observable<DashboardDto>
+  +deleteDashboard(id: string): Observable<DeleteDashboardResult>
+}
+
+DashboardsController --> DashboardManagementService : delegates
+DashboardManagementService --> Dashboard : loads / creates
+Dashboard "1" *-- "*" DashboardCard : owns starter cards
+DashboardsApiClient ..> DashboardsController : HTTPS JSON
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage named dashboards
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Overflow menus, inline forms, confirmation dialog, and toast host")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Dashboard switcher header and dashboard state store")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Named dashboard endpoints and domain invariants")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Persists Dashboard and DashboardCard records")
+}
+
+Rel(operator, spa, "Switches and manages dashboards in", "HTTPS")
+Rel(spa, ui_lib, "Uses menus, inline forms, and toasts from", "Angular")
+Rel(spa, api, "Calls /api/dashboards endpoints", "JSON / HTTPS")
+Rel(api, db, "Reads and writes dashboards in", "EF Core")
+@enduml

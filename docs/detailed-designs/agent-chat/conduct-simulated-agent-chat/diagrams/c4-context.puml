@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Conduct simulated agent chat
+
+Person(operator, "Quinntyne Brown (QB)", "Selects specialist agents and conducts multi-turn conversations")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center with local deterministic simulated agents")
+
+Rel(operator, tutti, "Sends prompts and reads simulated specialist responses in", "HTTPS")
+@enduml

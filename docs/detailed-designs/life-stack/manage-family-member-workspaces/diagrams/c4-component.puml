@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage family member workspaces
+
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(tree, "TuttiNavTreeNodeComponent", "Angular component", "Nested Wife and Kids rail tree")
+  Component(chip, "TuttiFilterChipComponent", "Angular component", "Sibling quick-jump chips without nested buttons")
+}
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(members_row, "WifeAndKidsMembersRow", "Angular component", "3-column row of Vanessa, Olivia, and Makayla cards")
+  Component(member_page, "FamilyMemberPage", "Angular page", "2-step breadcrumb, member checklist, and Ask Clara prompts")
+  Component(client, "LifeStackApiClient", "Angular HTTP client", "Calls /api/life-stack/family/{memberSlug}/priorities")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "LifeStackController", "ASP.NET Core controller", "Exposes family member endpoints")
+  Component(svc, "FamilyMemberService", "Application service", "Loads FamilyMember and persists priority mutations")
+  Component(entity, "FamilyMember", "Domain entity", "Owns member metadata, Clara prompts, and PriorityItems")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists FamilyMember and PriorityItem tables")
+}
+
+Rel(tree, member_page, "Routes to /life-stack/wife-and-kids/:memberSlug")
+Rel(chip, member_page, "Quick-jumps directly to")
+Rel(members_row, member_page, "Opens")
+Rel(member_page, client, "Persists priorities via")
+Rel(client, ctrl, "Calls family endpoints", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates commands to")
+Rel(svc, entity, "Loads and updates")
+Rel(svc, db, "Saves unit of work to", "EF Core")
+@enduml

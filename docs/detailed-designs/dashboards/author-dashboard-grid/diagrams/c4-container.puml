@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Author dashboard grid
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "TuttiCardShell, TuttiOverflowMenu, and TuttiFabMenu primitives")
+  Container(spa, "Tutti HQ App", "Angular SPA", "12-column Live/Edit grid and 60fps pointer resize controller")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Card CRUD and atomic layout persistence endpoints")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Stores DashboardCard positions, spans, titles, and note bodies")
+}
+
+Rel(operator, spa, "Edits grid layout directly in", "HTTPS")
+Rel(spa, ui_lib, "Renders card shells, overflow menus, and FAB from", "Angular")
+Rel(spa, api, "Persists card edits and layouts via", "JSON / HTTPS")
+Rel(api, db, "Reads and writes card records in", "EF Core")
+@enduml

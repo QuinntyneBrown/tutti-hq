@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage family member workspaces
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Nav tree nodes, tinted avatars, quick-jump chips, and inline forms")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Wife and Kids member row and individual family member workspaces")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Family member priority endpoints and Clara chat handoff")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Persists FamilyMember profiles and PriorityItem records")
+}
+
+Rel(operator, spa, "Opens Vanessa, Olivia, and Makayla workspaces in", "HTTPS")
+Rel(spa, ui_lib, "Uses avatars, chips, tree nodes, and forms from", "Angular")
+Rel(spa, api, "Calls /api/life-stack/family endpoints", "JSON / HTTPS")
+Rel(api, db, "Reads and writes family member data in", "EF Core")
+@enduml

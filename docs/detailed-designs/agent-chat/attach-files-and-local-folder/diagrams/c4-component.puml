@@ -1,0 +1,30 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Attach files and local folder
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(drop, "ChatDropOverlay", "Angular component", "Full-canvas dragover/drop overlay")
+  Component(picker, "FolderPickerPopover", "Angular component", "Trusted folder presets and custom path input")
+  Component(client, "ChatApiClient", "Angular HTTP client", "Submits attachments and folder path")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "ChatController", "ASP.NET Core controller", "Validates folder binding and accepts chat uploads")
+  Component(att_val, "AttachmentValidationService", "Application service", "Enforces 25MB/100MB limits, MIME allowlist, and blocks executables")
+  Component(guard, "TrustedFolderGuard", "Application service", "Enforces trusted allowlist, blocks traversal and system dirs")
+  Component(resolver, "FileSystemPathResolver", "Infrastructure service", "Resolves Path.GetFullPath and symlink targets")
+  Component(audit, "AuditLogService", "Application service", "Logs 403 security denials and folder-scoped runs")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Reads TrustedFolders and stores attachments and audit logs")
+}
+
+Rel(drop, client, "Queues classified files for")
+Rel(picker, client, "Validates selected path via")
+Rel(client, ctrl, "Sends multipart/JSON request to", "HTTPS")
+Rel(ctrl, att_val, "Validates files with")
+Rel(ctrl, guard, "Verifies folder path with")
+Rel(guard, resolver, "Canonicalizes path and symlinks via")
+Rel(guard, db, "Loads active TrustedFolders from", "EF Core")
+Rel(guard, audit, "Records security denial in")
+Rel(audit, db, "Appends AuditEvent to", "EF Core")
+@enduml

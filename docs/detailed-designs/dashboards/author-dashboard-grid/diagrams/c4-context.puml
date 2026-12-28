@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Author dashboard grid
+
+Person(operator, "Quinntyne Brown (QB)", "Customizes dashboard cards and 12-column layout in Edit mode")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Adds, edits, deletes, reorders, and resizes dashboard cards in", "HTTPS")
+@enduml

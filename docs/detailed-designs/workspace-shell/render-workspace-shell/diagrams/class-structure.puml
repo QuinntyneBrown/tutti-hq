@@ -1,0 +1,85 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Render workspace shell
+
+enum WorkspaceTheme {
+  PaperLight
+  NightDark
+}
+
+enum ToastSeverity {
+  Info
+  Success
+  Warning
+  Danger
+}
+
+class TuttiThemeService {
+  +currentTheme: Signal<WorkspaceTheme>
+  +hydrateInitialTheme(): void
+  +toggleTheme(): void
+}
+
+class TuttiToastService {
+  +toasts: Signal<ToastMessage[]>
+  +show(severity: ToastSeverity, text: string): void
+  +dismiss(id: string): void
+}
+
+class WorkspaceShellPage {
+  +mobileDrawerOpen: Signal<boolean>
+  +lifeStackExpanded: Signal<boolean>
+  +wifeAndKidsExpanded: Signal<boolean>
+  +recentsExpanded: Signal<boolean>
+  +navigateHome(): void
+}
+
+class WorkspaceStore {
+  +loading: Signal<boolean>
+  +error: Signal<ProblemDetails | null>
+  +operatorName: string
+  +operatorInitials: string
+  +loadWorkspace(): Promise<void>
+}
+
+class WorkspaceController {
+  +GetWorkspace(ct: CancellationToken): Task<ActionResult<WorkspaceSnapshotDto>>
+  +GetHealth(ct: CancellationToken): Task<ActionResult<HealthStatusDto>>
+}
+
+class WorkspaceBootstrapService {
+  +GetSnapshotAsync(ct: CancellationToken): Task<WorkspaceSnapshotDto>
+}
+
+class MagicPatternsDataSeeder {
+  +EnsureSeededAsync(ct: CancellationToken): Task
+}
+
+class AuditEvent {
+  +Guid Id
+  +DateTimeOffset TimestampUtc
+  +string OperatorName
+  +string ActionType
+  +string TargetResourceId
+  +string Outcome
+  +string CorrelationId
+}
+
+WorkspaceShellPage --> WorkspaceStore : reads
+WorkspaceShellPage --> TuttiThemeService : switches theme
+WorkspaceShellPage --> TuttiToastService : notifies
+TuttiThemeService --> WorkspaceTheme : tracks
+TuttiToastService --> ToastSeverity : classifies
+WorkspaceController --> WorkspaceBootstrapService : delegates
+WorkspaceBootstrapService --> MagicPatternsDataSeeder : ensures seed
+WorkspaceBootstrapService ..> AuditEvent : logs telemetry
+@enduml

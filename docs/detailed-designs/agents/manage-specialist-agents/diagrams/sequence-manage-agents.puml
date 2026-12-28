@@ -1,0 +1,60 @@
+@startuml
+title UML sequence behaviour — Filter directory and create custom specialist agent
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "AgentsDirectoryPage" as page
+  participant "NewAgentFormPanel" as form
+  participant "WorkspaceStore" as store
+  participant "AgentsApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "AgentsController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "AgentRosterService" as svc
+  participant "SpecialistAgent" as entity
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> page : Click Photography domain pill (L2-025)
+page -> store : Filter agents by domain Photography (<= 150ms, L2-036)
+store --> page : Render matching agents or No-results with Reset to All
+
+actor -> form : Submit Theo / Client Proposals / Software Consulting (L2-026)
+form -> form : Validate name (1..40) and specialty (1..60) (L2-032)
+alt Invalid fields
+  form --> actor : Show field-level validation errors
+else Valid fields
+  form -> store : createCustomAgent(req)
+  store -> client : POST /api/agents
+  client -> controller : CreateAgentRequest
+  controller -> svc : CreateCustomAsync(req)
+  svc -> entity : CreateCustom() derives initials TH and status Ready (L2-026)
+  entity --> svc : New SpecialistAgent
+  svc -> db : Insert SpecialistAgent
+  db --> svc : Commit result
+  svc --> controller : SpecialistAgentDto
+  controller --> client : 201 Created
+  client --> store : Add Theo to Agents directory and Chat dropdown
+  store -> toast : show(Success, Added agent Theo (Client Proposals))
+  store --> page : Close form and render Theo card
+end
+@enduml

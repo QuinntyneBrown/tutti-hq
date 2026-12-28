@@ -1,0 +1,65 @@
+@startuml
+title UML sequence behaviour — Load videos gallery and initiate playback
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "VideosGalleryPage" as page
+  participant "MediaApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "VideosController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "VideosQueryService" as svc
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> page : Open Videos view (L2-028)
+page -> client : GET /api/videos
+client -> controller : List request
+controller -> svc : ListAsync()
+svc -> db : Query WorkspaceVideos ordered by CreatedAtUtc desc
+alt Videos exist
+  db --> svc : 4 seeded video rows
+  svc --> controller : List<WorkspaceVideoDto>
+  controller --> client : 200 OK
+  client --> page : Render responsive 16:9 gallery cards (L2-030)
+else Zero videos exist
+  db --> svc : Empty list
+  svc --> controller : Empty list
+  controller --> client : 200 OK
+  client --> page : Render uncluttered empty state with zero broken skeletons (L2-028)
+else Backend error
+  db --> svc : Failure
+  svc --> controller : ProblemDetails
+  controller --> client : 500 error
+  client --> page : Render TuttiStateFrameComponent error with Retry (L2-037)
+end
+
+actor -> page : Click Play on Tutti HQ — Agent Queue Cutover Walkthrough (L2-028)
+page -> client : POST /api/videos/{id}/play
+client -> controller : Play request
+controller -> svc : InitiatePlaybackAsync(id)
+svc -> db : Update LastPlayedAtUtc
+db --> svc : Commit result
+svc --> controller : WorkspaceVideoDto
+controller --> client : 200 OK
+client -> toast : show(Success, Playing "Tutti HQ — Agent Queue Cutover Walkthrough" (04:18))
+@enduml

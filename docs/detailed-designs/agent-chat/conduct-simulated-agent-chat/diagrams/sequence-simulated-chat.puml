@@ -1,0 +1,60 @@
+@startuml
+title UML sequence behaviour — Submit chat turn and generate deterministic simulated reply
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "ChatComposerPanel" as composer
+  participant "ChatPage" as page
+  participant "WorkspaceStore" as store
+  participant "ChatApiClient" as client
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "ChatController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "ConversationService" as svc
+  participant "SimulatedAgentEngine" as sim
+  participant "Conversation" as conv
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> composer : Type prompt and press Ctrl+Enter (L2-022)
+composer -> page : submitTurn(agentId, prompt, attachments, folderPath)
+page -> client : POST /api/conversations/{id}/messages
+client -> controller : SendMessageRequest
+controller -> svc : SendMessageAsync(id, req)
+svc -> db : Load SpecialistAgent and Conversation
+db --> svc : Agent and Conversation state
+svc -> sim : GenerateReply(agent, prompt, folderPath, attachments) (L2-040)
+sim --> svc : Deterministic persona-consistent reply (zero external LLM)
+svc -> conv : AppendTurn(userMsg, agentMsg)
+svc -> db : Save conversation and both messages in one transaction
+alt Commit succeeds
+  db --> svc : Commit result
+  svc --> controller : TurnResultDto
+  controller --> client : 200 OK
+  client --> store : Update active messages and prepend Recents as Just now (L2-006)
+  store --> page : Render user and agent bubbles with monospace timestamp
+  page --> actor : Reset composer and display simulated reply
+else Validation or server error
+  svc --> controller : ProblemDetails
+  controller --> client : 400 or 500 error
+  client --> page : Retain composer draft and show danger toast (L2-037)
+end
+@enduml

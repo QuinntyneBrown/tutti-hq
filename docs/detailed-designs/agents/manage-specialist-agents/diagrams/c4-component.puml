@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage specialist agents
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(dir, "AgentsDirectoryPage", "Angular page", "Responsive roster grid, domain pills, no-results reset, and Chat launch")
+  Component(form, "NewAgentFormPanel", "Angular component", "Inline name, specialty, and domain creation form")
+  Component(store, "WorkspaceStore", "Angular signal store", "Synchronizes roster with Chat agent selector")
+  Component(client, "AgentsApiClient", "Angular HTTP client", "Calls GET and POST /api/agents")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "AgentsController", "ASP.NET Core controller", "Exposes /api/agents routes and input validation")
+  Component(svc, "AgentRosterService", "Application service", "Validates fields, derives initials, and persists Ready agents")
+  Component(entity, "SpecialistAgent", "Domain entity", "Owns Name, Initials, Specialty, Domain, Status, and Capabilities")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists SpecialistAgent records")
+}
+
+Rel(dir, form, "Toggles")
+Rel(dir, store, "Reads filtered roster from")
+Rel(form, store, "Dispatches agent creation to")
+Rel(store, client, "Invokes")
+Rel(client, ctrl, "Calls /api/agents", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates query and create commands to")
+Rel(svc, entity, "Constructs")
+Rel(svc, db, "Reads and writes agents in", "EF Core")
+@enduml

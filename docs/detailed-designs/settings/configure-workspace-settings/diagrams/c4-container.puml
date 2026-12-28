@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Configure workspace settings
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "TuttiThemeService, inline forms, and workspace toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Settings page synchronized with top bar and Chat folder picker")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Settings endpoints, path validation, and audit logging")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Stores WorkspaceSettings, TrustedFolders, and AuditEvents")
+}
+System_Ext(fs, "Local Filesystem", "Workstation directory paths validated on add")
+
+Rel(operator, spa, "Toggles theme and edits trusted folders in", "HTTPS")
+Rel(spa, ui_lib, "Updates theme tokens and shows toasts via", "Angular")
+Rel(spa, api, "Calls /api/settings endpoints", "JSON / HTTPS")
+Rel(api, db, "Persists settings, folders, and audit logs in", "EF Core")
+Rel(api, fs, "Canonicalizes and verifies folder safety on", "System.IO")
+@enduml

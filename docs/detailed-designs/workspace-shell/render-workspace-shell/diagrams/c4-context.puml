@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Render workspace shell
+
+Person(operator, "Quinntyne Brown (QB)", "Personal operator managing dashboards, Life Stack, and simulated specialist agents")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center with direct operator entry and simulated agents")
+
+Rel(operator, tutti, "Navigates workspace, switches themes, and monitors status using", "HTTPS")
+@enduml

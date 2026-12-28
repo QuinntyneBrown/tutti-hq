@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Render workspace shell
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library (projects/tutti-ui)", "Single source of truth for brand SVGs, tokens, shell, menus, and toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA (projects/tutti-hq-app)", "Workspace views with direct entry and zero auth routes")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Workspace state endpoints, simulated agents, and /healthz")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Durable storage for workspace entities and append-only audit events")
+}
+
+Rel(operator, spa, "Opens directly at /", "HTTPS")
+Rel(spa, ui_lib, "Imports brand marks, tokens, and UI primitives from", "TypeScript / Angular")
+Rel(spa, api, "Loads workspace snapshot and persists state via", "JSON / HTTPS")
+Rel(api, db, "Seeds, reads, and writes state in", "EF Core")
+@enduml

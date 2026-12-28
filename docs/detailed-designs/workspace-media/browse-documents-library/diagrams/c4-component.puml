@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse documents library
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(page, "DocumentsLibraryPage", "Angular page", "Real-time search input, virtualized list (>50 items), and keyboard open")
+  Component(client, "MediaApiClient", "Angular HTTP client", "Calls GET /api/documents and POST /api/documents/{id}/open")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "DocumentsController", "ASP.NET Core controller", "Exposes paginated search and open routes")
+  Component(svc, "DocumentsQueryService", "Application service", "Performs case-insensitive Title/Domain query within <= 150ms")
+  Component(entity, "WorkspaceDocument", "Domain entity", "Holds Title, DocumentType, Excerpt, Domain, AuthorAgentName, UpdatedAtUtc")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Indexed WorkspaceDocuments table")
+}
+
+Rel(page, client, "Fetches filtered pages and opens documents via")
+Rel(client, ctrl, "Calls /api/documents", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates search and open calls to")
+Rel(svc, entity, "Projects")
+Rel(svc, db, "Queries indexed rows from", "EF Core")
+@enduml

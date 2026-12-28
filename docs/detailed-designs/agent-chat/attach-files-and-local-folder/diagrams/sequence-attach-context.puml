@@ -1,0 +1,69 @@
+@startuml
+title UML sequence behaviour — Validate chat attachments and trusted working folder
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "ChatDropOverlay" as drop
+  participant "FolderPickerPopover" as picker
+  participant "ChatApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "ChatController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "AttachmentValidationService" as att_val
+  participant "TrustedFolderGuard" as guard
+  participant "AuditLogService" as audit
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  participant "FileSystemPathResolver" as resolver
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> drop : Drag and drop files onto Chat canvas (L2-023)
+drop --> actor : Show Drop files to attach overlay and render classified chips
+
+actor -> picker : Enter folder path and submit message (L2-024)
+picker -> client : POST /api/conversations/{id}/messages (files + workingFolderPath)
+client -> controller : Multipart request
+controller -> att_val : ValidateAndClassify(files) (L2-032)
+alt Executable or file > 25MB or total > 100MB
+  att_val --> controller : ValidationError
+  controller --> client : 400 RFC 7807 ProblemDetails (L2-032)
+  client -> toast : show(Danger, Rejected invalid or oversized attachment)
+else Attachments valid
+  controller -> guard : VerifyAllowedAsync(workingFolderPath) (L2-033)
+  guard -> resolver : ResolveCanonicalPath and check symlinks / UNC / OS dirs
+  resolver --> guard : Canonical path or violation
+  guard -> db : Load active TrustedFolders
+  db --> guard : Allowlist roots
+  alt Path escapes trusted roots, traverses .., or folder was removed
+    guard -> audit : RecordAsync(UntrustedFolderRejected, path, Denied) (L2-033, L2-039)
+    audit -> db : Append security AuditEvent
+    guard --> controller : Forbidden
+    controller --> client : 403 Forbidden ProblemDetails
+    client --> picker : Show inline trusted-folder policy error
+  else Path strictly inside active TrustedFolder
+    guard -> audit : RecordAsync(FolderScopedAgentRun, canonicalPath, Allowed) (L2-039)
+    audit -> db : Append AuditEvent
+    guard --> controller : Allowed(canonicalPath)
+    controller --> client : 200 OK with simulated reply citing files and folder
+    client -> toast : show(Success, Working folder context applied)
+  end
+end
+@enduml

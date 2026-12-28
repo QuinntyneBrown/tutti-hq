@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Browse videos gallery
+
+class WorkspaceVideo {
+  +Guid Id
+  +string Title
+  +string Summary
+  +string StatusLabel
+  +string DurationLabel
+  +string Domain
+  +string CreatedDateLabel
+  +DateTimeOffset CreatedAtUtc
+  +DateTimeOffset? LastPlayedAtUtc
+  +MarkPlayed(now: DateTimeOffset): void
+}
+
+class VideosQueryService {
+  +ListAsync(ct: CancellationToken): Task<List<WorkspaceVideoDto>>
+  +InitiatePlaybackAsync(id: Guid, ct: CancellationToken): Task<WorkspaceVideoDto>
+}
+
+class VideosController {
+  +List(): Task<ActionResult<List<WorkspaceVideoDto>>>
+  +Play(id: Guid): Task<ActionResult<WorkspaceVideoDto>>
+}
+
+VideosController --> VideosQueryService : delegates
+VideosQueryService --> WorkspaceVideo : lists / marks played
+@enduml

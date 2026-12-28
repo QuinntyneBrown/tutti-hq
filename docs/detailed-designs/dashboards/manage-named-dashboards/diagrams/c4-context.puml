@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage named dashboards
+
+Person(operator, "Quinntyne Brown (QB)", "Creates, switches, renames, and organizes operational dashboards")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Switches, creates, renames, deletes, and sets default dashboards in", "HTTPS")
+@enduml

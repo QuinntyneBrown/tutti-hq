@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage specialist agents
+
+Person(operator, "Quinntyne Brown (QB)", "Browses specialist roster, filters by domain, launches chats, and adds custom agents")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Filters specialist agents and creates custom agents in", "HTTPS")
+@enduml

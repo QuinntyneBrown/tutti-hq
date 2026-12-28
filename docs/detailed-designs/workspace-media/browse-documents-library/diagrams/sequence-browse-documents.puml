@@ -1,0 +1,61 @@
+@startuml
+title UML sequence behaviour — Search documents library and open selection
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "DocumentsLibraryPage" as page
+  participant "MediaApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "DocumentsController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "DocumentsQueryService" as svc
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> page : Type "cabin" in Filter documents input (L2-027)
+page -> client : GET /api/documents?query=cabin&page=1&pageSize=50
+client -> controller : Search request
+controller -> svc : SearchAsync("cabin", 1, 50)
+svc -> db : Case-insensitive query on Title and Domain (<= 150ms, L2-036)
+alt Matches found
+  db --> svc : Matching WorkspaceDocument rows
+  svc --> controller : PagedResult<WorkspaceDocumentDto>
+  controller --> client : 200 OK
+  client --> page : Render March Break Family Cabin Shortlist
+else Zero matches
+  db --> svc : Empty set
+  svc --> controller : Empty PagedResult
+  controller --> client : 200 OK
+  client --> page : Render No-results state with Clear search button (L2-027)
+end
+
+actor -> page : Press Enter on document row (L2-027)
+page -> client : POST /api/documents/{id}/open
+client -> controller : Open request
+controller -> svc : OpenAsync(id)
+svc -> db : Update LastOpenedAtUtc
+db --> svc : Commit result
+svc --> controller : WorkspaceDocumentDto
+controller --> client : 200 OK
+client -> toast : show(Success, Opened "March Break Family Cabin Shortlist")
+page --> actor : Preserve "cabin" query in search input
+@enduml

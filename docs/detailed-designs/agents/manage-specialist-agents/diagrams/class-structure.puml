@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Manage specialist agents
+
+enum AgentStatus {
+  Active
+  InMeeting
+  Ready
+}
+
+class SpecialistAgent {
+  +string Id
+  +string Name
+  +string Initials
+  +string Specialty
+  +string Domain
+  +string Bio
+  +List<string> Capabilities
+  +string TintHex
+  +AgentStatus Status
+  +bool IsCustom
+  +CreateCustom(name: string, specialty: string, domain: string): SpecialistAgent
+  +DeriveInitials(name: string): string
+}
+
+class AgentRosterService {
+  +ListAsync(domain: string?, page: int, pageSize: int, ct: CancellationToken): Task<PagedResult<SpecialistAgentDto>>
+  +CreateCustomAsync(req: CreateAgentRequest, ct: CancellationToken): Task<SpecialistAgentDto>
+}
+
+class AgentsController {
+  +List(domain: string?, page: int, pageSize: int): Task<ActionResult<PagedResult<SpecialistAgentDto>>>
+  +Create(req: CreateAgentRequest): Task<ActionResult<SpecialistAgentDto>>
+}
+
+AgentsController --> AgentRosterService : delegates
+AgentRosterService --> SpecialistAgent : queries / creates
+SpecialistAgent --> AgentStatus : has
+@enduml

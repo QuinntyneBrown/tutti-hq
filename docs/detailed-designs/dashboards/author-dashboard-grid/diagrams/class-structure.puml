@@ -1,0 +1,65 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Author dashboard grid
+
+enum CardTemplateType {
+  AskTuttiBot
+  Meetings
+  Approvals
+  ScheduledWork
+  LifeStack
+  Agents
+  Telemetry
+  Note
+}
+
+class DashboardCard {
+  +Guid Id
+  +Guid DashboardId
+  +CardTemplateType TemplateType
+  +string Title
+  +int ColSpan
+  +int Position
+  +string? NoteBody
+  +UpdateTitle(title: string): void
+  +UpdateNoteBody(body: string): void
+  +Resize(colSpan: int): void
+  +MoveTo(position: int): void
+}
+
+class GridPointerController {
+  +activeCardId: Signal<string | null>
+  +previewSpan: Signal<number | null>
+  +startResize(cardId: string, startX: number, gridWidth: number): void
+  +updatePointer(currentX: number): number
+  +commitLayout(cards: CardLayoutItem[]): void
+}
+
+class DashboardGridService {
+  +AddCardAsync(dashboardId: Guid, template: CardTemplateType, ct: CancellationToken): Task<DashboardCardDto>
+  +UpdateCardAsync(dashboardId: Guid, cardId: Guid, request: UpdateCardRequest, ct: CancellationToken): Task<DashboardCardDto>
+  +DeleteCardAsync(dashboardId: Guid, cardId: Guid, ct: CancellationToken): Task
+  +UpdateLayoutAsync(dashboardId: Guid, items: List<CardLayoutItem>, ct: CancellationToken): Task
+}
+
+class DashboardsController {
+  +AddCard(id: Guid, req: AddCardRequest): Task<ActionResult<DashboardCardDto>>
+  +UpdateCard(id: Guid, cardId: Guid, req: UpdateCardRequest): Task<ActionResult<DashboardCardDto>>
+  +DeleteCard(id: Guid, cardId: Guid): Task<IActionResult>
+  +UpdateLayout(id: Guid, req: UpdateLayoutRequest): Task<IActionResult>
+}
+
+DashboardsController --> DashboardGridService : delegates
+DashboardGridService --> DashboardCard : mutates
+DashboardCard --> CardTemplateType : typed by
+GridPointerController ..> DashboardsController : persists via client
+@enduml

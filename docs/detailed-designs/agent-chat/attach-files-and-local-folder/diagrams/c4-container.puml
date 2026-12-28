@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Attach files and local folder
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Attachment chips, folder popover, and workspace toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Full-canvas drag-drop overlay, file picker, and FolderPickerPopover")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Upload hardening, TrustedFolderGuard, and audit logging")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Stores TrustedFolders, MessageAttachments, and security AuditEvents")
+}
+System_Ext(fs, "Local Filesystem", "Workstation folders verified for canonical containment")
+
+Rel(operator, spa, "Attaches files and picks folder in", "HTTPS")
+Rel(spa, ui_lib, "Renders chips and popovers from", "Angular")
+Rel(spa, api, "Uploads files and validates folder path via", "Multipart / JSON HTTPS")
+Rel(api, db, "Reads allowlist and appends audit events in", "EF Core")
+Rel(api, fs, "Canonicalizes and resolves symlinks on", "System.IO")
+@enduml

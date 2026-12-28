@@ -1,0 +1,48 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Browse documents library
+
+enum WorkspaceDocumentType {
+  Proposal
+  Recap
+  ShootGuide
+  Plan
+  Report
+}
+
+class WorkspaceDocument {
+  +Guid Id
+  +string Title
+  +WorkspaceDocumentType DocumentType
+  +string Excerpt
+  +string Domain
+  +string AuthorAgentName
+  +string UpdatedLabel
+  +DateTimeOffset UpdatedAtUtc
+  +DateTimeOffset? LastOpenedAtUtc
+  +MarkOpened(now: DateTimeOffset): void
+}
+
+class DocumentsQueryService {
+  +SearchAsync(query: string?, page: int, pageSize: int, ct: CancellationToken): Task<PagedResult<WorkspaceDocumentDto>>
+  +OpenAsync(id: Guid, ct: CancellationToken): Task<WorkspaceDocumentDto>
+}
+
+class DocumentsController {
+  +Search(query: string?, page: int, pageSize: int): Task<ActionResult<PagedResult<WorkspaceDocumentDto>>>
+  +Open(id: Guid): Task<ActionResult<WorkspaceDocumentDto>>
+}
+
+DocumentsController --> DocumentsQueryService : delegates
+DocumentsQueryService --> WorkspaceDocument : queries / marks opened
+WorkspaceDocument --> WorkspaceDocumentType : typed as
+@enduml

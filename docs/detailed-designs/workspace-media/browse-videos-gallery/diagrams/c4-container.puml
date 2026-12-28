@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse videos gallery
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Status badges, state frames, and bottom-center toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Responsive 2-column 16:9 Videos gallery view")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Videos catalog and playback initiation endpoints")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Stores WorkspaceVideo records")
+}
+
+Rel(operator, spa, "Browses gallery and initiates playback in", "HTTPS")
+Rel(spa, ui_lib, "Uses badges, state frames, and toasts from", "Angular")
+Rel(spa, api, "Calls /api/videos endpoints", "JSON / HTTPS")
+Rel(api, db, "Reads and updates video metadata in", "EF Core")
+@enduml

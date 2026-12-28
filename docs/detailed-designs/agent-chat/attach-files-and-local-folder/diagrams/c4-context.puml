@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Attach files and local folder
+
+Person(operator, "Quinntyne Brown (QB)", "Attaches files and allowlisted local folders to simulated agent chats")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+System_Ext(fs, "Local Filesystem", "Operator workstation directories validated against trusted allowlist")
+
+Rel(operator, tutti, "Drops files and selects working folder in", "HTTPS")
+Rel(tutti, fs, "Canonicalizes paths and verifies symlink containment against", "OS Filesystem API")
+@enduml

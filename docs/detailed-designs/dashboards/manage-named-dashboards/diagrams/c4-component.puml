@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Manage named dashboards
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(page, "DashboardPage", "Angular page", "Renders dashboard tabs, + form, and ... menu")
+  Component(store, "WorkspaceStore", "Angular signal store", "Manages active dashboard and rollback snapshots")
+  Component(client, "DashboardsApiClient", "Angular HTTP client", "Sends create, rename, default, and delete calls")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "DashboardsController", "ASP.NET Core controller", "Exposes /api/dashboards routes and validation")
+  Component(svc, "DashboardManagementService", "Application service", "Executes create, rename, default, and delete use cases")
+  Component(entity, "Dashboard", "Domain aggregate", "Creates starter cards and protects default invariant")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists Dashboard and starter cards")
+}
+
+Rel(page, store, "Dispatches dashboard mutations to")
+Rel(store, client, "Invokes")
+Rel(client, ctrl, "Sends JSON requests to", "HTTPS")
+Rel(ctrl, svc, "Delegates validated commands to")
+Rel(svc, entity, "Constructs and mutates")
+Rel(svc, db, "Commits single transaction to", "EF Core")
+@enduml

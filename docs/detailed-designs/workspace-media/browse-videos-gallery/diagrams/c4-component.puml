@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse videos gallery
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(page, "VideosGalleryPage", "Angular page", "1-col XS / 2-col SM+ 16:9 video cards and play button triggers")
+  Component(client, "MediaApiClient", "Angular HTTP client", "Calls GET /api/videos and POST /api/videos/{id}/play")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "VideosController", "ASP.NET Core controller", "Exposes /api/videos and playback routes")
+  Component(svc, "VideosQueryService", "Application service", "Lists videos and records playback initiation")
+  Component(entity, "WorkspaceVideo", "Domain entity", "Holds Title, Summary, StatusLabel, DurationLabel, Domain, CreatedAtUtc")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists WorkspaceVideos table")
+}
+
+Rel(page, client, "Loads gallery and initiates playback via")
+Rel(client, ctrl, "Calls /api/videos", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates queries and playback actions to")
+Rel(svc, entity, "Loads and updates")
+Rel(svc, db, "Queries and saves video rows in", "EF Core")
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Conduct simulated agent chat
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "TuttiHqMark, avatars, Recents list, chips, and toast notifications")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Centered Chat workspace, composer, and conversation state store")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Conversation endpoints and deterministic SimulatedAgentEngine")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Persists Conversations, ChatMessages, and SpecialistAgents")
+}
+
+Rel(operator, spa, "Selects agents and exchanges messages in", "HTTPS")
+Rel(spa, ui_lib, "Uses brand marks, avatars, and Recents list from", "Angular")
+Rel(spa, api, "Submits turns and queries conversations via", "JSON / HTTPS")
+Rel(api, db, "Reads and writes conversations and messages in", "EF Core")
+@enduml

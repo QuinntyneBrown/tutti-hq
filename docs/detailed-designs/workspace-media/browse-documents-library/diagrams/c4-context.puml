@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse documents library
+
+Person(operator, "Quinntyne Brown (QB)", "Searches and opens proposals, recaps, shoot guides, family plans, and reports")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Filters and opens workspace documents in", "HTTPS")
+@enduml

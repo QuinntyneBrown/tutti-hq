@@ -1,0 +1,71 @@
+@startuml
+title UML sequence behaviour — Add and remove a trusted filesystem folder
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "SettingsPage" as page
+  participant "WorkspaceStore" as store
+  participant "SettingsApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "SettingsController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "WorkspaceSettingsService" as svc
+  participant "AuditLogService" as audit
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  participant "FileSystemPathResolver" as resolver
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> page : Enter C:\projects\client-app and click Add folder (L2-029)
+page -> store : addTrustedFolder(rawPath)
+store -> client : POST /api/settings/trusted-folders
+client -> controller : AddTrustedFolderRequest
+controller -> svc : AddTrustedFolderAsync(rawPath)
+svc -> resolver : ResolveCanonicalPath and reject .., UNC, or OS dirs (L2-033)
+alt Empty, relative, traversal, system dir, or duplicate
+  svc --> controller : ValidationError
+  controller --> client : 400 RFC 7807 ProblemDetails (L2-034)
+  client --> page : Show inline validation error without changing list
+else Valid unique canonical path
+  svc -> db : Insert TrustedFolder
+  svc -> audit : RecordAsync(TrustedFolderAdded, canonicalPath, Success) (L2-039)
+  audit -> db : Append AuditEvent
+  db --> svc : Commit result
+  svc --> controller : TrustedFolderDto
+  controller --> client : 201 Created
+  client --> store : Append folder and sync Chat folder picker presets (L2-029)
+  store -> toast : show(Success, Added trusted folder: C:\projects\client-app)
+end
+
+actor -> page : Click Remove on a trusted folder (L2-029)
+page -> store : removeTrustedFolder(id)
+store -> client : DELETE /api/settings/trusted-folders/{id}
+client -> controller : Delete request
+controller -> svc : RemoveTrustedFolderAsync(id)
+svc -> db : Delete TrustedFolder
+svc -> audit : RecordAsync(TrustedFolderRemoved, path, Success) (L2-039)
+audit -> db : Append AuditEvent
+db --> svc : Commit result
+svc --> controller : Success
+controller --> client : 204 No Content
+client --> store : Remove from Settings and Chat presets (future Chat use gets 403, L2-033)
+store -> toast : show(Success, Removed folder)
+@enduml

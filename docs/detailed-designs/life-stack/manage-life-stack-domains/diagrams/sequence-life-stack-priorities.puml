@@ -1,0 +1,73 @@
+@startuml
+title UML sequence behaviour — Add and toggle a Life Stack domain priority
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "LifeStackDomainPage" as page
+  participant "WorkspaceStore" as store
+  participant "LifeStackApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "LifeStackController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "LifeStackService" as svc
+  participant "LifeDomain" as domain
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> page : Submit new priority in Photography (L2-019)
+page -> page : Validate trimmed length 1..500 (L2-032)
+alt Empty or invalid title
+  page --> actor : Display inline validation error
+else Valid title
+  page -> store : addDomainPriority(photography, title)
+  store -> client : POST /api/life-stack/domains/photography/priorities
+  client -> controller : AddPriorityRequest
+  controller -> svc : AddDomainPriorityAsync(photography, title)
+  svc -> domain : AddPriority(title) prepended at SortOrder 0 (L2-019)
+  svc -> db : Save PriorityItem
+  db --> svc : Commit result
+  svc --> controller : PriorityItemDto
+  controller --> client : 201 Created
+  client --> store : Prepend item and recompute open count (L2-018)
+  store -> toast : show(Success, Added task to Photography)
+  store --> page : Render updated checklist and clear input
+end
+
+actor -> page : Click priority row to toggle completion (L2-019)
+page -> store : Snapshot state and optimistically toggle item
+store -> client : PATCH /api/life-stack/domains/photography/priorities/{itemId}
+client -> controller : Toggle request
+controller -> svc : ToggleDomainPriorityAsync(photography, itemId)
+alt Persistence succeeds
+  svc -> db : Update IsCompleted flag
+  db --> svc : Commit result
+  svc --> controller : PriorityItemDto
+  controller --> client : 200 OK
+  client --> store : Confirm toggled state and open count
+else Server error
+  svc --> controller : Failure
+  controller --> client : 500 ProblemDetails
+  client --> store : Restore pre-toggle snapshot (L2-037)
+  store -> toast : show(Danger, Could not update priority)
+  store --> page : Revert checkbox and open count
+end
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Configure workspace settings
+
+Person(operator, "Quinntyne Brown (QB)", "Configures Paper Light / Night Dark theme and manages trusted local filesystem folders")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+System_Ext(fs, "Local Filesystem", "Workstation directories canonicalized before allowlist admission")
+
+Rel(operator, tutti, "Updates appearance and trusted folder allowlist in", "HTTPS")
+Rel(tutti, fs, "Canonicalizes submitted folder paths against", "OS Filesystem API")
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Operate dashboard widgets
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Card shells, status badges, avatars, and workspace toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA", "8 operational dashboard widget components and navigation triggers")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Operational widget endpoints, SimulatedAgentEngine, and AuditLogService")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Persists meetings, approvals, scheduled jobs, conversations, and audit events")
+}
+
+Rel(operator, spa, "Acts on approvals, jobs, meetings, and prompts in", "HTTPS")
+Rel(spa, ui_lib, "Renders card frames, badges, and toasts from", "Angular")
+Rel(spa, api, "Submits decisions, job runs, and chat launches to", "JSON / HTTPS")
+Rel(api, db, "Persists state and append-only audit logs in", "EF Core")
+@enduml

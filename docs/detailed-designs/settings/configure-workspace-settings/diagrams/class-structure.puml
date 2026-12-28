@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Configure workspace settings
+
+enum WorkspaceTheme {
+  PaperLight
+  NightDark
+}
+
+class WorkspaceSettings {
+  +int Id
+  +WorkspaceTheme Theme
+  +DateTimeOffset UpdatedAtUtc
+  +SetTheme(theme: WorkspaceTheme): void
+}
+
+class TrustedFolder {
+  +Guid Id
+  +string CanonicalPath
+  +DateTimeOffset AddedAtUtc
+}
+
+class WorkspaceSettingsService {
+  +UpdateThemeAsync(theme: WorkspaceTheme, ct: CancellationToken): Task<WorkspaceSettingsDto>
+  +AddTrustedFolderAsync(rawPath: string, ct: CancellationToken): Task<TrustedFolderDto>
+  +RemoveTrustedFolderAsync(id: Guid, ct: CancellationToken): Task
+}
+
+interface IFileSystemPathResolver {
+  +ResolveCanonicalPath(path: string): string
+  +IsSystemOrUncPath(path: string): bool
+}
+
+class AuditLogService {
+  +RecordAsync(actionType: string, targetId: string, outcome: string, ct: CancellationToken): Task
+}
+
+WorkspaceSettings --> WorkspaceTheme : stores
+WorkspaceSettingsService --> WorkspaceSettings : updates
+WorkspaceSettingsService --> TrustedFolder : adds / removes
+WorkspaceSettingsService --> IFileSystemPathResolver : validates path via
+WorkspaceSettingsService ..> AuditLogService : writes audit trail
+@enduml

@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Attach files and local folder
+
+enum AttachmentCategory {
+  Image
+  Code
+  Data
+  Doc
+}
+
+class MessageAttachment {
+  +Guid Id
+  +Guid ChatMessageId
+  +string FileName
+  +string ContentType
+  +long SizeBytes
+  +AttachmentCategory Category
+  +string StorageKey
+}
+
+class TrustedFolder {
+  +Guid Id
+  +string CanonicalPath
+  +DateTimeOffset AddedAtUtc
+}
+
+class AttachmentValidationService {
+  +MaxFileSizeBytes: long
+  +MaxMessageSizeBytes: long
+  +ValidateAndClassify(files: List<UploadFile>): ValidationResult<List<MessageAttachment>>
+}
+
+class TrustedFolderGuard {
+  +VerifyAllowedAsync(requestedPath: string, ct: CancellationToken): Task<FolderAccessResult>
+}
+
+interface IFileSystemPathResolver {
+  +ResolveCanonicalPath(path: string): string
+  +IsSystemOrUncPath(path: string): bool
+}
+
+class FileSystemPathResolver {
+  +ResolveCanonicalPath(path: string): string
+  +IsSystemOrUncPath(path: string): bool
+}
+
+AttachmentValidationService ..> MessageAttachment : produces
+MessageAttachment --> AttachmentCategory : classified as
+TrustedFolderGuard --> IFileSystemPathResolver : resolves paths via
+FileSystemPathResolver ..|> IFileSystemPathResolver : implements
+TrustedFolderGuard ..> TrustedFolder : checks containment against
+@enduml

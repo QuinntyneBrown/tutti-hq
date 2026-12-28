@@ -1,0 +1,40 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Render workspace shell
+
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(brand, "TuttiHqLockupComponent", "Angular component", "Renders TuttiHqMark and TuttiHqWordmark")
+  Component(topbar, "TuttiTopBarComponent", "Angular component", "Sticky 56px bar with theme toggle and QB avatar")
+  Component(rail, "TuttiNavRailComponent", "Angular component", "7 sections, Life Stack tree, and collapsible Recents")
+  Component(toast, "TuttiToastHostComponent", "Angular component", "Stacked bottom-center status and alert toasts")
+  Component(theme, "TuttiThemeService", "Angular service", "Hydrates Paper Light and Night Dark CSS tokens")
+}
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(shell, "WorkspaceShellPage", "Angular page", "Composes header, nav, main landmark, and router outlet")
+  Component(store, "WorkspaceStore", "Angular signal store", "Holds workspace snapshot and optimistic rollback state")
+  Component(client, "WorkspaceApiClient", "Angular HTTP client", "Calls /api/workspace and handles ProblemDetails")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(mw, "GlobalExceptionMiddleware", "ASP.NET Core middleware", "Adds correlation ID and sanitizes RFC 7807 errors")
+  Component(ctrl, "WorkspaceController", "ASP.NET Core controller", "Exposes GET /api/workspace and GET /healthz")
+  Component(boot, "WorkspaceBootstrapService", "Application service", "Assembles seeded operator workspace state")
+  Component(seeder, "MagicPatternsDataSeeder", "Infrastructure service", "Seeds canonical Magic Patterns dataset on empty store")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists workspace tables and audit trail")
+}
+
+Rel(shell, topbar, "Renders")
+Rel(shell, rail, "Renders")
+Rel(shell, toast, "Hosts")
+Rel(topbar, brand, "Displays")
+Rel(topbar, theme, "Toggles theme via")
+Rel(shell, store, "Reads workspace state from")
+Rel(store, client, "Hydrates via")
+Rel(client, mw, "Sends GET /api/workspace", "JSON / HTTPS")
+Rel(mw, ctrl, "Routes request to")
+Rel(ctrl, boot, "Requests snapshot from")
+Rel(boot, seeder, "Ensures initial seed via")
+Rel(boot, db, "Queries workspace aggregates from", "EF Core")
+@enduml

@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Conduct simulated agent chat
+
+enum MessageRole {
+  User
+  Agent
+}
+
+class Conversation {
+  +Guid Id
+  +string Title
+  +string AgentId
+  +string? WorkingFolderPath
+  +DateTimeOffset UpdatedAtUtc
+  +List<ChatMessage> Messages
+  +AppendTurn(userMsg: ChatMessage, agentMsg: ChatMessage): void
+}
+
+class ChatMessage {
+  +Guid Id
+  +Guid ConversationId
+  +MessageRole Role
+  +string? AgentName
+  +string Body
+  +string? WorkingFolderPath
+  +DateTimeOffset TimestampUtc
+  +List<MessageAttachment> Attachments
+}
+
+class SpecialistAgent {
+  +string Id
+  +string Name
+  +string Specialty
+  +string Domain
+}
+
+class SimulatedAgentEngine {
+  +GenerateReply(agent: SpecialistAgent, prompt: string, folderPath: string?, attachments: List<MessageAttachment>): string
+}
+
+class ConversationService {
+  +GetRecentsAsync(page: int, pageSize: int, ct: CancellationToken): Task<PagedResult<ConversationSummaryDto>>
+  +GetConversationAsync(id: Guid, ct: CancellationToken): Task<ConversationDto>
+  +SendMessageAsync(conversationId: Guid?, req: SendMessageRequest, ct: CancellationToken): Task<TurnResultDto>
+}
+
+Conversation "1" *-- "*" ChatMessage : contains
+ChatMessage --> MessageRole : has
+ConversationService --> Conversation : loads / saves
+ConversationService --> SpecialistAgent : resolves
+ConversationService ..> SimulatedAgentEngine : synthesizes reply
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+title UML sequence behaviour — Bootstrap workspace shell and switch theme
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "TuttiThemeService" as theme
+  participant "WorkspaceShellPage" as shell
+  participant "WorkspaceStore" as store
+  participant "WorkspaceApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "GlobalExceptionMiddleware" as mw
+  participant "WorkspaceController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "WorkspaceBootstrapService" as svc
+  participant "MagicPatternsDataSeeder" as seeder
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> shell : Navigate to / (L2-043 direct entry, zero auth)
+shell -> theme : Hydrate cached Paper Light or Night Dark token (L2-002)
+theme --> shell : Document theme applied before first paint
+shell -> store : loadWorkspace()
+store -> client : GET /api/workspace
+client -> mw : HTTPS request without auth token (L2-041)
+mw -> controller : Forward with correlation ID (L2-039)
+controller -> svc : GetSnapshotAsync()
+svc -> seeder : EnsureSeededAsync()
+seeder -> db : Seed canonical Magic Patterns dataset if empty (L2-041)
+db --> seeder : Seed confirmed
+svc -> db : Query dashboards, Life Stack, agents, recents, settings
+alt Store query succeeds
+  db --> svc : Workspace entities
+  svc --> controller : WorkspaceSnapshotDto
+  controller --> mw : 200 OK
+  mw --> client : JSON payload
+  client --> store : Hydrate signals
+  store --> shell : Render top bar (QB), rail, and Daily HQ (L2-004, L2-005)
+  shell --> actor : Interactive workspace rendered within FCP/LCP budgets (L2-035)
+else Backend error or timeout
+  db --> svc : Failure
+  svc --> mw : Unhandled exception
+  mw --> client : 500 RFC 7807 ProblemDetails with correlation ID (L2-034)
+  client --> store : Capture error state
+  store -> toast : show(Danger, failure message) (L2-007)
+  store --> shell : Render TuttiStateFrameComponent error with Retry (L2-037)
+  shell --> actor : Display recoverable error state
+end
+@enduml

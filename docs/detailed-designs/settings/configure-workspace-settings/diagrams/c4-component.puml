@@ -1,0 +1,33 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Configure workspace settings
+
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(theme, "TuttiThemeService", "Angular service", "Applies Paper Light or Night Dark tokens and syncs top bar")
+}
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(page, "SettingsPage", "Angular page", "Appearance toggle and Trusted filesystem folders manager")
+  Component(store, "WorkspaceStore", "Angular signal store", "Syncs trusted folders immediately with Chat folder picker")
+  Component(client, "SettingsApiClient", "Angular HTTP client", "Calls /api/settings/theme and /api/settings/trusted-folders")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "SettingsController", "ASP.NET Core controller", "Exposes theme and trusted-folder routes")
+  Component(svc, "WorkspaceSettingsService", "Application service", "Validates absolute paths, prevents duplicates, and updates theme")
+  Component(resolver, "FileSystemPathResolver", "Infrastructure service", "Canonicalizes path and blocks .., UNC, and OS directories")
+  Component(audit, "AuditLogService", "Application service", "Appends AuditEvent on folder add and remove")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists WorkspaceSettings, TrustedFolders, and AuditEvents")
+}
+
+Rel(page, theme, "Switches workspace theme via")
+Rel(page, store, "Updates trusted folder allowlist in")
+Rel(store, client, "Persists changes via")
+Rel(client, ctrl, "Calls /api/settings", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates validated requests to")
+Rel(svc, resolver, "Canonicalizes and checks folder safety via")
+Rel(svc, audit, "Records folder add/remove audit event in")
+Rel(svc, db, "Persists settings and folders in", "EF Core")
+Rel(audit, db, "Appends AuditEvent to", "EF Core")
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse documents library
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Status badges, state frames, and bottom-center toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Searchable, virtualized Documents library view")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Indexed document search and open endpoints")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Stores WorkspaceDocument records")
+}
+
+Rel(operator, spa, "Filters and opens documents in", "HTTPS")
+Rel(spa, ui_lib, "Uses badges, state frames, and toasts from", "Angular")
+Rel(spa, api, "Queries /api/documents endpoints", "JSON / HTTPS")
+Rel(api, db, "Queries indexed document rows in", "EF Core")
+@enduml

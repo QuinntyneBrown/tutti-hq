@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Operate dashboard widgets
+
+enum ApprovalStatus {
+  Pending
+  Approved
+  Held
+}
+
+enum ScheduledJobStatus {
+  Idle
+  Running
+  Paused
+}
+
+class ApprovalItem {
+  +Guid Id
+  +string AgentId
+  +string Badge
+  +string Title
+  +string Detail
+  +ApprovalStatus Status
+  +Resolve(decision: ApprovalStatus): void
+}
+
+class ScheduledJob {
+  +Guid Id
+  +string Title
+  +string AgentId
+  +string Cadence
+  +ScheduledJobStatus Status
+  +StartRun(): void
+  +TogglePause(): void
+}
+
+class MeetingItem {
+  +Guid Id
+  +string Title
+  +string LeadAgentId
+  +string Participants
+  +string ScheduledTime
+  +bool IsLive
+  +bool BriefPrepared
+  +MarkBriefPrepared(): void
+}
+
+class OperationalWidgetsService {
+  +PrepareBriefAsync(meetingId: Guid, ct: CancellationToken): Task<MeetingItemDto>
+  +DecideApprovalAsync(approvalId: Guid, decision: ApprovalStatus, ct: CancellationToken): Task<ApprovalItemDto>
+  +RunJobAsync(jobId: Guid, ct: CancellationToken): Task<ScheduledJobDto>
+  +ToggleJobPauseAsync(jobId: Guid, ct: CancellationToken): Task<ScheduledJobDto>
+}
+
+class SimulatedAgentEngine {
+  +GenerateJobRunSummary(job: ScheduledJob): string
+}
+
+class AuditLogService {
+  +RecordAsync(actionType: string, targetId: string, outcome: string, ct: CancellationToken): Task
+}
+
+OperationalWidgetsService --> ApprovalItem : resolves
+OperationalWidgetsService --> ScheduledJob : runs / toggles
+OperationalWidgetsService --> MeetingItem : marks brief
+OperationalWidgetsService ..> SimulatedAgentEngine : invokes
+OperationalWidgetsService ..> AuditLogService : writes audit trail
+ApprovalItem --> ApprovalStatus : has
+ScheduledJob --> ScheduledJobStatus : has
+@enduml

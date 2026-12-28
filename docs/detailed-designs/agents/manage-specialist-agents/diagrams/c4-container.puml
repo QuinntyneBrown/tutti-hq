@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Manage specialist agents
+
+Person(operator, "Quinntyne Brown (QB)", "Workspace operator")
+System_Boundary(tutti, "Tutti HQ") {
+  Container(ui_lib, "@tutti/ui Library", "Angular Library", "Filter chips, avatars, TuttiHqMark, status badges, inline forms, and toasts")
+  Container(spa, "Tutti HQ App", "Angular SPA", "Agents directory grid, domain filter bar, and NewAgentFormPanel")
+  Container(api, "TuttiHq.Api", ".NET ASP.NET Core Web API", "Agent directory query and custom specialist creation endpoints")
+  ContainerDb(db, "Tutti HQ Database", "SQLite via EF Core", "Persists seeded and custom SpecialistAgent records")
+}
+
+Rel(operator, spa, "Filters and creates specialist agents in", "HTTPS")
+Rel(spa, ui_lib, "Renders chips, avatars, badges, and forms from", "Angular")
+Rel(spa, api, "Calls /api/agents endpoints", "JSON / HTTPS")
+Rel(api, db, "Reads and writes specialist agents in", "EF Core")
+@enduml

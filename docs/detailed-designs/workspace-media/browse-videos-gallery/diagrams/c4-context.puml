@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse videos gallery
+
+Person(operator, "Quinntyne Brown (QB)", "Reviews narrated walkthroughs, studio reels, meeting clips, and weekly digests")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Browses and plays workspace videos in", "HTTPS")
+@enduml

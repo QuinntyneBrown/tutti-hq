@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Manage Life Stack domains
+
+class LifeDomain {
+  +string Slug
+  +string Name
+  +string Category
+  +string Tagline
+  +string HighlightLabel
+  +string HighlightValue
+  +string NextMilestone
+  +string AgentId
+  +List<string> PromptStarters
+  +List<PriorityItem> Priorities
+  +AddPriority(title: string, dueDate: string?): PriorityItem
+  +CountOpen(): int
+}
+
+class PriorityItem {
+  +Guid Id
+  +string? DomainSlug
+  +string? FamilyMemberSlug
+  +string Title
+  +string? DueDateLabel
+  +bool IsCompleted
+  +int SortOrder
+  +Toggle(): void
+}
+
+class LifeStackService {
+  +GetDomainsAsync(ct: CancellationToken): Task<List<LifeDomainDto>>
+  +AddDomainPriorityAsync(slug: string, title: string, ct: CancellationToken): Task<PriorityItemDto>
+  +ToggleDomainPriorityAsync(slug: string, itemId: Guid, ct: CancellationToken): Task<PriorityItemDto>
+}
+
+class LifeStackController {
+  +GetDomains(): Task<ActionResult<List<LifeDomainDto>>>
+  +AddPriority(slug: string, req: AddPriorityRequest): Task<ActionResult<PriorityItemDto>>
+  +TogglePriority(slug: string, itemId: Guid): Task<ActionResult<PriorityItemDto>>
+}
+
+LifeStackController --> LifeStackService : delegates
+LifeStackService --> LifeDomain : loads / mutates
+LifeDomain "1" *-- "*" PriorityItem : owns
+@enduml

@@ -1,0 +1,78 @@
+@startuml
+title UML sequence behaviour — Create and delete a named dashboard
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "DashboardPage" as page
+  participant "TuttiInlineFormComponent" as form
+  participant "WorkspaceStore" as store
+  participant "DashboardsApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "DashboardsController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "DashboardManagementService" as svc
+  participant "Dashboard" as entity
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> page : Click + and submit dashboard name (L2-009)
+page -> form : Validate trimmed length 1..60 (L2-032)
+alt Invalid name
+  form --> actor : Display inline validation error
+else Valid name
+  form -> store : createDashboard(name)
+  store -> client : POST /api/dashboards
+  client -> controller : CreateDashboardRequest
+  controller -> svc : CreateAsync(name)
+  svc -> entity : CreateWithStarterCards(Ask Tutti Bot, Note, Agents) (L2-009)
+  entity --> svc : New Dashboard aggregate
+  svc -> db : Insert dashboard and 3 starter cards
+  db --> svc : Commit result
+  svc --> controller : DashboardDto
+  controller --> client : 201 Created
+  client --> store : Append dashboard and select active
+  store -> toast : show(Success, Created dashboard) (L2-007)
+  store --> page : Activate Edit mode on new dashboard (L2-009)
+  page --> actor : Render new dashboard in Edit mode
+end
+
+actor -> page : Confirm Delete on active default dashboard (L2-010)
+page -> store : Snapshot state and call deleteDashboard(id)
+store -> client : DELETE /api/dashboards/{id}
+client -> controller : Delete request
+controller -> svc : DeleteAsync(id)
+svc -> db : Count dashboards and load target
+alt Only one dashboard exists
+  svc --> controller : LastDashboardCannotBeDeleted
+  controller --> client : 409 ProblemDetails
+  client --> store : Roll back snapshot (L2-037)
+  store -> toast : show(Danger, At least one dashboard is required)
+else Two or more dashboards exist
+  svc -> db : Delete target and set IsDefault on first remaining (L2-010)
+  db --> svc : Commit result
+  svc --> controller : DeleteDashboardResult
+  controller --> client : 200 OK
+  client --> store : Update dashboards and active default
+  store -> toast : show(Success, Deleted dashboard)
+  store --> page : Render new default dashboard
+end
+@enduml

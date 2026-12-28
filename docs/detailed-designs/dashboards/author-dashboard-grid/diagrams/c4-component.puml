@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Author dashboard grid
+
+Container_Boundary(ui_lib, "@tutti/ui Library") {
+  Component(shell, "TuttiCardShellComponent", "Angular component", "Card frame, drag grip, resize separator, and quiet ... trigger")
+  Component(fab, "TuttiFabMenuComponent", "Angular component", "Circular 56px Signal FAB with 8 card templates")
+}
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(grid, "DashboardGridView", "Angular component", "12-column Live/Edit grid with unnumbered guides")
+  Component(pointer, "GridPointerController", "Angular service", "Snaps drag-reorder and resize at >= 60fps clamped to 3..12")
+  Component(client, "DashboardsApiClient", "Angular HTTP client", "Calls card and layout endpoints")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ctrl, "DashboardsController", "ASP.NET Core controller", "Exposes /cards and /layout endpoints")
+  Component(svc, "DashboardGridService", "Application service", "Validates template, title bounds, and colSpan 3..12")
+  Component(card, "DashboardCard", "Domain entity", "Owns Title, NoteBody, Position, and ColSpan")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists DashboardCard layout atomically")
+}
+
+Rel(grid, shell, "Wraps each widget in")
+Rel(grid, fab, "Displays")
+Rel(grid, pointer, "Delegates pointer drag and resize to")
+Rel(grid, client, "Persists mutations via")
+Rel(client, ctrl, "Calls card and layout endpoints", "JSON / HTTPS")
+Rel(ctrl, svc, "Delegates validated commands to")
+Rel(svc, card, "Creates and updates")
+Rel(svc, db, "Saves unit of work to", "EF Core")
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Operate dashboard widgets
+
+Person(operator, "Quinntyne Brown (QB)", "Resolves approvals, joins simulated meetings, runs scheduled jobs, and reviews telemetry")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center with deterministic simulated agents")
+
+Rel(operator, tutti, "Operates live dashboard widgets in", "HTTPS")
+@enduml

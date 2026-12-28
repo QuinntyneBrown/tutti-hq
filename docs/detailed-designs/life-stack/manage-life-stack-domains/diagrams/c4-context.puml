@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage Life Stack domains
+
+Person(operator, "Quinntyne Brown (QB)", "Manages priorities and specialist prompts across seven Life Stack domains")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Reviews domain overview, updates priorities, and launches Ask Agent prompts in", "HTTPS")
+@enduml

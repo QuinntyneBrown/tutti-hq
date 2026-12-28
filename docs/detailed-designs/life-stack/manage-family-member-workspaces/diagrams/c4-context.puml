@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Manage family member workspaces
+
+Person(operator, "Quinntyne Brown (QB)", "Manages individual priorities and Clara prompts for Vanessa, Olivia, and Makayla Brown")
+System(tutti, "Tutti HQ", "Personal AI operations and Life Stack command center")
+
+Rel(operator, tutti, "Navigates nested Wife and Kids member workspaces in", "HTTPS")
+@enduml

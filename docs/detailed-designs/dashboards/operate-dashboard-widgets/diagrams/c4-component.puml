@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Operate dashboard widgets
+
+Container_Boundary(spa, "Tutti HQ App") {
+  Component(host, "DashboardCardHost", "Angular component", "Mounts AskTuttiBot, Meetings, Approvals, ScheduledWork, Pulse, Agents, Telemetry, Note")
+  Component(ops_client, "OperationsApiClient", "Angular HTTP client", "Calls brief, approval decision, and scheduled job endpoints")
+  Component(chat_client, "ChatApiClient", "Angular HTTP client", "Launches Ask Tutti Bot and Meeting Join conversations")
+}
+
+Container_Boundary(api, "TuttiHq.Api") {
+  Component(ops_ctrl, "OperationsController", "ASP.NET Core controller", "Exposes /api/meetings, /api/approvals, and /api/scheduled-jobs")
+  Component(ops_svc, "OperationalWidgetsService", "Application service", "Executes approval decisions, briefs, and job runs")
+  Component(sim, "SimulatedAgentEngine", "Application service", "Generates deterministic simulated run outputs with zero external LLM calls")
+  Component(audit, "AuditLogService", "Application service", "Writes append-only audit events with correlation ID")
+  ComponentDb(db, "TuttiHqDbContext", "EF Core SQLite", "Persists operational widget entities and audit logs")
+}
+
+Rel(host, ops_client, "Dispatches approval, brief, and job actions via")
+Rel(host, chat_client, "Launches quick chat and meeting join via")
+Rel(ops_client, ops_ctrl, "Calls operational endpoints", "JSON / HTTPS")
+Rel(ops_ctrl, ops_svc, "Delegates commands to")
+Rel(ops_svc, sim, "Executes simulated job run via")
+Rel(ops_svc, audit, "Records high-impact action in")
+Rel(ops_svc, db, "Persists updated widget state to", "EF Core")
+Rel(audit, db, "Appends AuditEvent to", "EF Core")
+@enduml

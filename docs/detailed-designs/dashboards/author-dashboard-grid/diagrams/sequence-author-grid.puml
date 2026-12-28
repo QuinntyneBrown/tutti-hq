@@ -1,0 +1,74 @@
+@startuml
+title UML sequence behaviour — Add template card and drag-resize in Edit mode
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Quinntyne Brown" as actor
+box "Frontend — Tutti HQ App & @tutti/ui" #E0F2FE
+  participant "TuttiFabMenuComponent" as fab
+  participant "DashboardGridView" as grid
+  participant "GridPointerController" as pointer
+  participant "DashboardsApiClient" as client
+  participant "TuttiToastService" as toast
+end box
+box "Backend — TuttiHq.Api" #D1FADF
+  participant "DashboardsController" as controller
+end box
+box "Backend — TuttiHq.Application and Domain" #ECFDF3
+  participant "DashboardGridService" as svc
+  participant "DashboardCard" as card
+end box
+box "Backend — TuttiHq.Infrastructure" #FFF4E5
+  database "TuttiHqDbContext (SQLite)" as db
+end box
+
+actor -> fab : Click Signal + FAB and choose Note template (L2-012)
+fab -> grid : templateSelected(Note)
+grid -> client : POST /api/dashboards/{id}/cards (template=Note)
+client -> controller : AddCardRequest
+controller -> svc : AddCardAsync(dashboardId, Note)
+svc -> card : Create Note card with default colSpan=4 (L2-012)
+card --> svc : New DashboardCard
+svc -> db : Insert DashboardCard
+db --> svc : Commit result
+svc --> controller : DashboardCardDto
+controller --> client : 201 Created
+client --> grid : Append card and close FAB menu
+grid -> toast : show(Success, Added Note) (L2-012)
+grid --> actor : Render appended Note card
+
+actor -> grid : Switch to Edit mode and drag right-edge separator (L2-011, L2-014)
+grid -> pointer : startResize(cardId, startX, gridWidth)
+loop Pointer move inside requestAnimationFrame (>= 60fps, L2-035)
+  pointer --> grid : Snap preview colSpan clamped to [3, 12] with Signal ring
+end
+actor -> grid : Release pointer
+grid -> client : PUT /api/dashboards/{id}/layout
+client -> controller : UpdateLayoutRequest
+controller -> svc : UpdateLayoutAsync(dashboardId, items)
+svc -> card : Validate colSpan in [3, 12] and contiguous positions (L2-014)
+alt Valid layout
+  svc -> db : Update positions and colSpans in one transaction
+  db --> svc : Commit result
+  svc --> controller : Success
+  controller --> client : 204 No Content
+  client --> grid : Confirm persisted layout
+else Server error
+  svc --> controller : Failure
+  controller --> client : 500 ProblemDetails
+  client --> grid : Roll back card layout snapshot (L2-037)
+  grid -> toast : show(Danger, Unable to save dashboard layout)
+end
+@enduml
