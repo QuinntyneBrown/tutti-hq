@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { TuttiBadgeComponent, TuttiIconComponent, TuttiStateFrameComponent, TuttiToastService } from '@tutti/ui';
+import { TuttiBadgeComponent, TuttiIconComponent, TuttiPaginationComponent, TuttiStateFrameComponent, TuttiToastService } from '@tutti/ui';
 import { firstValueFrom } from 'rxjs';
 import { WorkspaceDocument } from '../../core/models';
 import { WorkspaceApi } from '../../core/workspace-api';
@@ -11,7 +11,7 @@ const PAGE_SIZE = 50;
 @Component({
   selector: 'hq-documents-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TuttiBadgeComponent, TuttiIconComponent, TuttiStateFrameComponent],
+  imports: [TuttiBadgeComponent, TuttiIconComponent, TuttiPaginationComponent, TuttiStateFrameComponent],
   template: `
     <div class="stack stack--lg">
       <div class="cluster cluster--between">
@@ -58,11 +58,7 @@ const PAGE_SIZE = 50;
               }
             </div>
             @if (totalPages() > 1) {
-              <nav class="pagination" aria-label="Document pages">
-                <button class="pagination__item" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">Previous</button>
-                <span class="text-caption text-muted mono">Page {{ page() + 1 }} of {{ totalPages() }}</span>
-                <button class="pagination__item" type="button" [disabled]="page() >= totalPages() - 1" (click)="page.set(page() + 1)">Next</button>
-              </nav>
+              <tutti-pagination label="Document pages" [page]="page()" [totalPages]="totalPages()" (pageChange)="page.set($event)" />
             }
           }
         }
@@ -81,7 +77,7 @@ export class DocumentsPage {
   private readonly toast = inject(TuttiToastService);
 
   protected readonly query = signal('');
-  protected readonly page = signal(0);
+  protected readonly page = signal(1);
 
   protected readonly filtered = computed(() => {
     const q = this.query().trim().toLowerCase();
@@ -92,13 +88,13 @@ export class DocumentsPage {
 
   protected readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filtered().length / PAGE_SIZE)));
   protected readonly visible = computed(() => {
-    const start = this.page() * PAGE_SIZE;
+    const start = (this.page() - 1) * PAGE_SIZE;
     return this.filtered().slice(start, start + PAGE_SIZE);
   });
 
   protected onQuery(value: string): void {
     this.query.set(value);
-    this.page.set(0);
+    this.page.set(1);
   }
 
   protected async open(doc: WorkspaceDocument): Promise<void> {
