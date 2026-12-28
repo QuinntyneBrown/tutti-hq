@@ -94,7 +94,7 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [034 — Wife and Kids Shared Family Week and Olivia/Makayla trackers](034-wife-and-kids-shared-week-and-kids-trackers.md) | Slice | J05 | 1.5 d | #033 | Completed |
 | [035 — Photography bespoke shoot pipeline workspace](035-photography-bespoke-workspace.md) | Slice | J15 | 1.5 d | #033 | Completed |
 | [036 — Software Consulting bespoke workspace](036-software-consulting-bespoke-workspace.md) | Slice | J16 | 1 d | #033 | Completed |
-| [037 — Health bespoke workouts and checkups workspace](037-health-bespoke-workspace.md) | Slice | J17 | 1 d | #033 | Open |
+| [037 — Health bespoke workouts and checkups workspace](037-health-bespoke-workspace.md) | Slice | J17 | 1 d | #033 | Completed |
 | [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md) | Slice | J18 | 1 d | #033 | Open |
 | [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md) | Slice | J19 | 1.5 d | #033 | Open |
 | [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md) | Slice | J20 | 1 d | #033 | Open |
