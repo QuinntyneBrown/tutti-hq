@@ -1,6 +1,6 @@
 # 024 — Videos gallery and playback
 
-**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 1 day · **Depends on:** #005
+**Status:** Completed · **Type:** Slice · **Journey:** J13 · **Effort:** 1 day · **Depends on:** #005
 
 **Epic:** [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md)
 
@@ -32,22 +32,22 @@ The operator browses workspace videos in a responsive 2-column 16:9 gallery with
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given the 4 seeded workspace videos exist, when `Videos` opens, then each card renders a 16:9 preview frame, top-left status badge, bottom-right `JetBrains Mono` duration badge, title, summary, domain badge, and creation date with zero text overlap or aspect-ratio distortion (`L2-028` AC1).
-- [ ] Given the play button (`aria-label="Play Tutti HQ — Agent Queue Cutover Walkthrough"`) is activated, then playback initiates and displays toast `"Playing \"Tutti HQ — Agent Queue Cutover Walkthrough\" (04:18)"` (`L2-028` AC2).
-- [ ] Given zero videos exist, then an uncluttered empty state renders with zero broken card skeletons (`L2-028` AC3, `L2-037`).
+- [x] Given the 4 seeded workspace videos exist, when `Videos` opens, then each card renders a 16:9 preview frame, top-left status badge, bottom-right `JetBrains Mono` duration badge, title, summary, domain badge, and creation date with zero text overlap or aspect-ratio distortion (`L2-028` AC1).
+- [x] Given the play button (`aria-label="Play Tutti HQ — Agent Queue Cutover Walkthrough"`) is activated, then playback initiates and displays toast `"Playing \"Tutti HQ — Agent Queue Cutover Walkthrough\" (04:18)"` (`L2-028` AC2).
+- [x] Given zero videos exist, then an uncluttered empty state renders with zero broken card skeletons (`L2-028` AC3, `L2-037`).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J13` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J13` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

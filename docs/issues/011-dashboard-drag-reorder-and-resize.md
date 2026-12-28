@@ -1,6 +1,6 @@
 # 011 — Direct drag-to-reorder and drag-to-resize cards
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 1.5 days · **Depends on:** #010
+**Status:** Completed · **Type:** Slice · **Journey:** J08 · **Effort:** 1.5 days · **Depends on:** #010
 
 **Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
@@ -33,24 +33,24 @@ In Edit mode, the operator directly drags cards via their grip handle to reorder
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given Edit mode on a dashboard with `>= 2` cards, when Card A is dragged onto Card B and dropped, then Card A moves to Card B's position with Signal ring feedback and the new order persists across reload (`L2-014` AC1).
-- [ ] Given Edit mode at `>=992px`, when a card's right-edge resize handle (`role="separator"`, `aria-orientation="vertical"`, `aria-label="Resize <card title>"`) is dragged horizontally, then `colSpan` snaps in integer steps clamped strictly to `[3, 12]` and persists on pointer release (`L2-014` AC2, `L2-038` AC2).
-- [ ] Given a card is in inline title-edit mode, when the operator interacts with the input, then card dragging is disabled so text selection works normally (`L2-014` AC3).
-- [ ] Given a continuous resize drag across columns `3..12`, when frame timings are profiled, then updates maintain `>= 60fps` (`<= 16.7ms` frame time) without layout thrashing (`L2-035` AC3).
-- [ ] Given keyboard focus on the resize separator, when Left/Right Arrow keys are pressed, then `colSpan` adjusts in `[3, 12]` and persists (`L2-038` AC2).
+- [x] Given Edit mode on a dashboard with `>= 2` cards, when Card A is dragged onto Card B and dropped, then Card A moves to Card B's position with Signal ring feedback and the new order persists across reload (`L2-014` AC1).
+- [x] Given Edit mode at `>=992px`, when a card's right-edge resize handle (`role="separator"`, `aria-orientation="vertical"`, `aria-label="Resize <card title>"`) is dragged horizontally, then `colSpan` snaps in integer steps clamped strictly to `[3, 12]` and persists on pointer release (`L2-014` AC2, `L2-038` AC2).
+- [x] Given a card is in inline title-edit mode, when the operator interacts with the input, then card dragging is disabled so text selection works normally (`L2-014` AC3).
+- [x] Given a continuous resize drag across columns `3..12`, when frame timings are profiled, then updates maintain `>= 60fps` (`<= 16.7ms` frame time) without layout thrashing (`L2-035` AC3).
+- [x] Given keyboard focus on the resize separator, when Left/Right Arrow keys are pressed, then `colSpan` adjusts in `[3, 12]` and persists (`L2-038` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J08` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) updated/consumed for card drag/resize handles (single source of truth; zero duplication in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J08` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) updated/consumed for card drag/resize handles (single source of truth; zero duplication in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

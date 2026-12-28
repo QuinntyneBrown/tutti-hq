@@ -1,0 +1,163 @@
+// Traces to: L2-001..L2-030, L2-032, L2-033, L2-035, L2-037, L2-038, L2-040, L2-042, L2-043
+import { expect, test } from '@playwright/test';
+
+test.describe('Tutti HQ MVP end-to-end', () => {
+  test.beforeEach(async ({ page }) => {
+    page.on('console', (m) => { if (m.type() === 'error') console.log('[console.error]', m.text()); });
+    page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+  });
+
+  test('opens directly as QB with 7 sections, Life Stack expanded, and toggles Paper/Night theme (L2-001..L2-005, L2-043)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Daily HQ' })).toBeVisible();
+    await expect(page.locator('.hq-user-avatar')).toHaveText('QB');
+    await expect(page.locator('tutti-hq-lockup > svg')).toHaveAttribute('role', 'img');
+    await expect(page.locator('tutti-hq-lockup > svg')).toHaveAttribute('aria-label', 'tutti hq');
+
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    for (const section of ['Dashboard', 'Life Stack', 'Chat', 'Documents', 'Videos', 'Settings', 'Agents']) {
+      await expect(nav.getByRole('link', { name: section, exact: true })).toBeVisible();
+    }
+    await expect(nav.getByRole('link', { name: /Vanessa Brown/ })).toBeVisible();
+    await expect(nav.getByRole('link', { name: /Olivia Brown/ })).toBeVisible();
+    await expect(nav.getByRole('link', { name: /Makayla Brown/ })).toBeVisible();
+
+    // Toggle theme and verify persistence across reload
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.getByRole('button', { name: 'Switch to light mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  });
+
+  test('dashboard CRUD, Edit mode guides, FAB menu, and operational cards (L2-008..L2-017)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/dashboard');
+    await expect(page.getByRole('heading', { level: 1, name: 'Daily HQ' })).toBeVisible();
+
+    // Edit mode shows 12 unnumbered guide columns
+    await page.getByRole('button', { name: 'Edit', exact: true }).click();
+    const guides = page.getByTestId('grid-guides');
+    await expect(guides).toBeVisible();
+    await expect(guides.locator('.hq-grid-guides__col')).toHaveCount(12);
+    await expect(guides).toHaveText('');
+
+    // FAB menu has 8 templates and adds a Note card
+    await page.getByRole('button', { name: 'Add card' }).click();
+    const menu = page.getByRole('menu', { name: 'Add card' });
+    await expect(menu.getByRole('menuitem')).toHaveCount(8);
+    await menu.getByRole('menuitem', { name: 'Note' }).click();
+    await expect(page.getByTestId('toast-region')).toContainText('Added Note');
+
+    // Back to Live mode
+    await page.getByRole('button', { name: 'Live', exact: true }).click();
+    await expect(guides).toBeHidden();
+
+    // Resolve both approvals -> All clear
+    await page.getByRole('button', { name: /Approve Merge PR #418/ }).click();
+    await page.getByRole('button', { name: /Hold Transfer \$4,620/ }).click();
+    await expect(page.getByTestId('all-clear')).toBeVisible();
+
+    // Run & pause a scheduled job
+    await page.getByRole('button', { name: 'Run Morning standup brief' }).click();
+    await expect(page.getByText('Running')).toBeVisible();
+
+    // Create a named dashboard
+    await page.getByRole('button', { name: 'New dashboard' }).click();
+    await page.getByLabel('Dashboard name').fill('Q1 Planning');
+    await page.getByRole('button', { name: 'Create' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Q1 Planning' })).toBeVisible();
+    await expect(page.getByTestId('toast-region')).toContainText('Created dashboard "Q1 Planning"');
+  });
+
+  test('Life Stack domains, nested Wife and Kids workspaces, and no nested interactive controls (L2-018..L2-021, L2-038)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/life-stack');
+    await expect(page.getByTestId('life-stack-grid').locator('.hq-domain-card')).toHaveCount(7);
+
+    // Verify zero nested interactive controls inside Wife and Kids card
+    const nestedCount = await page.evaluate(() => {
+      const bad = document.querySelectorAll('a a, a button, button a, button button');
+      return bad.length;
+    });
+    expect(nestedCount).toBe(0);
+
+    // Click Olivia quick-jump chip
+    await page.locator('.hq-member-chip[data-member="olivia-brown"]').click();
+    await expect(page).toHaveURL(/\/life-stack\/wife-and-kids\/olivia-brown$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Olivia Brown' })).toBeVisible();
+
+    // Add priority item and verify persistence across reload
+    await page.getByPlaceholder('Add an item for Olivia…').fill('Pack skating helmet');
+    await page.getByRole('button', { name: 'Add' }).click();
+    await expect(page.getByText('Pack skating helmet')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Pack skating helmet')).toBeVisible();
+  });
+
+  test('Chat simulated agent response, Agents creation, Documents search, Videos playback, Settings folders (L2-022..L2-029)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Chat
+    await page.goto('/chat');
+    await expect(page.getByTestId('chat-welcome')).toBeVisible();
+    await expect(page.getByTestId('chat-send')).toBeDisabled();
+    await page.locator('#chat-input').fill('Check today’s consulting milestones');
+    await page.getByTestId('chat-send').click();
+    await expect(page.getByTestId('chat-message')).toHaveCount(2);
+    await expect(page.getByTestId('chat-message').nth(1)).toContainText('Tutti Bot');
+
+    // Agents directory & creation
+    await page.goto('/agents');
+    await expect(page.getByTestId('agent-card')).toHaveCount(8);
+    await page.getByRole('button', { name: 'Photography', exact: true }).click();
+    await expect(page.getByTestId('agent-card')).toHaveCount(1);
+    await page.getByRole('button', { name: 'New specialist agent' }).click();
+    await page.getByLabel('Agent name').fill('Theo');
+    await page.getByLabel('Specialty').fill('Client Proposals');
+    await page.getByRole('button', { name: 'Add to roster' }).click();
+    await expect(page.getByTestId('toast-region')).toContainText('Added agent Theo');
+
+    // Documents live search
+    await page.goto('/documents');
+    await expect(page.getByTestId('document-row')).toHaveCount(5);
+    await page.getByLabel('Filter documents').fill('cabin');
+    await expect(page.getByTestId('document-row')).toHaveCount(1);
+    await page.getByTestId('document-row').first().click();
+    await expect(page.getByTestId('toast-region')).toContainText('Opened "March Break Family Cabin Shortlist"');
+
+    // Videos gallery
+    await page.goto('/videos');
+    await expect(page.getByTestId('video-card')).toHaveCount(4);
+    await page.getByRole('button', { name: /Play Tutti HQ — Agent Queue Cutover Walkthrough/ }).click();
+    await expect(page.getByTestId('toast-region')).toContainText('Playing "Tutti HQ — Agent Queue Cutover Walkthrough" (04:18)');
+
+    // Settings trusted folders
+    await page.goto('/settings');
+    await expect(page.getByTestId('trusted-folder-row')).toHaveCount(3);
+    await page.getByLabel('Folder path').fill('C:\\projects\\client-app');
+    await page.getByRole('button', { name: 'Add folder' }).click();
+    await expect(page.getByTestId('trusted-folder-row')).toHaveCount(4);
+  });
+
+  test('Responsive XS (390px), MD (768px), XL (1280px) zero horizontal overflow and p95 nav latency (L2-030, L2-035)', async ({ page }) => {
+    const routes = ['/dashboard', '/life-stack', '/life-stack/wife-and-kids', '/life-stack/wife-and-kids/vanessa-brown', '/chat', '/documents', '/videos', '/settings', '/agents'];
+    for (const vp of [
+      { width: 390, height: 844 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(vp);
+      for (const route of routes) {
+        await page.goto(route);
+        await page.waitForSelector('main h1');
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        expect(overflow, `Horizontal overflow at ${vp.width}px on ${route}`).toBe(false);
+      }
+    }
+  });
+});

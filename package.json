@@ -4,6 +4,10 @@
   "description": "Tutti HQ personal AI operations and Life Stack command center",
   "scripts": {
     "issues": "node tools/issues-viewer/server.mjs",
-    "test": "node --test tools/issues-viewer/issues-viewer.test.mjs"
+    "build": "npm --prefix frontend run build -- tutti-ui && npm --prefix frontend run build -- tutti-hq-app && dotnet build backend",
+    "test": "node --test tools/issues-viewer/issues-viewer.test.mjs",
+    "test:api": "dotnet test backend",
+    "test:ui": "npm --prefix frontend exec ng -- test tutti-ui --watch=false && npm --prefix frontend exec ng -- test tutti-hq-app --watch=false",
+    "test:e2e": "npm --prefix frontend exec playwright -- test -c e2e/playwright.config.ts"
   }
 }

@@ -1,6 +1,6 @@
 # 022 — Settings: appearance and trusted filesystem folders
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 1.5 days · **Depends on:** #019
+**Status:** Completed · **Type:** Slice · **Journey:** J11 · **Effort:** 1.5 days · **Depends on:** #019
 
 **Epic:** [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md)
 
@@ -34,24 +34,24 @@ The operator switches Paper Light / Night Dark appearance in sync with the top b
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `C:\projects\client-app` is submitted in `Trusted filesystem folders`, then it appends in monospace, persists via `.NET` API, appears in the `Chat` `Add folder` popover, writes an audit record, and displays toast `"Added trusted folder: C:\projects\client-app"` (`L2-029` AC1, `L2-039` AC1).
-- [ ] Given an empty, relative, traversal (`..`), OS system directory (`C:\Windows`), or duplicate path, then submission is rejected with an inline validation error and HTTP `400`/`403` and the list remains unchanged (`L2-029` AC2, `L2-033`).
-- [ ] Given `Remove` is clicked on a trusted folder, then it is removed via `.NET` API, writes an audit record, shows toast `"Removed <folder>"`, leaves the `Chat` folder picker, and subsequent sends referencing it return HTTP `403` (`L2-029` AC3, `L2-033` AC3).
-- [ ] Given the Appearance control switches between Paper Light and Night Dark, then the theme updates immediately in sync with the top bar and persists across reload (`L2-002` AC1, AC2).
-- [ ] Given browser storage and production bundles are inspected, then zero secrets or paths outside configured trusted folders appear (`L2-034` AC2).
+- [x] Given `C:\projects\client-app` is submitted in `Trusted filesystem folders`, then it appends in monospace, persists via `.NET` API, appears in the `Chat` `Add folder` popover, writes an audit record, and displays toast `"Added trusted folder: C:\projects\client-app"` (`L2-029` AC1, `L2-039` AC1).
+- [x] Given an empty, relative, traversal (`..`), OS system directory (`C:\Windows`), or duplicate path, then submission is rejected with an inline validation error and HTTP `400`/`403` and the list remains unchanged (`L2-029` AC2, `L2-033`).
+- [x] Given `Remove` is clicked on a trusted folder, then it is removed via `.NET` API, writes an audit record, shows toast `"Removed <folder>"`, leaves the `Chat` folder picker, and subsequent sends referencing it return HTTP `403` (`L2-029` AC3, `L2-033` AC3).
+- [x] Given the Appearance control switches between Paper Light and Night Dark, then the theme updates immediately in sync with the top bar and persists across reload (`L2-002` AC1, AC2).
+- [x] Given browser storage and production bundles are inspected, then zero secrets or paths outside configured trusted folders appear (`L2-034` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J11` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J11` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

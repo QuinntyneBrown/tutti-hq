@@ -1,6 +1,6 @@
 # 017 — Wife and Kids nested family member workspaces
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days · **Depends on:** #016
+**Status:** Completed · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days · **Depends on:** #016
 
 **Epic:** [015 — Life Stack domains and Wife and Kids family workspaces](015-epic-life-stack-and-family.md)
 
@@ -33,25 +33,25 @@ Expose **Vanessa Brown** (`Wife`), **Olivia Brown** (`Daughter · 10 years old`)
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `Life Stack` and `Wife and Kids` are expanded in the left rail, then `Vanessa Brown` (`Wife`), `Olivia Brown` (`10`), and `Makayla Brown` (`6`) render indented beneath `Wife and Kids` on single non-wrapping lines (`L2-020` AC1).
-- [ ] Given the `Life Stack` overview, when the `"Olivia 10"` quick-jump chip is clicked, then `Life Stack > Wife and Kids > Olivia Brown` opens directly and DOM inspection confirms zero nested interactive controls (`L2-020` AC2, `L2-038` AC3).
-- [ ] Given `Wife and Kids` opens, then 3 member cards render above the summary strip with exact initials (`VB`/`#B84A39`, `OB`/`#3D5A6C`, `MB`/`#1E7A56`), roles/ages, highlights, and live open priority counts (`L2-020` AC3).
-- [ ] Given `"Makayla Brown"` is selected, then breadcrumb shows `Life Stack > Wife and Kids`, header shows `"Makayla Brown"` and `"Daughter · 6 years old"`, and `"Makayla Brown"` is active in the left rail (`L2-021` AC1).
-- [ ] Given a priority is added or toggled inside `"Vanessa Brown"` or `"Olivia Brown"`, when reloading and returning via breadcrumb to `Wife and Kids`, then the priority persists from `.NET` API and the member card's open count updates immediately (`L2-021` AC2, `L2-037` AC1).
-- [ ] Given `"Chat with Clara"` or an `Ask Clara` quick prompt is activated inside a member workspace, then `Chat` opens with `Clara`, submits the member-scoped prompt, and renders a deterministic simulated reply (`L2-021` AC3).
+- [x] Given `Life Stack` and `Wife and Kids` are expanded in the left rail, then `Vanessa Brown` (`Wife`), `Olivia Brown` (`10`), and `Makayla Brown` (`6`) render indented beneath `Wife and Kids` on single non-wrapping lines (`L2-020` AC1).
+- [x] Given the `Life Stack` overview, when the `"Olivia 10"` quick-jump chip is clicked, then `Life Stack > Wife and Kids > Olivia Brown` opens directly and DOM inspection confirms zero nested interactive controls (`L2-020` AC2, `L2-038` AC3).
+- [x] Given `Wife and Kids` opens, then 3 member cards render above the summary strip with exact initials (`VB`/`#B84A39`, `OB`/`#3D5A6C`, `MB`/`#1E7A56`), roles/ages, highlights, and live open priority counts (`L2-020` AC3).
+- [x] Given `"Makayla Brown"` is selected, then breadcrumb shows `Life Stack > Wife and Kids`, header shows `"Makayla Brown"` and `"Daughter · 6 years old"`, and `"Makayla Brown"` is active in the left rail (`L2-021` AC1).
+- [x] Given a priority is added or toggled inside `"Vanessa Brown"` or `"Olivia Brown"`, when reloading and returning via breadcrumb to `Wife and Kids`, then the priority persists from `.NET` API and the member card's open count updates immediately (`L2-021` AC2, `L2-037` AC1).
+- [x] Given `"Chat with Clara"` or an `Ask Clara` quick prompt is activated inside a member workspace, then `Chat` opens with `Clara`, submits the member-scoped prompt, and renders a deterministic simulated reply (`L2-021` AC3).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J05` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J05` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

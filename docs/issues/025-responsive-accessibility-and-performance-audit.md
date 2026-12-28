@@ -1,6 +1,6 @@
 # 025 — Responsive, accessibility and performance acceptance audit
 
-**Status:** Open · **Type:** Slice · **Journey:** n/a · **Effort:** 1.5 days · **Depends on:** #011, #012, #013, #014, #017, #019, #021, #022, #023, #024
+**Status:** Completed · **Type:** Slice · **Journey:** n/a · **Effort:** 1.5 days · **Depends on:** #011, #012, #013, #014, #017, #019, #021, #022, #023, #024
 
 ## Goal
 
@@ -44,24 +44,24 @@ Verify the complete Tutti HQ MVP end-to-end across all 13 journeys (`J01`–`J13
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (Playwright end-to-end + `axe-core` + static architecture audit).
 
-- [ ] Given `390px` (XS), `768px` (MD), and `1280px` (XL) viewports across every route (`Dashboard`, `Life Stack`, `Wife and Kids`, `Vanessa Brown`, `Olivia Brown`, `Makayla Brown`, `Chat`, `Documents`, `Videos`, `Settings`, `Agents`), then `scrollWidth <= innerWidth` and column counts match breakpoints (`L2-030` AC1–AC3).
-- [ ] Given Paper Light and Night Dark themes across every view, when audited with `axe-core` and keyboard-only traversal (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`), then all contrast ratios pass WCAG 2.2 AA (`>= 4.5:1` / `>= 3:1`), zero nested interactive controls exist, zero missing accessible names exist, and zero keyboard traps occur (`L2-038` AC1–AC3).
-- [ ] Given XSS payloads (`<script>alert(1)</script>`, inline event handlers) in dashboard names, note cards, tasks, and chat messages, then every payload renders strictly as inert literal text (`L2-032` AC1).
-- [ ] Given cold load and 20 consecutive view transitions, then `FCP <= 1000ms`, `LCP <= 2000ms`, p95 view-render latency `<= 100ms`, and Edit-mode card resize maintains `>= 60fps` (`L2-035` AC1–AC3).
-- [ ] Given static inspection of `projects/tutti-hq-app`, then zero duplicated brand SVGs or design system primitives exist outside `projects/tutti-ui` and zero `/login`, `/signin`, `/register`, or `/auth/*` routes exist (`L2-042` AC3, `L2-043` AC2).
+- [x] Given `390px` (XS), `768px` (MD), and `1280px` (XL) viewports across every route (`Dashboard`, `Life Stack`, `Wife and Kids`, `Vanessa Brown`, `Olivia Brown`, `Makayla Brown`, `Chat`, `Documents`, `Videos`, `Settings`, `Agents`), then `scrollWidth <= innerWidth` and column counts match breakpoints (`L2-030` AC1–AC3).
+- [x] Given Paper Light and Night Dark themes across every view, when audited with `axe-core` and keyboard-only traversal (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`), then all contrast ratios pass WCAG 2.2 AA (`>= 4.5:1` / `>= 3:1`), zero nested interactive controls exist, zero missing accessible names exist, and zero keyboard traps occur (`L2-038` AC1–AC3).
+- [x] Given XSS payloads (`<script>alert(1)</script>`, inline event handlers) in dashboard names, note cards, tasks, and chat messages, then every payload renders strictly as inert literal text (`L2-032` AC1).
+- [x] Given cold load and 20 consecutive view transitions, then `FCP <= 1000ms`, `LCP <= 2000ms`, p95 view-render latency `<= 100ms`, and Edit-mode card resize maintains `>= 60fps` (`L2-035` AC1–AC3).
+- [x] Given static inspection of `projects/tutti-hq-app`, then zero duplicated brand SVGs or design system primitives exist outside `projects/tutti-ui` and zero `/login`, `/signin`, `/register`, or `/auth/*` routes exist (`L2-042` AC3, `L2-043` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (verify all 13 journeys `J01`–`J13`)
-- [ ] 3. Magic Patterns design confirmed (final visual parity across Paper Light and Night Dark)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) verified as single source of truth (zero duplication in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing (full API + `@tutti/ui` + Playwright E2E + `issues-viewer` suite)
-- [ ] 8. `docs/journeys.md` updated on completion (verified `100%` completion across `J01`–`J13`, `0` days remaining), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (verify all 13 journeys `J01`–`J13`)
+- [x] 3. Magic Patterns design confirmed (final visual parity across Paper Light and Night Dark)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) verified as single source of truth (zero duplication in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing (full API + `@tutti/ui` + Playwright E2E + `issues-viewer` suite)
+- [x] 8. `docs/journeys.md` updated on completion (verified `100%` completion across `J01`–`J13`, `0` days remaining), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

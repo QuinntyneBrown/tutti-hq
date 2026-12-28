@@ -1,6 +1,6 @@
 # 002 — Scaffold .NET solution and Angular workspace with @tutti/ui library
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1.5 days · **Depends on:** None
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 1.5 days · **Depends on:** None
 
 **Epic:** [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md)
 
@@ -30,23 +30,23 @@ Establish a buildable, testable multi-project foundation: a `.NET` ASP.NET Core 
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui` / Angular, Playwright for end-to-end).
 
-- [ ] Given `frontend/angular.json`, when projects are enumerated, then a `library` project (`tutti-ui`) and an `application` project (`tutti-hq-app`) exist (`L2-042` AC1).
-- [ ] Given a clean checkout, when `npm run build` runs, then `@tutti/ui` builds before `tutti-hq-app` with zero errors and `tutti-hq-app` resolves `@tutti/ui` via its library entry point (`L2-042` AC2).
-- [ ] Given the `.NET` API starts, when `GET /healthz` is called without credentials or cookies, then HTTP `200 OK` returns within `<= 200ms` with zero secrets (`L2-041` AC3, `L2-039` AC3).
-- [ ] Given the Angular router and `.NET` API route table, when enumerated, then zero `/login`, `/signin`, `/sign-in`, `/register`, `/signup`, `/forgot-password`, or `/auth/*` routes or auth guards exist (`L2-043` AC2).
+- [x] Given `frontend/angular.json`, when projects are enumerated, then a `library` project (`tutti-ui`) and an `application` project (`tutti-hq-app`) exist (`L2-042` AC1).
+- [x] Given a clean checkout, when `npm run build` runs, then `@tutti/ui` builds before `tutti-hq-app` with zero errors and `tutti-hq-app` resolves `@tutti/ui` via its library entry point (`L2-042` AC2).
+- [x] Given the `.NET` API starts, when `GET /healthz` is called without credentials or cookies, then HTTP `200 OK` returns within `<= 200ms` with zero secrets (`L2-041` AC3, `L2-039` AC3).
+- [x] Given the Angular router and `.NET` API route table, when enumerated, then zero `/login`, `/signin`, `/sign-in`, `/register`, `/signup`, `/forgot-password`, or `/auth/*` routes or auth guards exist (`L2-043` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`projects/tutti-ui`) scaffolded and wired as single source of truth
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing (xUnit, Angular/Vitest, and existing `issues-viewer` test suite)
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`projects/tutti-ui`) scaffolded and wired as single source of truth
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing (xUnit, Angular/Vitest, and existing `issues-viewer` test suite)
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

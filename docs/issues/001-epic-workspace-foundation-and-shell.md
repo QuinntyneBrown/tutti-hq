@@ -1,6 +1,6 @@
 # 001 — Workspace foundation and shell
 
-**Status:** Open · **Type:** Epic · **Journey:** J01 · **Effort:** 10 days (sum of slices) · **Depends on:** None
+**Status:** Completed · **Type:** Epic · **Journey:** J01 · **Effort:** 10 days (sum of slices) · **Depends on:** None
 
 ## Goal
 
@@ -8,7 +8,7 @@ The operator opens Tutti HQ directly as QB into a Paper/Night-themed, WCAG 2.2 A
 
 ## Slices
 
-- [ ] [002 — Scaffold .NET solution and Angular workspace with @tutti/ui library](002-scaffold-dotnet-and-angular-workspaces.md) · J01 · 1.5 d
+- [x] [002 — Scaffold .NET solution and Angular workspace with @tutti/ui library](002-scaffold-dotnet-and-angular-workspaces.md) · J01 · 1.5 d
 - [x] [003 — Workspace API, Magic Patterns seed, ProblemDetails and audit log](003-workspace-api-seed-and-observability.md) · J01 · 2.5 d
 - [x] [004 — @tutti/ui tokens, brand vectors, theme service and core primitives](004-tutti-ui-tokens-brand-and-theme.md) · J01 · 3 d
 - [x] [005 — Workspace shell: top bar, navigation rail, Recents, toasts and state frame](005-workspace-shell-nav-recents-and-toasts.md) · J01 · 3 d

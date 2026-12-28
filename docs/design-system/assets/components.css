@@ -424,7 +424,7 @@ hr, .divider {
 }
 @media (min-width: 62rem) { .hq-grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 
-.hq-span-3, .hq-span-4, .hq-span-5, .hq-span-6, .hq-span-7, .hq-span-8, .hq-span-12 { grid-column: span 1; }
+.hq-span-3, .hq-span-4, .hq-span-5, .hq-span-6, .hq-span-7, .hq-span-8, .hq-span-9, .hq-span-10, .hq-span-11, .hq-span-12 { grid-column: span 1; }
 @media (min-width: 62rem) {
   .hq-span-3 { grid-column: span 3; }
   .hq-span-4 { grid-column: span 4; }
@@ -432,6 +432,9 @@ hr, .divider {
   .hq-span-6 { grid-column: span 6; }
   .hq-span-7 { grid-column: span 7; }
   .hq-span-8 { grid-column: span 8; }
+  .hq-span-9 { grid-column: span 9; }
+  .hq-span-10 { grid-column: span 10; }
+  .hq-span-11 { grid-column: span 11; }
   .hq-span-12 { grid-column: span 12; }
 }
 

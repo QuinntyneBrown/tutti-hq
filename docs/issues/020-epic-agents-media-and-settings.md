@@ -1,6 +1,6 @@
 # 020 — Agents directory, documents, videos and settings
 
-**Status:** Open · **Type:** Epic · **Journey:** J10–J13 · **Effort:** 5.5 days (sum of slices) · **Depends on:** None
+**Status:** Completed · **Type:** Epic · **Journey:** J10–J13 · **Effort:** 5.5 days (sum of slices) · **Depends on:** None
 
 ## Goal
 
@@ -8,10 +8,10 @@ The operator manages the specialist agents roster (filtering and creating custom
 
 ## Slices
 
-- [ ] [021 — Specialist agents directory, filters and custom agent creation](021-specialist-agents-directory-and-creation.md) · J10 · 2 d
-- [ ] [022 — Settings: appearance and trusted filesystem folders](022-workspace-settings-appearance-and-trusted-folders.md) · J11 · 1.5 d
-- [ ] [023 — Documents library with live search](023-documents-library-and-search.md) · J12 · 1 d
-- [ ] [024 — Videos gallery and playback](024-videos-gallery-and-playback.md) · J13 · 1 d
+- [x] [021 — Specialist agents directory, filters and custom agent creation](021-specialist-agents-directory-and-creation.md) · J10 · 2 d
+- [x] [022 — Settings: appearance and trusted filesystem folders](022-workspace-settings-appearance-and-trusted-folders.md) · J11 · 1.5 d
+- [x] [023 — Documents library with live search](023-documents-library-and-search.md) · J12 · 1 d
+- [x] [024 — Videos gallery and playback](024-videos-gallery-and-playback.md) · J13 · 1 d
 
 ## Notes
 

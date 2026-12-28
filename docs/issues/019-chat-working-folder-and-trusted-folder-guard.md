@@ -1,6 +1,6 @@
 # 019 — Chat working folder picker and trusted folder guard
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days · **Depends on:** #018
+**Status:** Completed · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days · **Depends on:** #018
 
 **Epic:** [006 — Simulated agent chat, attachments and working folders](006-epic-simulated-agent-chat.md)
 
@@ -33,25 +33,25 @@ The operator binds an allowlisted local filesystem folder to a `Chat` conversati
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `Add folder` is clicked in the `Chat` composer, then all trusted folders from `Settings` render as selectable presets alongside the custom path input (`Use folder`) (`L2-024` AC1).
-- [ ] Given `C:\projects\tutti-hq` is selected, then the popover closes, the monospace chip with `aria-label="Remove working folder"` displays, and toast `"Working folder set: C:\projects\tutti-hq"` shows (`L2-024` AC2).
-- [ ] Given an empty, relative, or non-allowlisted custom path is submitted, then an inline error displays and the active working folder remains unchanged (`L2-024` AC3).
-- [ ] Given the working folder chip's remove button is activated, then the folder clears and subsequent messages send without a folder binding (`L2-024` AC4).
-- [ ] Given `C:\projects\tutti-hq\..\..\Windows\System32` or a symlink resolving outside trusted roots is submitted, then `.NET` `TrustedFolderGuard` returns HTTP `403 Forbidden` and logs a security audit event (`L2-033` AC1, AC2, `L2-039` AC1).
-- [ ] Given a folder removed from `Settings` trusted folders is referenced by an existing conversation, then folder-scoped sends return HTTP `403 Forbidden`; valid folder-scoped runs reference the folder in the simulated reply and emit structured telemetry (agent ID, folder, duration ms, outcome) (`L2-033` AC3, `L2-039` AC2, `L2-040` AC2).
+- [x] Given `Add folder` is clicked in the `Chat` composer, then all trusted folders from `Settings` render as selectable presets alongside the custom path input (`Use folder`) (`L2-024` AC1).
+- [x] Given `C:\projects\tutti-hq` is selected, then the popover closes, the monospace chip with `aria-label="Remove working folder"` displays, and toast `"Working folder set: C:\projects\tutti-hq"` shows (`L2-024` AC2).
+- [x] Given an empty, relative, or non-allowlisted custom path is submitted, then an inline error displays and the active working folder remains unchanged (`L2-024` AC3).
+- [x] Given the working folder chip's remove button is activated, then the folder clears and subsequent messages send without a folder binding (`L2-024` AC4).
+- [x] Given `C:\projects\tutti-hq\..\..\Windows\System32` or a symlink resolving outside trusted roots is submitted, then `.NET` `TrustedFolderGuard` returns HTTP `403 Forbidden` and logs a security audit event (`L2-033` AC1, AC2, `L2-039` AC1).
+- [x] Given a folder removed from `Settings` trusted folders is referenced by an existing conversation, then folder-scoped sends return HTTP `403 Forbidden`; valid folder-scoped runs reference the folder in the simulated reply and emit structured telemetry (agent ID, folder, duration ms, outcome) (`L2-033` AC3, `L2-039` AC2, `L2-040` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J06` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J06` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

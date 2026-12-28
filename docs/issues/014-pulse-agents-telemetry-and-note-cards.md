@@ -1,6 +1,6 @@
 # 014 — Life Stack pulse, Agents, Telemetry and Note cards
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 1 day · **Depends on:** #010
+**Status:** Completed · **Type:** Slice · **Journey:** J09 · **Effort:** 1 day · **Depends on:** #010
 
 **Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
@@ -32,23 +32,23 @@ Complete the remaining four operational summary and freeform cards so the operat
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `Life Stack pulse` on `Daily HQ`, when `"Wife and Kids"` is clicked, then navigation opens `Life Stack` with `"Wife and Kids"` selected and no individual family member pre-selected (`L2-017` AC2).
-- [ ] Given `Agents` on `Consulting Command`, when any specialist tile is clicked, then navigation opens `Chat` with that specialist pre-selected (`L2-017` AC3).
-- [ ] Given `Telemetry` on `Consulting Command`, when inspected, then `Consulting` (`32.5 hrs`), `Photography` (`3 shoots`), and `Savings rate` (`34.2%`) render in `JetBrains Mono` with tabular numerals (`L2-017` AC4, `L2-002` AC3).
-- [ ] Given a `Note` card body is edited in Edit mode and saved, when reloaded, then the updated title and body persist from the `.NET` API (`L2-013` AC2).
+- [x] Given `Life Stack pulse` on `Daily HQ`, when `"Wife and Kids"` is clicked, then navigation opens `Life Stack` with `"Wife and Kids"` selected and no individual family member pre-selected (`L2-017` AC2).
+- [x] Given `Agents` on `Consulting Command`, when any specialist tile is clicked, then navigation opens `Chat` with that specialist pre-selected (`L2-017` AC3).
+- [x] Given `Telemetry` on `Consulting Command`, when inspected, then `Consulting` (`32.5 hrs`), `Photography` (`3 shoots`), and `Savings rate` (`34.2%`) render in `JetBrains Mono` with tabular numerals (`L2-017` AC4, `L2-002` AC3).
+- [x] Given a `Note` card body is edited in Edit mode and saved, when reloaded, then the updated title and body persist from the `.NET` API (`L2-013` AC2).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J09` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J09` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

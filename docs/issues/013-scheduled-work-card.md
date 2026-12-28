@@ -1,6 +1,6 @@
 # 013 — Scheduled work card: run, pause and resume
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day · **Depends on:** #010
+**Status:** Completed · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day · **Depends on:** #010
 
 **Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
@@ -32,22 +32,22 @@ The operator runs recurring operational jobs (`Morning standup brief`, `Dependen
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given a recurring job in `Scheduled work`, when `Run` is clicked, then the `.NET` backend initiates a deterministic simulated run, displays a Forest `"Running"` status indicator, and shows toast `"Started <title>"` (`L2-017` AC1, `L2-040`).
-- [ ] Given an active job, when `Pause` is clicked, then the job title displays strikethrough styling, the button `aria-label` changes to `"Resume"`, and the paused state persists across reload (`L2-017` AC1).
-- [ ] Given manual run or pause/resume mutations execute, when audited, then structured audit records are written to the `.NET` append-only audit trail (`L2-039` AC1).
+- [x] Given a recurring job in `Scheduled work`, when `Run` is clicked, then the `.NET` backend initiates a deterministic simulated run, displays a Forest `"Running"` status indicator, and shows toast `"Started <title>"` (`L2-017` AC1, `L2-040`).
+- [x] Given an active job, when `Pause` is clicked, then the job title displays strikethrough styling, the button `aria-label` changes to `"Resume"`, and the paused state persists across reload (`L2-017` AC1).
+- [x] Given manual run or pause/resume mutations execute, when audited, then structured audit records are written to the `.NET` append-only audit trail (`L2-039` AC1).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J03` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J03` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

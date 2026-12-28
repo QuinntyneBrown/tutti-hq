@@ -1,6 +1,6 @@
 # 021 — Specialist agents directory, filters and custom agent creation
 
-**Status:** Open · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days · **Depends on:** #007
+**Status:** Completed · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days · **Depends on:** #007
 
 **Epic:** [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md)
 
@@ -34,26 +34,26 @@ The operator browses the 8 seeded specialist agents, filters them live by domain
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `"All"` is selected on `Agents`, then all 8 seeded specialists (`Tutti Bot`, `Atlas`, `Luma`, `Clara`, `Nora`, `Penn`, `Vera`, `Milo`) render with tinted avatar/mark, specialty, status badge (`Active`, `In meeting`, `Ready`), bio, capabilities, domain, and `Chat` button (`L2-025` AC1).
-- [ ] Given the `"Photography"` pill is selected, then only Photography agents (`Luma` + custom Photography agents) display with the active pill highlighted in Signal (`L2-025` AC2).
-- [ ] Given a filter matches zero agents, then a no-results empty state displays with a one-click reset to `"All"` (`L2-025` AC3).
-- [ ] Given `Chat` is clicked on `Clara`, then navigation opens `Chat` with `Clara` selected for a new conversation (`L2-025` AC4).
-- [ ] Given `"Theo"` / `"Client Proposals"` / `"Software Consulting"` is submitted in `New specialist agent`, then `"Theo"` (initials `"TH"`, status `"Ready"`) persists via `.NET` API, appears in `Agents` and `Chat` selector, shows toast `"Added agent Theo (Client Proposals)"`, and produces deterministic simulated replies naming `"Theo"` and `"Client Proposals"` (`L2-026` AC1, `L2-040` AC3).
-- [ ] Given blank or over-limit `name` (`> 40` chars) or `specialty` (`> 60` chars), then inline validation errors identify each invalid field and `.NET` returns HTTP `400` (`L2-026` AC2, `L2-032` AC3).
-- [ ] Given 100 agents exist, when domain filtering runs, then results render within `<= 150ms` (p95) (`L2-036`).
+- [x] Given `"All"` is selected on `Agents`, then all 8 seeded specialists (`Tutti Bot`, `Atlas`, `Luma`, `Clara`, `Nora`, `Penn`, `Vera`, `Milo`) render with tinted avatar/mark, specialty, status badge (`Active`, `In meeting`, `Ready`), bio, capabilities, domain, and `Chat` button (`L2-025` AC1).
+- [x] Given the `"Photography"` pill is selected, then only Photography agents (`Luma` + custom Photography agents) display with the active pill highlighted in Signal (`L2-025` AC2).
+- [x] Given a filter matches zero agents, then a no-results empty state displays with a one-click reset to `"All"` (`L2-025` AC3).
+- [x] Given `Chat` is clicked on `Clara`, then navigation opens `Chat` with `Clara` selected for a new conversation (`L2-025` AC4).
+- [x] Given `"Theo"` / `"Client Proposals"` / `"Software Consulting"` is submitted in `New specialist agent`, then `"Theo"` (initials `"TH"`, status `"Ready"`) persists via `.NET` API, appears in `Agents` and `Chat` selector, shows toast `"Added agent Theo (Client Proposals)"`, and produces deterministic simulated replies naming `"Theo"` and `"Client Proposals"` (`L2-026` AC1, `L2-040` AC3).
+- [x] Given blank or over-limit `name` (`> 40` chars) or `specialty` (`> 60` chars), then inline validation errors identify each invalid field and `.NET` returns HTTP `400` (`L2-026` AC2, `L2-032` AC3).
+- [x] Given 100 agents exist, when domain filtering runs, then results render within `<= 150ms` (p95) (`L2-036`).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J10` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J10` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

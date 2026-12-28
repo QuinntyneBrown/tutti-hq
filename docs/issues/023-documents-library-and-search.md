@@ -1,6 +1,6 @@
 # 023 — Documents library with live search
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 1 day · **Depends on:** #005
+**Status:** Completed · **Type:** Slice · **Journey:** J12 · **Effort:** 1 day · **Depends on:** #005
 
 **Epic:** [020 — Agents directory, documents, videos and settings](020-epic-agents-media-and-settings.md)
 
@@ -32,23 +32,23 @@ The operator browses the bordered workspace documents list, filters documents li
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given the 5 seeded workspace documents, when `"cabin"` is typed into `Filter documents…`, then only `"March Break Family Cabin Shortlist"` (domain `Wife and Kids`, drafted with `Clara`) displays (`L2-027` AC1).
-- [ ] Given a search query matching zero documents, then a no-results empty state renders with a one-click clear-search button (`L2-027` AC2).
-- [ ] Given a document row is clicked or activated via `Enter`/`Space`, then toast `"Opened \"<title>\""` displays while preserving the active search query (`L2-027` AC3).
-- [ ] Given 1,000 seeded documents, when filtering runs, then results render within `<= 150ms` (p95) without blocking input and lists `> 50` items paginate via `@tutti/ui` `Pagination` (`L2-036` AC1).
+- [x] Given the 5 seeded workspace documents, when `"cabin"` is typed into `Filter documents…`, then only `"March Break Family Cabin Shortlist"` (domain `Wife and Kids`, drafted with `Clara`) displays (`L2-027` AC1).
+- [x] Given a search query matching zero documents, then a no-results empty state renders with a one-click clear-search button (`L2-027` AC2).
+- [x] Given a document row is clicked or activated via `Enter`/`Space`, then toast `"Opened \"<title>\""` displays while preserving the active search query (`L2-027` AC3).
+- [x] Given 1,000 seeded documents, when filtering runs, then results render within `<= 150ms` (p95) without blocking input and lists `> 50` items paginate via `@tutti/ui` `Pagination` (`L2-036` AC1).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J12` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J12` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

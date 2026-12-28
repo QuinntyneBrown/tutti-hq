@@ -1,6 +1,6 @@
 # 016 — Life Stack overview, domain detail and interactive priorities
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 2.5 days · **Depends on:** #007
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 2.5 days · **Depends on:** #007
 
 **Epic:** [015 — Life Stack domains and Wife and Kids family workspaces](015-epic-life-stack-and-family.md)
 
@@ -34,25 +34,25 @@ The operator browses all seven Life Stack domains in a responsive grid with live
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given `Life Stack` overview loads, then all 7 domains (`Wife and Kids`, `Photography`, `Software Consulting`, `Health`, `Nutrition`, `Shopping`, `Finance and Saving`) render in exact order with accurate `<N> open` counts (`L2-018` AC1).
-- [ ] Given a domain card trigger receives keyboard focus and `Enter`/`Space`, then that domain's detail view opens (`L2-018` AC3).
-- [ ] Given `"Photography"` detail view, when `"Confirm lighting modifiers for Morales shoot"` is submitted, then it prepends to `Active priorities`, persists via `.NET` API, clears the input, and displays toast `"Added task to Photography"`; blank or `> 500`-char inputs reject with inline error (`L2-019` AC1, AC2, `L2-032` AC3).
-- [ ] Given an incomplete priority row is clicked, then it toggles Forest checked with strikethrough, persists, and immediately decrements the overview's `<N> open` counter by `1` (`L2-018` AC2, `L2-019` AC3).
-- [ ] Given any `Ask <Agent>` prompt button is clicked, then `Chat` opens with the domain's paired agent, submits the prompt, and renders a deterministic simulated reply (`L2-019` AC4).
-- [ ] Given an optimistic priority toggle fails on the server, then UI reverts to last confirmed state and displays a `danger` toast (`L2-037` AC3).
+- [x] Given `Life Stack` overview loads, then all 7 domains (`Wife and Kids`, `Photography`, `Software Consulting`, `Health`, `Nutrition`, `Shopping`, `Finance and Saving`) render in exact order with accurate `<N> open` counts (`L2-018` AC1).
+- [x] Given a domain card trigger receives keyboard focus and `Enter`/`Space`, then that domain's detail view opens (`L2-018` AC3).
+- [x] Given `"Photography"` detail view, when `"Confirm lighting modifiers for Morales shoot"` is submitted, then it prepends to `Active priorities`, persists via `.NET` API, clears the input, and displays toast `"Added task to Photography"`; blank or `> 500`-char inputs reject with inline error (`L2-019` AC1, AC2, `L2-032` AC3).
+- [x] Given an incomplete priority row is clicked, then it toggles Forest checked with strikethrough, persists, and immediately decrements the overview's `<N> open` counter by `1` (`L2-018` AC2, `L2-019` AC3).
+- [x] Given any `Ask <Agent>` prompt button is clicked, then `Chat` opens with the domain's paired agent, submits the prompt, and renders a deterministic simulated reply (`L2-019` AC4).
+- [x] Given an optimistic priority toggle fails on the server, then UI reverts to last confirmed state and displays a `danger` toast (`L2-037` AC3).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J04` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J04` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 
