@@ -25,6 +25,7 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 | 19 | [docs/issues/024-videos-gallery-and-playback.md](024-videos-gallery-and-playback.md) — Videos gallery and playback | J13 | 1 d | #005 |
 | 20 | [docs/issues/025-responsive-accessibility-and-performance-audit.md](025-responsive-accessibility-and-performance-audit.md) — Responsive, accessibility and performance acceptance audit | n/a | 1.5 d | #011, #012, #013, #014, #017, #019, #021, #022, #023, #024 |
 | 21 | [docs/issues/026-remove-dedicated-agent-chat-from-life-stack.md](026-remove-dedicated-agent-chat-from-life-stack.md) — Remove dedicated agent and chat UI from Life Stack | J04–J05 | 1 d | #016, #017 |
+| 22 | [docs/issues/027-vanessa-brown-dueq-ledger-and-family-outings.md](027-vanessa-brown-dueq-ledger-and-family-outings.md) — Implement Vanessa Brown DueQ Ledger and Family Outings | J05 | 2.5 d | #017, #026 |
 
 ## Ordered paths
 
@@ -49,13 +50,14 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 19. docs/issues/024-videos-gallery-and-playback.md
 20. docs/issues/025-responsive-accessibility-and-performance-audit.md
 21. docs/issues/026-remove-dedicated-agent-chat-from-life-stack.md
+22. docs/issues/027-vanessa-brown-dueq-ledger-and-family-outings.md
 
 ## Coverage
 
 - **Journeys covered:** `J01`, `J02`, `J03`, `J04`, `J05`, `J06`, `J07`, `J08`, `J09`, `J10`, `J11`, `J12`, `J13` (`13/13`, 100%).
-- **L2 requirements covered:** `42/42` active requirements in [docs/specs/L2.md](../specs/L2.md) (`L2-001`–`L2-030`, `L2-032`–`L2-043`; `L2-031` removed per strict Magic Patterns MVP scope).
+- **L2 requirements covered:** `44/44` active requirements in [docs/specs/L2.md](../specs/L2.md) (`L2-001`–`L2-030`, `L2-032`–`L2-045`; `L2-031` removed per strict Magic Patterns MVP scope).
 - **Design system coverage:** `40/40` components, `12/12` foundations, and `8/8` patterns in [docs/design-system/](../design-system/index.html) owned by `@tutti/ui` and linked from UI slices.
-- **Total slice effort:** `38.5` developer-days (`37` journey-attributed days in [journeys.md](../journeys.md) + `1.5` cross-cutting acceptance audit days in `#025`).
+- **Total slice effort:** `41` developer-days (`39.5` journey-attributed days in [journeys.md](../journeys.md) + `1.5` cross-cutting acceptance audit days in `#025`).
 - **Dependency graph:** Strictly acyclic; zero epic containers appear as blockers; every slice's prerequisites appear earlier in the ordered paths list.
 
 ## Queue status

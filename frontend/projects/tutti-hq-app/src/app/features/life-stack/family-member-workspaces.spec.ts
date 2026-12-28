@@ -189,7 +189,10 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
   });
 
   // L2-020 AC3
-  it('renders 3 member cards above the summary strip with exact initials, roles, highlights, and open counts', () => {
+  it('renders 3 member cards above the summary strip with exact initials, roles, Vanessa balance, and kid open counts', () => {
+    store.vanessaEntries.set([
+      { id: 'tx-10', kind: 'loan', seq: 10, monthGroup: 'December 2026', dateLabel: 'Dec 26', title: 'Lent', amount: 528, method: 'e-Transfer', settled: false },
+    ]);
     const fixture = TestBed.createComponent(LifeAreaPage);
     fixture.componentRef.setInput('areaId', 'wife-and-kids');
     fixture.detectChanges();
@@ -205,8 +208,8 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     expect(cards[1].querySelector('.hq-member-avatar--olivia')).not.toBeNull();
     expect(cards[2].querySelector('.hq-member-avatar--makayla')).not.toBeNull();
 
-    expect(cards.map((c) => c.querySelector('[data-testid="member-open-count"]')?.textContent?.trim())).toEqual([
-      '2 open',
+    expect(cards[0].querySelector('[data-testid="vanessa-balance"]')?.textContent?.trim()).toBe('$528.00');
+    expect(cards.slice(1).map((c) => c.querySelector('[data-testid="member-open-count"]')?.textContent?.trim())).toEqual([
       '2 open',
       '2 open',
     ]);
@@ -229,23 +232,23 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
   });
 
   // L2-021 AC2, L2-037 AC1
-  it('adds a priority inside Vanessa Brown and updates live open count on Wife and Kids', async () => {
+  it('adds a priority inside Olivia Brown and updates live open count on Wife and Kids', async () => {
     const fixture = TestBed.createComponent(FamilyMemberPage);
-    fixture.componentRef.setInput('memberId', 'vanessa-brown');
+    fixture.componentRef.setInput('memberId', 'olivia-brown');
     fixture.detectChanges();
 
-    const input = fixture.nativeElement.querySelector('#member-task-vanessa-brown') as HTMLInputElement;
-    input.value = 'Pick wine pairing for Jan 14';
+    const input = fixture.nativeElement.querySelector('#member-task-olivia-brown') as HTMLInputElement;
+    input.value = 'Pack library books for Thursday';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
     const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
     form.dispatchEvent(new Event('submit'));
 
-    const req = httpMock.expectOne('/api/family-members/vanessa-brown/tasks');
+    const req = httpMock.expectOne('/api/family-members/olivia-brown/tasks');
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ text: 'Pick wine pairing for Jan 14' });
-    const created: Task = { id: 'task-new', text: 'Pick wine pairing for Jan 14', done: false, due: null };
+    expect(req.request.body).toEqual({ text: 'Pack library books for Thursday' });
+    const created: Task = { id: 'task-new', text: 'Pack library books for Thursday', done: false, due: null };
     req.flush(created);
     await flushMicrotasks();
 
@@ -253,8 +256,8 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
     parentFixture.componentRef.setInput('areaId', 'wife-and-kids');
     parentFixture.detectChanges();
 
-    const vanessaCount = parentFixture.nativeElement.querySelector('[data-member="vanessa-brown"] [data-testid="member-open-count"]');
-    expect(vanessaCount?.textContent?.trim()).toBe('3 open');
+    const oliviaCount = parentFixture.nativeElement.querySelector('[data-member="olivia-brown"] [data-testid="member-open-count"]');
+    expect(oliviaCount?.textContent?.trim()).toBe('3 open');
   });
 
   // L2-021 AC3
@@ -268,8 +271,14 @@ describe('Wife and Kids nested family member workspaces (slice 017)', () => {
       expect(fixture.nativeElement.textContent).not.toContain('Dedicated agent');
       expect(fixture.nativeElement.textContent).not.toContain('Ask Clara');
       expect(fixture.nativeElement.querySelector('.hq-prompt-btn')).toBeNull();
-      expect(fixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
       expect(fixture.nativeElement.querySelector('.hq-split-15')).toBeNull();
+      if (memberId === 'vanessa-brown') {
+        expect(fixture.nativeElement.querySelector('.hq-strip-2')).toBeNull();
+        expect(fixture.nativeElement.querySelector('hq-dueq-ledger')).not.toBeNull();
+        expect(fixture.nativeElement.querySelector('hq-oggio-outings')).not.toBeNull();
+      } else {
+        expect(fixture.nativeElement.querySelector('.hq-strip-2')).not.toBeNull();
+      }
     }
   });
 

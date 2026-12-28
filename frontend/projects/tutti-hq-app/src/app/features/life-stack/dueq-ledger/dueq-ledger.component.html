@@ -1,0 +1,551 @@
+<section aria-label="Due to Q ledger" class="stack">
+  <!-- 1. DueQ Hero Balance Card -->
+  <div class="hq-dueq-hero">
+    <div class="hq-dueq-hero__top">
+      <div>
+        <div class="hq-dueq-balance" data-testid="dueq-balance">{{ formatBalanceCad(currentBalance()) }}</div>
+        <div class="hq-dueq-breakdown" data-testid="dueq-breakdown">
+          +{{ formatCad(decSplitTotal()) }} 50/50 bills · +{{ formatCad(decLoanTotal()) }} lent · −{{ formatCad(decPaidTotal()) }} paid
+        </div>
+      </div>
+
+      <div class="hq-dueq-actions">
+        <button
+          type="button"
+          data-testid="dueq-open-bill"
+          [class.hq-dueq-btn--active]="activeDrawer() === 'add-bill'"
+          class="hq-dueq-btn"
+          [attr.aria-expanded]="activeDrawer() === 'add-bill'"
+          (click)="toggleDrawer('add-bill')"
+        >
+          <tutti-icon name="plus" size="sm" />
+          <span>50/50 bill</span>
+        </button>
+
+        <button
+          type="button"
+          data-testid="dueq-open-loan"
+          [class.hq-dueq-btn--active]="activeDrawer() === 'lend-money'"
+          class="hq-dueq-btn"
+          [attr.aria-expanded]="activeDrawer() === 'lend-money'"
+          (click)="toggleDrawer('lend-money')"
+        >
+          <tutti-icon name="arrow-up-right" size="sm" />
+          <span>Lend</span>
+        </button>
+
+        <button
+          type="button"
+          data-testid="dueq-open-payment"
+          class="hq-dueq-btn hq-dueq-btn--signal"
+          [attr.aria-expanded]="activeDrawer() === 'record-payment'"
+          (click)="toggleDrawer('record-payment')"
+        >
+          <tutti-icon name="arrow-down" size="sm" />
+          <span>Payment</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer 1: Add 50/50 Bill or Lesson -->
+    @if (activeDrawer() === 'add-bill') {
+      <form class="hq-dueq-drawer" data-testid="dueq-bill-form" (submit)="submitBill($event)">
+        <div class="hq-dueq-drawer__head">
+          <span class="hq-dueq-drawer__title">Add 50/50 bill or lesson</span>
+          <button type="button" class="btn btn--ghost btn--icon" aria-label="Close" (click)="activeDrawer.set('none')">
+            <tutti-icon name="x" size="sm" />
+          </button>
+        </div>
+
+        <div class="hq-dueq-presets">
+          @for (rule of rules(); track rule.id) {
+            <button type="button" class="hq-dueq-preset" (click)="applyLessonPreset(rule)">
+              {{ rule.activity }} · ${{ rule.fullAmount }}
+            </button>
+          }
+        </div>
+
+        <div class="hq-dueq-grid-4">
+          <label class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Full amount ($)</span>
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              class="hq-dueq-input hq-dueq-input--mono"
+              [disabled]="billIsFreePromoCycle()"
+              [value]="billIsFreePromoCycle() ? '0.00' : billAmount()"
+              (input)="billAmount.set($any($event.target).value)"
+            />
+          </label>
+
+          <label class="hq-dueq-field hq-dueq-span-2">
+            <span class="hq-dueq-field__label">What was it for?</span>
+            <input
+              type="text"
+              required
+              class="hq-dueq-input"
+              placeholder="e.g. Gymnastics, Groceries"
+              [value]="billTitle()"
+              (input)="billTitle.set($any($event.target).value)"
+            />
+          </label>
+
+          <label class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Billing cycle</span>
+            <select
+              class="hq-dueq-input"
+              [value]="billCycle()"
+              (change)="billCycle.set($any($event.target).value)"
+            >
+              <option value="bi-weekly">Bi-weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Every 3 months</option>
+              <option value="one-time">One-time</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="hq-dueq-drawer__foot">
+          <div class="cluster">
+            <div class="cluster cluster--xs">
+              @for (kidId of ALL_KIDS; track kidId) {
+                <button
+                  type="button"
+                  class="hq-dueq-kid-toggle"
+                  [attr.aria-pressed]="billKids().includes(kidId)"
+                  (click)="toggleKid(kidId)"
+                >
+                  <span [class]="'hq-kid-dot hq-kid-dot--' + kidId" aria-hidden="true"></span>
+                  <span>{{ KID_META[kidId].name }}</span>
+                </button>
+              }
+            </div>
+
+            <label class="hq-dueq-check">
+              <input
+                type="checkbox"
+                [checked]="billHasPromo()"
+                (change)="onBillHasPromoChange($any($event.target).checked)"
+              />
+              <span>3 mo + 1 free</span>
+            </label>
+
+            @if (billHasPromo()) {
+              <label class="hq-dueq-check hq-dueq-check--forest">
+                <input
+                  type="checkbox"
+                  [checked]="billIsFreePromoCycle()"
+                  (change)="billIsFreePromoCycle.set($any($event.target).checked)"
+                />
+                <span>Free month ($0)</span>
+              </label>
+            }
+          </div>
+
+          <div class="cluster">
+            <div class="mono text-caption">
+              <span class="text-muted">Vanessa’s 50%: </span>
+              <strong>+{{ formatCad(previewPartnerShare()) }}</strong>
+            </div>
+            <button type="submit" class="hq-dueq-btn hq-dueq-btn--ink">Save bill</button>
+          </div>
+        </div>
+      </form>
+    }
+
+    <!-- Drawer 2: Lend Money to Vanessa (100%) -->
+    @if (activeDrawer() === 'lend-money') {
+      <form class="hq-dueq-drawer" data-testid="dueq-loan-form" (submit)="submitLoan($event)">
+        <div class="hq-dueq-drawer__head">
+          <span class="hq-dueq-drawer__title">Lend money to Vanessa (100%)</span>
+          <button type="button" class="btn btn--ghost btn--icon" aria-label="Close" (click)="activeDrawer.set('none')">
+            <tutti-icon name="x" size="sm" />
+          </button>
+        </div>
+
+        <div class="hq-dueq-grid-3">
+          <label class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Amount lent ($)</span>
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+              class="hq-dueq-input hq-dueq-input--mono"
+              [value]="loanAmount()"
+              (input)="loanAmount.set($any($event.target).value)"
+            />
+          </label>
+
+          <label class="hq-dueq-field">
+            <span class="hq-dueq-field__label">What for?</span>
+            <input
+              type="text"
+              required
+              class="hq-dueq-input"
+              placeholder="e.g. Lent to Vanessa — Salon"
+              [value]="loanTitle()"
+              (input)="loanTitle.set($any($event.target).value)"
+            />
+          </label>
+
+          <div class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Sent via</span>
+            <div class="hq-dueq-seg" role="group" aria-label="Loan method">
+              @for (m of METHODS; track m) {
+                <button
+                  type="button"
+                  class="hq-dueq-seg__btn"
+                  [attr.aria-pressed]="loanMethod() === m"
+                  (click)="loanMethod.set(m)"
+                >
+                  {{ m }}
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="hq-dueq-drawer__foot">
+          <div class="mono text-caption text-muted">
+            New balance: {{ formatCad(currentBalance()) }} + {{ formatCad(parsedLoanAmount()) }} =
+            <strong class="text-default">{{ formatCad(currentBalance() + parsedLoanAmount()) }}</strong>
+          </div>
+          <button type="submit" class="hq-dueq-btn hq-dueq-btn--ink">Save +{{ formatCad(parsedLoanAmount()) }}</button>
+        </div>
+      </form>
+    }
+
+    <!-- Drawer 3: Record Payment from Vanessa -->
+    @if (activeDrawer() === 'record-payment') {
+      <form class="hq-dueq-drawer" data-testid="dueq-payment-form" (submit)="submitPayment($event)">
+        <div class="hq-dueq-drawer__head">
+          <span class="hq-dueq-drawer__title">Record payment from Vanessa</span>
+          <button type="button" class="btn btn--ghost btn--icon" aria-label="Close" (click)="activeDrawer.set('none')">
+            <tutti-icon name="x" size="sm" />
+          </button>
+        </div>
+
+        <div class="hq-dueq-grid-3">
+          <label class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Amount received ($)</span>
+            <input
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+              class="hq-dueq-input hq-dueq-input--mono"
+              [value]="payAmount()"
+              (input)="payAmount.set($any($event.target).value)"
+            />
+          </label>
+
+          <div class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Method</span>
+            <div class="hq-dueq-seg" role="group" aria-label="Payment method">
+              @for (m of METHODS; track m) {
+                <button
+                  type="button"
+                  class="hq-dueq-seg__btn"
+                  [attr.aria-pressed]="payMethod() === m"
+                  (click)="payMethod.set(m)"
+                >
+                  {{ m }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <label class="hq-dueq-field">
+            <span class="hq-dueq-field__label">Note (optional)</span>
+            <input
+              type="text"
+              class="hq-dueq-input"
+              placeholder="e.g. partial — rest Friday"
+              [value]="payNote()"
+              (input)="payNote.set($any($event.target).value)"
+            />
+          </label>
+        </div>
+
+        @if (isOverpayment()) {
+          <p class="hq-dueq-overpay" data-testid="dueq-overpay">
+            Exceeds {{ formatCad(currentBalance()) }} due — balance will show Q owes Vanessa {{ formatCad(previewNewBalance()) }}.
+          </p>
+        }
+
+        <div class="hq-dueq-drawer__foot">
+          <div class="mono text-caption text-muted">
+            New balance: {{ formatCad(currentBalance()) }} − {{ formatCad(parsedPayAmount()) }} =
+            <strong class="text-default">{{ formatBalanceCad(previewNewBalance()) }}</strong>
+          </div>
+          <button type="submit" class="hq-dueq-btn hq-dueq-btn--forest">Save payment</button>
+        </div>
+      </form>
+    }
+  </div>
+
+  <!-- 2. Ledger List: Filter Tabs + Running Balance / Auto-Debits -->
+  <div class="hq-dueq-card">
+    <div class="hq-dueq-card__head">
+      <div class="hq-dueq-filters" role="group" aria-label="Filter ledger">
+        @for (tab of filterTabs(); track tab.id) {
+          <button
+            type="button"
+            class="hq-dueq-filter"
+            [attr.data-testid]="'dueq-filter-' + tab.id"
+            [attr.aria-pressed]="activeFilter() === tab.id"
+            (click)="setFilter(tab.id)"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (activeFilter() === 'recurring') {
+      <div class="hq-dueq-list">
+        @for (rule of pagedRules(); track rule.id) {
+          <div class="hq-dueq-item">
+            <button
+              type="button"
+              class="hq-dueq-row"
+              [attr.data-testid]="'dueq-rule-' + rule.id"
+              [attr.aria-expanded]="expandedId() === rule.id"
+              (click)="toggleExpand(rule.id)"
+            >
+              <div class="hq-dueq-row__left">
+                <span class="hq-dueq-row__icon" aria-hidden="true">
+                  <tutti-icon name="repeat" size="sm" />
+                </span>
+                <div class="min-w-0">
+                  <div class="hq-dueq-row__title-line">
+                    <span class="hq-dueq-row__title truncate">{{ rule.activity }}</span>
+                    <span class="cluster cluster--xs" aria-hidden="true">
+                      @for (kid of rule.kids; track kid) {
+                        <span [class]="'hq-kid-dot hq-kid-dot--' + kid"></span>
+                      }
+                    </span>
+                  </div>
+                  <div class="hq-dueq-row__sub truncate">{{ ruleSubtitle(rule) }}</div>
+                </div>
+              </div>
+
+              <div class="hq-dueq-row__right">
+                <div>
+                  <div
+                    class="hq-dueq-row__delta"
+                    [class.hq-dueq-row__delta--positive]="rule.promoThreePlusOne?.nextIsFreeMonth"
+                  >
+                    {{ rule.promoThreePlusOne?.nextIsFreeMonth ? '$0.00' : '+' + formatCad(rule.fullAmount / 2) }}
+                  </div>
+                  <div class="hq-dueq-row__bal">of {{ formatCad(rule.fullAmount) }}</div>
+                </div>
+                <span class="hq-dueq-chev" [class.hq-dueq-chev--open]="expandedId() === rule.id" aria-hidden="true">
+                  <tutti-icon name="chevron-right" size="sm" />
+                </span>
+              </div>
+            </button>
+
+            @if (expandedId() === rule.id) {
+              <div class="hq-dueq-detail">
+                <div class="hq-dueq-detail__foot hq-dueq-detail__foot--flush">
+                  <div class="stack stack--xs">
+                    <div class="text-medium">{{ rule.provider }} · {{ ruleKidsLabel(rule) }}</div>
+                    <div class="mono text-muted">
+                      Auto-debits {{ formatCad(rule.fullAmount) }} {{ CYCLE_LABELS[rule.cycle].toLowerCase() }} from Q’s account{{ rule.promoThreePlusOne ? ' · ' + rule.promoThreePlusOne.summary : '' }}
+                    </div>
+                  </div>
+                  <div class="cluster cluster--sm">
+                    <button
+                      type="button"
+                      class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--surface"
+                      [attr.data-testid]="'dueq-toggle-promo-' + rule.id"
+                      (click)="toggleRuleFreeMonth.emit(rule.id)"
+                    >
+                      {{ rule.promoThreePlusOne?.nextIsFreeMonth ? 'End free month' : 'Set next month free' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--ink"
+                      [attr.data-testid]="'dueq-log-' + rule.id"
+                      (click)="logRuleDebit.emit(rule.id)"
+                    >
+                      Log {{ rule.promoThreePlusOne?.nextIsFreeMonth ? '$0 promo' : 'debit' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="hq-dueq-list">
+        @for (row of pagedRows(); track row.entry.id) {
+          <div class="hq-dueq-item">
+            <button
+              type="button"
+              class="hq-dueq-row"
+              [attr.data-testid]="'dueq-row-' + row.entry.id"
+              [attr.aria-expanded]="expandedId() === row.entry.id"
+              (click)="toggleExpand(row.entry.id)"
+            >
+              <div class="hq-dueq-row__left">
+                <span
+                  class="hq-dueq-row__icon"
+                  [class.hq-dueq-row__icon--payment]="row.entry.kind === 'payment'"
+                  [class.hq-dueq-row__icon--loan]="row.entry.kind === 'loan'"
+                  aria-hidden="true"
+                >
+                  @if (row.entry.kind === 'payment') {
+                    <tutti-icon name="arrow-down" size="sm" />
+                  } @else if (row.entry.kind === 'loan') {
+                    <tutti-icon name="arrow-up-right" size="sm" />
+                  } @else {
+                    <tutti-icon name="receipt" size="sm" />
+                  }
+                </span>
+
+                <div class="min-w-0">
+                  <div class="hq-dueq-row__title-line">
+                    <span class="hq-dueq-row__title truncate">{{ row.entry.title }}</span>
+                    @if (row.entry.kind === 'bill' && row.entry.kids?.length) {
+                      <span class="cluster cluster--xs" aria-hidden="true">
+                        @for (kid of row.entry.kids; track kid) {
+                          <span [class]="'hq-kid-dot hq-kid-dot--' + kid"></span>
+                        }
+                      </span>
+                    }
+                  </div>
+                  <div class="hq-dueq-row__sub truncate">{{ entrySubtitle(row.entry) }}</div>
+                </div>
+              </div>
+
+              <div class="hq-dueq-row__right">
+                <div>
+                  <div
+                    class="hq-dueq-row__delta"
+                    [class.hq-dueq-row__delta--positive]="row.entry.kind === 'payment'"
+                  >
+                    {{ formatSignedCad(row.delta) }}
+                  </div>
+                  <div class="hq-dueq-row__bal">bal {{ formatBalanceCad(row.runningBalance) }}</div>
+                </div>
+                <span class="hq-dueq-chev" [class.hq-dueq-chev--open]="expandedId() === row.entry.id" aria-hidden="true">
+                  <tutti-icon name="chevron-right" size="sm" />
+                </span>
+              </div>
+            </button>
+
+            @if (expandedId() === row.entry.id) {
+              <div class="hq-dueq-detail">
+                @if (row.entry.kind === 'bill') {
+                  <div class="hq-dueq-split-bar" aria-hidden="true">
+                    <div class="hq-dueq-split-bar__q"></div>
+                    <div class="hq-dueq-split-bar__v"></div>
+                  </div>
+                  <div class="hq-dueq-split-labels">
+                    <span>Q (50%) — {{ formatCad((row.entry.fullAmount ?? 0) / 2) }}</span>
+                    <span>Vanessa (50%) — {{ formatCad(row.entry.partnerShare ?? 0) }}</span>
+                  </div>
+                  <div class="hq-dueq-detail__foot">
+                    <div class="stack stack--xs text-muted">
+                      @if (row.entry.promoNote) {
+                        <div class="hq-dueq-promo">{{ row.entry.promoNote }}</div>
+                      }
+                      @if (row.entry.note) {
+                        <div>{{ row.entry.note }}</div>
+                      }
+                    </div>
+                    <div class="cluster cluster--sm">
+                      <button
+                        type="button"
+                        class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--surface"
+                        (click)="toggleSettled.emit(row.entry)"
+                      >
+                        <tutti-icon name="check" size="sm" />
+                        <span>{{ row.entry.settled ? 'Mark unsettled' : 'Mark settled' }}</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--danger-ghost"
+                        (click)="removeEntry(row.entry.id)"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                }
+
+                @if (row.entry.kind === 'loan') {
+                  <div class="hq-dueq-split-bar" aria-hidden="true">
+                    <div class="hq-dueq-split-bar__v"></div>
+                  </div>
+                  <div class="hq-dueq-split-labels">
+                    <span>Direct loan</span>
+                    <span>100% — +{{ formatCad(row.entry.amount ?? 0) }}</span>
+                  </div>
+                  <div class="hq-dueq-detail__foot">
+                    <div class="text-muted">
+                      {{ row.entry.note || ('Sent via ' + (row.entry.method || 'e-Transfer') + ' on ' + row.entry.dateLabel) }}
+                    </div>
+                    <div class="cluster cluster--sm">
+                      <button
+                        type="button"
+                        class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--surface"
+                        (click)="toggleSettled.emit(row.entry)"
+                      >
+                        <tutti-icon name="check" size="sm" />
+                        <span>{{ row.entry.settled ? 'Mark unsettled' : 'Mark settled' }}</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--danger-ghost"
+                        (click)="removeEntry(row.entry.id)"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                }
+
+                @if (row.entry.kind === 'payment') {
+                  <div class="hq-dueq-detail__foot hq-dueq-detail__foot--flush">
+                    <div class="text-muted">
+                      {{ row.entry.method || 'e-Transfer' }} received {{ row.entry.dateLabel }}{{ row.entry.note ? ' — ' + row.entry.note : '' }}
+                    </div>
+                    <button
+                      type="button"
+                      class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--danger-ghost"
+                      (click)="removeEntry(row.entry.id)"
+                    >
+                      Delete payment
+                    </button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        } @empty {
+          <div class="hq-dueq-empty">No entries in this filter.</div>
+        }
+      </div>
+    }
+
+    @if (totalItems() > 0) {
+      <div class="hq-dueq-pager">
+        <span class="mono text-caption text-muted" data-testid="dueq-range">
+          {{ startIndex() + 1 }}–{{ endIndex() }} of {{ totalItems() }}
+        </span>
+        <tutti-pagination
+          label="Ledger pagination"
+          [page]="safePage()"
+          [totalPages]="totalPages()"
+          (pageChange)="page.set($event)"
+        />
+      </div>
+    }
+  </div>
+</section>

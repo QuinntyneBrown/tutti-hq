@@ -6,6 +6,7 @@ import {
   TuttiHqMarkComponent,
   TuttiHqStackedComponent,
   TuttiHqWordmarkComponent,
+  TuttiOggioMarkComponent,
   TuttiThemeService,
   TuttiToastService,
   clampColSpan,
@@ -21,6 +22,7 @@ describe('@tutti/ui library', () => {
         TuttiHqLockupComponent,
         TuttiHqStackedComponent,
         TuttiHqAppIconComponent,
+        TuttiOggioMarkComponent,
       ],
     }).compileComponents();
   });
@@ -71,5 +73,14 @@ describe('@tutti/ui library', () => {
     toasts.danger('Error occurred');
     expect(toasts.toasts().some((t) => t.tone === 'danger')).toBe(true);
     toasts.toasts().forEach((t) => toasts.dismiss(t.id));
+  });
+
+  it('renders TuttiOggioMark with ring and dot tones (L2-045)', () => {
+    const fixture = TestBed.createComponent(TuttiOggioMarkComponent);
+    fixture.componentRef.setInput('tone', 'favourite');
+    fixture.detectChanges();
+    const circles = fixture.nativeElement.querySelectorAll('circle');
+    expect(circles.length).toBe(2);
+    expect(circles[0].getAttribute('stroke')).toBe('var(--color-success-icon)');
   });
 });

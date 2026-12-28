@@ -72,7 +72,7 @@ Implementation order (20 slices in user-value and dependency order, 5 epic conta
 | [012 — Ask Tutti Bot, Meetings and Approvals cards](012-ask-tutti-bot-meetings-and-approvals-cards.md) | Slice | J03 | 2 d | #007, #010 | Completed |
 | [013 — Scheduled work card: run, pause and resume](013-scheduled-work-card.md) | Slice | J03 | 1 d | #010 | Completed |
 | [014 — Life Stack pulse, Agents, Telemetry and Note cards](014-pulse-agents-telemetry-and-note-cards.md) | Slice | J09 | 1 d | #010 | Completed |
-| [015 — Life Stack domains and Wife and Kids family workspaces](015-epic-life-stack-and-family.md) | Epic | J04–J05 | 5.5 d | None | Completed |
+| [015 — Life Stack domains and Wife and Kids family workspaces](015-epic-life-stack-and-family.md) | Epic | J04–J05 | 8 d | None | Completed |
 | [016 — Life Stack overview, domain detail and interactive priorities](016-life-stack-overview-and-domain-priorities.md) | Slice | J04 | 2.5 d | #007 | Completed |
 | [017 — Wife and Kids nested family member workspaces](017-wife-and-kids-family-member-workspaces.md) | Slice | J05 | 2 d | #016 | Completed |
 | [018 — Chat file attachments via picker and drag-and-drop](018-chat-file-attachments.md) | Slice | J06 | 2 d | #007 | Completed |
@@ -84,3 +84,4 @@ Implementation order (20 slices in user-value and dependency order, 5 epic conta
 | [024 — Videos gallery and playback](024-videos-gallery-and-playback.md) | Slice | J13 | 1 d | #005 | Completed |
 | [025 — Responsive, accessibility and performance acceptance audit](025-responsive-accessibility-and-performance-audit.md) | Slice | n/a | 1.5 d | #011, #012, #013, #014, #017, #019, #021, #022, #023, #024 | Completed |
 | [026 — Remove dedicated agent and chat UI from Life Stack](026-remove-dedicated-agent-chat-from-life-stack.md) | Slice | J04–J05 | 1 d | #016, #017 | Completed |
+| [027 — Implement Vanessa Brown DueQ Ledger and Family Outings](027-vanessa-brown-dueq-ledger-and-family-outings.md) | Slice | J05 | 2.5 d | #017, #026 | Completed |

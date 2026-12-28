@@ -220,3 +220,46 @@ public sealed class AuditEvent
     public string Outcome { get; set; } = "";
     public string CorrelationId { get; set; } = "";
 }
+
+/// <summary>Vanessa Brown DueQ ledger entry: bill (50/50), loan (100%), or payment (L2-044).</summary>
+public sealed class DueQLedgerEntry
+{
+    public string Id { get; set; } = "";
+    public string Kind { get; set; } = "bill"; // bill | loan | payment
+    public int Seq { get; set; }
+    public string MonthGroup { get; set; } = "December 2026";
+    public string DateLabel { get; set; } = "";
+    public string Title { get; set; } = "";
+    public decimal? FullAmount { get; set; }
+    public decimal? PartnerShare { get; set; }
+    public decimal? Amount { get; set; }
+    public string? Cycle { get; set; } // one-time | bi-weekly | monthly | quarterly
+    public List<string> Kids { get; set; } = [];
+    public string? Method { get; set; } // e-Transfer | Cash | Other
+    public string? PromoNote { get; set; }
+    public bool? Settled { get; set; }
+    public string? Note { get; set; }
+}
+
+/// <summary>Recurring lesson auto-debit rule with optional 3+1 free month promo (L2-044).</summary>
+public sealed class DueQRecurringRule
+{
+    public string Id { get; set; } = "";
+    public string Activity { get; set; } = "";
+    public string Provider { get; set; } = "";
+    public List<string> Kids { get; set; } = [];
+    public string Cycle { get; set; } = "monthly"; // bi-weekly | monthly | quarterly
+    public decimal FullAmount { get; set; }
+    public string NextDebitDate { get; set; } = "";
+    public int? PromoPaidMonthsCompleted { get; set; }
+    public bool? PromoNextIsFreeMonth { get; set; }
+    public string? PromoSummary { get; set; }
+    public int Position { get; set; }
+}
+
+/// <summary>Saved Oggio family outing bookmark for Vanessa Brown workspace (L2-045).</summary>
+public sealed class SavedOuting
+{
+    public string OutingId { get; set; } = "";
+    public DateTime SavedAtUtc { get; set; }
+}

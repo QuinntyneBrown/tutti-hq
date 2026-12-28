@@ -134,6 +134,127 @@ export interface Settings {
   theme: 'light' | 'dark';
   trustedFolders: string[];
 }
+
+export type KidId = 'olivia' | 'makayla';
+export type BillingCycle = 'one-time' | 'bi-weekly' | 'monthly' | 'quarterly';
+export type PaymentMethod = 'e-Transfer' | 'Cash' | 'Other';
+
+export interface DueQPromo {
+  paidMonthsCompleted: number;
+  nextIsFreeMonth: boolean;
+  summary: string;
+}
+
+export interface DueQRecurringRule {
+  id: string;
+  activity: string;
+  provider: string;
+  kids: KidId[];
+  cycle: Exclude<BillingCycle, 'one-time'>;
+  fullAmount: number;
+  nextDebitDate: string;
+  promoThreePlusOne?: DueQPromo | null;
+}
+
+export interface DueQLedgerEntry {
+  id: string;
+  kind: 'bill' | 'loan' | 'payment';
+  seq: number;
+  monthGroup: string;
+  dateLabel: string;
+  title: string;
+  fullAmount?: number | null;
+  partnerShare?: number | null;
+  amount?: number | null;
+  cycle?: BillingCycle | null;
+  kids?: KidId[] | null;
+  method?: PaymentMethod | null;
+  promoNote?: string | null;
+  settled?: boolean | null;
+  note?: string | null;
+}
+
+export interface ComputedLedgerRow {
+  entry: DueQLedgerEntry;
+  delta: number;
+  runningBalance: number;
+}
+
+export interface OggioOuting {
+  id: string;
+  title: string;
+  venue: string;
+  area: string;
+  when: string;
+  driveMinutes: number;
+  priceLabel: string;
+  isFree: boolean;
+  score: string;
+  confidence: string;
+  whyItFits: string;
+  agesLabel: string;
+  listingUrl: string;
+}
+
+export interface OggioForecastDay {
+  id: string;
+  dateLabel: string;
+  lessonContext: string;
+  outing?: OggioOuting | null;
+  quietNote?: string | null;
+}
+
+export interface VanessaWorkspace {
+  balance: number;
+  entries: DueQLedgerEntry[];
+  rules: DueQRecurringRule[];
+  todayOutings: OggioOuting[];
+  weekForecast: OggioForecastDay[];
+  browseOutings: OggioOuting[];
+  savedOutingIds: string[];
+}
+
+export const KID_META: Record<KidId, { name: string; age: number; tint: string }> = {
+  olivia: { name: 'Olivia', age: 10, tint: '#3D5A6C' },
+  makayla: { name: 'Makayla', age: 6, tint: '#1E7A56' },
+};
+
+export const CYCLE_LABELS: Record<BillingCycle, string> = {
+  'one-time': 'One-time',
+  'bi-weekly': 'Bi-weekly',
+  monthly: 'Monthly',
+  quarterly: 'Every 3 mos',
+};
+
+export function computeRunningLedger(entries: DueQLedgerEntry[]): ComputedLedgerRow[] {
+  const sorted = [...entries].sort((a, b) => a.seq - b.seq);
+  let balance = 0;
+  const computed = sorted.map((entry) => {
+    const delta =
+      entry.kind === 'bill'
+        ? (entry.partnerShare ?? 0)
+        : entry.kind === 'loan'
+          ? (entry.amount ?? 0)
+          : -Math.abs(entry.amount ?? 0);
+    balance = Math.round((balance + delta) * 100) / 100;
+    return { entry, delta, runningBalance: balance };
+  });
+  return computed.reverse();
+}
+
+export function formatCad(amount: number): string {
+  return `$${Math.abs(amount).toFixed(2)}`;
+}
+
+export function formatBalanceCad(amount: number): string {
+  return amount < 0 ? `−${formatCad(amount)}` : formatCad(amount);
+}
+
+export function formatSignedCad(delta: number): string {
+  if (delta === 0) return '$0.00';
+  return delta > 0 ? `+${formatCad(delta)}` : `−${formatCad(delta)}`;
+}
+
 export interface WorkspaceSnapshot {
   operator: { name: string; initials: string };
   settings: Settings;
@@ -150,6 +271,7 @@ export interface WorkspaceSnapshot {
   conversationTotal: number;
   documents: WorkspaceDocument[];
   videos: Video[];
+  vanessa?: VanessaWorkspace;
 }
 export interface Page<T> {
   items: T[];

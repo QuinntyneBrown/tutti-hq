@@ -24,6 +24,9 @@ public sealed class TuttiHqDbContext(DbContextOptions<TuttiHqDbContext> options)
     public DbSet<Document> Documents => Set<Document>();
     public DbSet<Video> Videos => Set<Video>();
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+    public DbSet<DueQLedgerEntry> DueQEntries => Set<DueQLedgerEntry>();
+    public DbSet<DueQRecurringRule> DueQRules => Set<DueQRecurringRule>();
+    public DbSet<SavedOuting> SavedOutings => Set<SavedOuting>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -83,6 +86,18 @@ public sealed class TuttiHqDbContext(DbContextOptions<TuttiHqDbContext> options)
             e.HasKey(x => x.Id);
             e.Property(x => x.Id).ValueGeneratedOnAdd();
         });
+
+        modelBuilder.Entity<DueQLedgerEntry>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.Seq);
+        });
+        modelBuilder.Entity<DueQRecurringRule>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.Position);
+        });
+        modelBuilder.Entity<SavedOuting>().HasKey(x => x.OutingId);
     }
 
     public override int SaveChanges(bool acceptAllChangesOnSuccess)

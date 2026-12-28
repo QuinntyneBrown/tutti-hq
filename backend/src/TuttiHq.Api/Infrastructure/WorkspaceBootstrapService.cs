@@ -23,6 +23,7 @@ public sealed class WorkspaceBootstrapService(
         var db = scope.ServiceProvider.GetRequiredService<TuttiHqDbContext>();
         await db.Database.EnsureCreatedAsync(cancellationToken);
         var seeded = await MagicPatternsDataSeeder.SeedAsync(db, timeProvider.GetUtcNow().UtcDateTime, cancellationToken);
+        await VanessaCatalog.EnsureSchemaAndSeedAsync(db, cancellationToken);
         logger.LogInformation("Workspace store ready (seeded: {Seeded})", seeded);
     }
 

@@ -5,18 +5,27 @@ import { Observable, firstValueFrom } from 'rxjs';
 import {
   Agent,
   Approval,
+  BillingCycle,
   Card,
   CardKind,
   Conversation,
   Dashboard,
+  DueQLedgerEntry,
+  DueQRecurringRule,
   FamilyMember,
   FileRef,
+  KidId,
   LifeArea,
   Meeting,
+  OggioForecastDay,
+  OggioOuting,
+  PaymentMethod,
   ScheduledJob,
   Task,
   Video,
   WorkspaceDocument,
+  computeRunningLedger,
+  formatCad,
 } from './models';
 import { WorkspaceApi, problemMessage } from './workspace-api';
 
@@ -55,6 +64,12 @@ export class WorkspaceStore {
   readonly conversationTotal = signal(0);
   readonly documents = signal<WorkspaceDocument[]>([]);
   readonly videos = signal<Video[]>([]);
+  readonly vanessaEntries = signal<DueQLedgerEntry[]>([]);
+  readonly vanessaRules = signal<DueQRecurringRule[]>([]);
+  readonly vanessaTodayOutings = signal<OggioOuting[]>([]);
+  readonly vanessaWeekForecast = signal<OggioForecastDay[]>([]);
+  readonly vanessaBrowseOutings = signal<OggioOuting[]>([]);
+  readonly vanessaSavedOutingIds = signal<string[]>([]);
 
   readonly selectedAgentId = signal('tutti-bot');
   readonly activeConversationId = signal<string | null>(null);
@@ -65,6 +80,11 @@ export class WorkspaceStore {
   );
   readonly activeConversation = computed(() => this.conversations().find((c) => c.id === this.activeConversationId()) ?? null);
   readonly hasMoreRecents = computed(() => this.conversations().length < this.conversationTotal());
+  readonly vanessaRunningLedger = computed(() => computeRunningLedger(this.vanessaEntries()));
+  readonly vanessaDueToQBalance = computed(() => {
+    const rows = this.vanessaRunningLedger();
+    return rows.length > 0 ? rows[0].runningBalance : 0;
+  });
 
   agent(id: string | null | undefined): Agent | undefined {
     return this.agents().find((a) => a.id === id);
@@ -91,6 +111,14 @@ export class WorkspaceStore {
       this.conversationTotal.set(s.conversationTotal);
       this.documents.set(s.documents);
       this.videos.set(s.videos);
+      if (s.vanessa) {
+        this.vanessaEntries.set(s.vanessa.entries);
+        this.vanessaRules.set(s.vanessa.rules);
+        this.vanessaTodayOutings.set(s.vanessa.todayOutings);
+        this.vanessaWeekForecast.set(s.vanessa.weekForecast);
+        this.vanessaBrowseOutings.set(s.vanessa.browseOutings);
+        this.vanessaSavedOutingIds.set(s.vanessa.savedOutingIds);
+      }
       if (s.settings.theme !== this.theme.theme()) this.theme.set(s.settings.theme);
       this.status.set('ready');
     } catch (err) {
@@ -477,6 +505,131 @@ export class WorkspaceStore {
     if (res) {
       this.trustedFolders.set(res.trustedFolders);
       this.toast.show(`Removed ${path}`);
+    }
+  }
+
+  // ---------------------------------------------------------------- Vanessa DueQ & Oggio
+  async addDueQBill(bill: {
+    title: string;
+    fullAmount: number;
+    dateLabel: string;
+    cycle: BillingCycle;
+    kids: KidId[];
+    promoNote?: string;
+    note?: string;
+  }): Promise<boolean> {
+    try {
+      const created = await firstValueFrom(this.api.addDueQBill(bill));
+      this.vanessaEntries.update((list) => [...list, created]);
+      const share = created.partnerShare ?? 0;
+      this.toast.show(
+        share === 0
+          ? `Logged $0.00 free promo cycle for ${created.title}`
+          : `Added ${created.title} (+${formatCad(share)} due to Q)`,
+      );
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not add bill', problemMessage(err));
+      return false;
+    }
+  }
+
+  async addDueQLoan(loan: {
+    title: string;
+    amount: number;
+    dateLabel: string;
+    method: PaymentMethod;
+    note?: string;
+  }): Promise<boolean> {
+    try {
+      const created = await firstValueFrom(this.api.addDueQLoan(loan));
+      this.vanessaEntries.update((list) => [...list, created]);
+      this.toast.show(`Added +${formatCad(created.amount ?? loan.amount)} lent to Vanessa`);
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not add loan', problemMessage(err));
+      return false;
+    }
+  }
+
+  async recordDueQPayment(payment: {
+    amount: number;
+    dateLabel: string;
+    method: PaymentMethod;
+    note?: string;
+  }): Promise<boolean> {
+    try {
+      const created = await firstValueFrom(this.api.recordDueQPayment(payment));
+      this.vanessaEntries.update((list) => [...list, created]);
+      this.toast.show(`Recorded ${formatCad(created.amount ?? payment.amount)} payment from Vanessa`);
+      return true;
+    } catch (err) {
+      this.toast.danger('Could not record payment', problemMessage(err));
+      return false;
+    }
+  }
+
+  async toggleDueQSettled(entry: DueQLedgerEntry): Promise<void> {
+    if (entry.kind === 'payment') return;
+    const prev = this.vanessaEntries();
+    const nextSettled = !entry.settled;
+    await this.optimistic(
+      () => this.vanessaEntries.set(prev.map((e) => (e.id === entry.id ? { ...e, settled: nextSettled } : e))),
+      () => this.vanessaEntries.set(prev),
+      this.api.setDueQSettled(entry.id, nextSettled),
+      'Could not update entry',
+    );
+  }
+
+  async deleteDueQEntry(entryId: string): Promise<void> {
+    const prev = this.vanessaEntries();
+    const ok = await this.optimistic(
+      () => this.vanessaEntries.set(prev.filter((e) => e.id !== entryId)),
+      () => this.vanessaEntries.set(prev),
+      this.api.deleteDueQEntry(entryId),
+      'Could not remove entry',
+    );
+    if (ok !== undefined) this.toast.show('Removed entry from ledger');
+  }
+
+  async logDueQRuleDebit(ruleId: string): Promise<void> {
+    try {
+      const created = await firstValueFrom(this.api.logDueQRuleDebit(ruleId));
+      this.vanessaEntries.update((list) => [...list, created]);
+      const share = created.partnerShare ?? 0;
+      this.toast.show(
+        share === 0
+          ? `Logged $0.00 free promo cycle for ${created.title}`
+          : `Added ${created.title} (+${formatCad(share)} due to Q)`,
+      );
+    } catch (err) {
+      this.toast.danger('Could not log auto-debit', problemMessage(err));
+    }
+  }
+
+  async toggleDueQRuleFreeMonth(ruleId: string): Promise<void> {
+    try {
+      const updated = await firstValueFrom(this.api.toggleDueQRuleFreeMonth(ruleId));
+      this.vanessaRules.update((list) => list.map((r) => (r.id === updated.id ? updated : r)));
+      this.toast.show('Updated 3+1 promo rule');
+    } catch (err) {
+      this.toast.danger('Could not update promo rule', problemMessage(err));
+    }
+  }
+
+  async toggleSaveOuting(outing: OggioOuting): Promise<void> {
+    const prev = this.vanessaSavedOutingIds();
+    const exists = prev.includes(outing.id);
+    const next = exists ? prev.filter((id) => id !== outing.id) : [...prev, outing.id];
+    const res = await this.optimistic(
+      () => this.vanessaSavedOutingIds.set(next),
+      () => this.vanessaSavedOutingIds.set(prev),
+      this.api.setSavedOuting(outing.id, !exists),
+      exists ? `Could not unsave "${outing.title}"` : `Could not save "${outing.title}"`,
+    );
+    if (res) {
+      this.vanessaSavedOutingIds.set(res.savedOutingIds);
+      this.toast.show(exists ? `Unsaved "${outing.title}"` : `Saved "${outing.title}"`);
     }
   }
 }

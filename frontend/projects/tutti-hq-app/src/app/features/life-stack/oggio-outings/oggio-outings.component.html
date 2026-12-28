@@ -1,0 +1,162 @@
+<section aria-labelledby="outings-heading" class="hq-dueq-card">
+  <div class="hq-dueq-card__head">
+    <h2 id="outings-heading" class="hq-card__title">Family outings</h2>
+
+    <div class="hq-oggio-tabs" role="tablist" aria-label="Outings view" (keydown)="onTabKeydown($event)">
+      @for (tab of TABS; track tab.id) {
+        <button
+          type="button"
+          role="tab"
+          class="hq-oggio-tab"
+          [attr.data-testid]="'oggio-tab-' + tab.id"
+          [attr.aria-selected]="activeTab() === tab.id"
+          [attr.tabindex]="activeTab() === tab.id ? 0 : -1"
+          (click)="selectTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (activeTab() === 'browse') {
+    <div class="hq-oggio-searchbar">
+      <div class="hq-oggio-searchwrap">
+        <span class="hq-oggio-searchwrap__icon" aria-hidden="true">
+          <tutti-icon name="search" size="sm" />
+        </span>
+        <input
+          type="search"
+          class="hq-oggio-searchinput"
+          data-testid="oggio-search"
+          placeholder="Search outings or venues…"
+          aria-label="Search family outings"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
+      </div>
+      <button
+        type="button"
+        class="hq-dueq-btn hq-dueq-btn--sm"
+        data-testid="oggio-free-only"
+        [class.hq-dueq-btn--active]="onlyFree()"
+        [attr.aria-pressed]="onlyFree()"
+        (click)="onlyFree.set(!onlyFree())"
+      >
+        Free only
+      </button>
+    </div>
+  }
+
+  <div class="hq-dueq-list" role="tabpanel">
+    @if (activeTab() === 'today') {
+      @for (outing of todayOutings(); track outing.id) {
+        <ng-container *ngTemplateOutlet="outingRow; context: { $implicit: outing, prefix: null }" />
+      }
+    }
+
+    @if (activeTab() === 'ahead') {
+      @for (day of weekForecast(); track day.id) {
+        @if (day.outing; as outing) {
+          <ng-container *ngTemplateOutlet="outingRow; context: { $implicit: outing, prefix: day.dateLabel }" />
+        } @else {
+          <div class="hq-dueq-item hq-oggio-quiet">
+            <div class="cluster cluster--sm min-w-0">
+              <span class="hq-oggio-prefix">{{ day.dateLabel }}</span>
+              <span>{{ day.quietNote }}</span>
+            </div>
+            <span class="mono">{{ day.lessonContext }}</span>
+          </div>
+        }
+      }
+    }
+
+    @if (activeTab() === 'browse') {
+      @for (outing of filteredOutings(); track outing.id) {
+        <ng-container *ngTemplateOutlet="outingRow; context: { $implicit: outing, prefix: null }" />
+      } @empty {
+        <div class="hq-dueq-empty">No matching outings.</div>
+      }
+    }
+  </div>
+</section>
+
+<ng-template #outingRow let-outing let-prefix="prefix">
+  <div class="hq-dueq-item">
+    <button
+      type="button"
+      class="hq-dueq-row"
+      [attr.data-testid]="'oggio-row-' + outing.id"
+      [attr.aria-expanded]="expandedOutingId() === outing.id"
+      (click)="toggleExpand(outing.id)"
+    >
+      <div class="min-w-0 hq-oggio-main">
+        <div class="hq-dueq-row__title-line">
+          @if (prefix) {
+            <span class="hq-oggio-prefix">{{ prefix }}</span>
+          }
+          <span class="hq-dueq-row__title truncate">{{ outing.title }}</span>
+          @if (isSaved(outing.id)) {
+            <span class="hq-oggio-saved-icon" aria-hidden="true">
+              <tutti-icon name="bookmark-filled" size="sm" />
+            </span>
+          }
+        </div>
+        <div class="hq-dueq-row__sub truncate" [class.hq-oggio-sub--indented]="!!prefix">
+          {{ outing.when }} · {{ outing.driveMinutes }} min ·
+          <span [class.hq-oggio-free]="outing.isFree">{{ outing.priceLabel }}</span>
+        </div>
+      </div>
+
+      <div class="hq-dueq-row__right">
+        <span class="hq-oggio-score">
+          <tutti-oggio-mark [size]="12" [tone]="scoreTone(outing.score)" />
+          <span>{{ outing.score }}</span>
+        </span>
+        <span class="hq-dueq-chev" [class.hq-dueq-chev--open]="expandedOutingId() === outing.id" aria-hidden="true">
+          <tutti-icon name="chevron-right" size="sm" />
+        </span>
+      </div>
+    </button>
+
+    @if (expandedOutingId() === outing.id) {
+      <div class="hq-dueq-detail">
+        <div class="hq-oggio-detail-row">
+          <div class="min-w-0">
+            <div class="text-medium">
+              {{ outing.venue }} · {{ outing.area }} ({{ outing.agesLabel }} · {{ outing.confidence }})
+            </div>
+            <div class="hq-oggio-why">
+              <tutti-oggio-mark class="hq-oggio-why__mark" [size]="12" tone="brand" />
+              <span>{{ outing.whyItFits }}</span>
+            </div>
+          </div>
+
+          <div class="cluster cluster--sm hq-oggio-actions">
+            <button
+              type="button"
+              class="hq-dueq-btn hq-dueq-btn--sm hq-dueq-btn--surface"
+              [class.hq-oggio-btn-saved]="isSaved(outing.id)"
+              [attr.data-testid]="'oggio-save-' + outing.id"
+              [attr.aria-pressed]="isSaved(outing.id)"
+              (click)="toggleSave.emit(outing)"
+            >
+              <tutti-icon [name]="isSaved(outing.id) ? 'bookmark-filled' : 'bookmark'" size="sm" />
+              <span>{{ isSaved(outing.id) ? 'Saved' : 'Save' }}</span>
+            </button>
+
+            <a
+              class="hq-oggio-listing"
+              [href]="outing.listingUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Listing</span>
+              <tutti-icon name="external-link" size="sm" />
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</ng-template>

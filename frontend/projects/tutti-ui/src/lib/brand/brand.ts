@@ -141,3 +141,46 @@ export class TuttiHqAppIconComponent {
   protected readonly rx = computed(() => ({ rounded: 116, round: 256, full: 0 })[this.shape()]);
   protected readonly scale = computed(() => (this.shape() === 'rounded' ? 5.6 : 5.0));
 }
+
+/** Oggio family-outings ring-and-dot mark (Magic Patterns shared/OggioOutingsSection.tsx, L2-045). */
+@Component({
+  selector: 'tutti-oggio-mark',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { style: 'display: inline-flex; flex-shrink: 0' },
+  template: `
+    <svg viewBox="0 0 100 100" [attr.width]="size()" [attr.height]="size()" aria-hidden="true">
+      <circle cx="50" cy="50" r="40" fill="none" [attr.stroke]="ringColor()" stroke-width="13" />
+      <circle cx="50" cy="50" r="17" [attr.fill]="dotColor()" />
+    </svg>
+  `,
+})
+export class TuttiOggioMarkComponent {
+  readonly size = input(12);
+  readonly tone = input<'brand' | 'favourite' | 'good' | 'new'>('brand');
+
+  protected readonly ringColor = computed(() => {
+    switch (this.tone()) {
+      case 'favourite':
+        return 'var(--color-success-icon)';
+      case 'good':
+        return 'var(--color-warning-icon)';
+      case 'new':
+        return 'var(--color-fg-muted)';
+      default:
+        return 'var(--color-fg-default)';
+    }
+  });
+
+  protected readonly dotColor = computed(() => {
+    switch (this.tone()) {
+      case 'favourite':
+        return 'var(--color-success-icon)';
+      case 'good':
+        return 'var(--color-warning-icon)';
+      case 'new':
+        return 'transparent';
+      default:
+        return 'var(--color-brand-signal)';
+    }
+  });
+}

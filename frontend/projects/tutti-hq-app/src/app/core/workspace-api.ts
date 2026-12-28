@@ -3,16 +3,22 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, timeout } from 'rxjs';
 import {
   Agent,
+  BillingCycle,
   Card,
   CardKind,
   Conversation,
   Dashboard,
+  DueQLedgerEntry,
+  DueQRecurringRule,
   FileRef,
+  KidId,
   Meeting,
   Page,
+  PaymentMethod,
   Problem,
   ScheduledJob,
   Task,
+  VanessaWorkspace,
   WorkspaceDocument,
   WorkspaceSnapshot,
 } from './models';
@@ -115,6 +121,53 @@ export class WorkspaceApi {
   }
   playVideo(id: string): Observable<void> {
     return this.t(this.http.post<void>(`/api/videos/${enc(id)}/play`, {}));
+  }
+
+  vanessa(): Observable<VanessaWorkspace> {
+    return this.t(this.http.get<VanessaWorkspace>('/api/vanessa'));
+  }
+  addDueQBill(body: {
+    title: string;
+    fullAmount: number;
+    dateLabel: string;
+    cycle: BillingCycle;
+    kids: KidId[];
+    promoNote?: string;
+    note?: string;
+  }): Observable<DueQLedgerEntry> {
+    return this.t(this.http.post<DueQLedgerEntry>('/api/vanessa/ledger/bills', body));
+  }
+  addDueQLoan(body: {
+    title: string;
+    amount: number;
+    dateLabel: string;
+    method: PaymentMethod;
+    note?: string;
+  }): Observable<DueQLedgerEntry> {
+    return this.t(this.http.post<DueQLedgerEntry>('/api/vanessa/ledger/loans', body));
+  }
+  recordDueQPayment(body: {
+    amount: number;
+    dateLabel: string;
+    method: PaymentMethod;
+    note?: string;
+  }): Observable<DueQLedgerEntry> {
+    return this.t(this.http.post<DueQLedgerEntry>('/api/vanessa/ledger/payments', body));
+  }
+  setDueQSettled(id: string, settled: boolean): Observable<DueQLedgerEntry> {
+    return this.t(this.http.patch<DueQLedgerEntry>(`/api/vanessa/ledger/${enc(id)}/settled`, { settled }));
+  }
+  deleteDueQEntry(id: string): Observable<void> {
+    return this.t(this.http.delete<void>(`/api/vanessa/ledger/${enc(id)}`));
+  }
+  logDueQRuleDebit(ruleId: string): Observable<DueQLedgerEntry> {
+    return this.t(this.http.post<DueQLedgerEntry>(`/api/vanessa/rules/${enc(ruleId)}/log-debit`, {}));
+  }
+  toggleDueQRuleFreeMonth(ruleId: string): Observable<DueQRecurringRule> {
+    return this.t(this.http.post<DueQRecurringRule>(`/api/vanessa/rules/${enc(ruleId)}/toggle-free-month`, {}));
+  }
+  setSavedOuting(outingId: string, saved: boolean): Observable<{ savedOutingIds: string[] }> {
+    return this.t(this.http.put<{ savedOutingIds: string[] }>(`/api/vanessa/outings/${enc(outingId)}/saved`, { saved }));
   }
 }
 

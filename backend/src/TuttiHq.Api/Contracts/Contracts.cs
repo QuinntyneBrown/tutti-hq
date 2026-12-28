@@ -51,6 +51,68 @@ public sealed record DocumentDto(string Id, string Title, string Domain, string 
 
 public sealed record VideoDto(string Id, string Title, string Duration, string Domain, string Created, string Status, string Summary);
 
+public sealed record DueQLedgerEntryDto(
+    string Id,
+    string Kind,
+    int Seq,
+    string MonthGroup,
+    string DateLabel,
+    string Title,
+    decimal? FullAmount,
+    decimal? PartnerShare,
+    decimal? Amount,
+    string? Cycle,
+    IReadOnlyList<string>? Kids,
+    string? Method,
+    string? PromoNote,
+    bool? Settled,
+    string? Note);
+
+public sealed record DueQPromoDto(int PaidMonthsCompleted, bool NextIsFreeMonth, string Summary);
+
+public sealed record DueQRecurringRuleDto(
+    string Id,
+    string Activity,
+    string Provider,
+    IReadOnlyList<string> Kids,
+    string Cycle,
+    decimal FullAmount,
+    string NextDebitDate,
+    DueQPromoDto? PromoThreePlusOne);
+
+public sealed record OggioOutingDto(
+    string Id,
+    string Title,
+    string Venue,
+    string Area,
+    string When,
+    int DriveMinutes,
+    string PriceLabel,
+    bool IsFree,
+    string Score,
+    string Confidence,
+    string WhyItFits,
+    string AgesLabel,
+    string ListingUrl);
+
+public sealed record OggioForecastDayDto(
+    string Id,
+    string DateLabel,
+    string LessonContext,
+    OggioOutingDto? Outing,
+    string? QuietNote);
+
+public sealed record VanessaWorkspaceDto(
+    decimal Balance,
+    IReadOnlyList<DueQLedgerEntryDto> Entries,
+    IReadOnlyList<DueQRecurringRuleDto> Rules,
+    IReadOnlyList<OggioOutingDto> TodayOutings,
+    IReadOnlyList<OggioForecastDayDto> WeekForecast,
+    IReadOnlyList<OggioOutingDto> BrowseOutings,
+    IReadOnlyList<string> SavedOutingIds);
+
+public sealed record SavedOutingsResponse(IReadOnlyList<string> SavedOutingIds);
+
 public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Total);
 
 public sealed record WorkspaceSnapshotDto(
@@ -68,7 +130,8 @@ public sealed record WorkspaceSnapshotDto(
     IReadOnlyList<ConversationDto> Conversations,
     int ConversationTotal,
     IReadOnlyList<DocumentDto> Documents,
-    IReadOnlyList<VideoDto> Videos);
+    IReadOnlyList<VideoDto> Videos,
+    VanessaWorkspaceDto Vanessa);
 
 public sealed record DeleteDashboardResponse(string DefaultDashboardId, IReadOnlyList<DashboardDto> Dashboards);
 
@@ -110,6 +173,32 @@ public sealed record AppendMessageRequest(string? AgentId, string? Text, string?
 public sealed record CreateAgentRequest(string? Name, string? Specialty, string? Domain);
 
 public sealed record ThemeRequest(string? Theme);
+
+public sealed record CreateBillRequest(
+    string? Title,
+    decimal? FullAmount,
+    string? DateLabel,
+    string? Cycle,
+    List<string?>? Kids,
+    string? PromoNote,
+    string? Note);
+
+public sealed record CreateLoanRequest(
+    string? Title,
+    decimal? Amount,
+    string? DateLabel,
+    string? Method,
+    string? Note);
+
+public sealed record CreatePaymentRequest(
+    decimal? Amount,
+    string? DateLabel,
+    string? Method,
+    string? Note);
+
+public sealed record SetSettledRequest(bool? Settled);
+
+public sealed record SetSavedOutingRequest(bool? Saved);
 
 public static class Map
 {
@@ -155,6 +244,33 @@ public static class Map
     public static DocumentDto ToDto(this Document d) => new(d.Id, d.Title, d.Domain, d.Agent, d.Updated, d.Type, d.Excerpt);
 
     public static VideoDto ToDto(this Video v) => new(v.Id, v.Title, v.Duration, v.Domain, v.Created, v.Status, v.Summary);
+
+    public static DueQLedgerEntryDto ToDto(this DueQLedgerEntry e) =>
+        new(e.Id, e.Kind, e.Seq, e.MonthGroup, e.DateLabel, e.Title, e.FullAmount, e.PartnerShare, e.Amount,
+            e.Cycle, e.Kind == "bill" ? e.Kids : null, e.Method, e.PromoNote, e.Settled, e.Note);
+
+    public static DueQRecurringRuleDto ToDto(this DueQRecurringRule r) =>
+        new(r.Id, r.Activity, r.Provider, r.Kids, r.Cycle, r.FullAmount, r.NextDebitDate,
+            r.PromoPaidMonthsCompleted is { } paid && r.PromoNextIsFreeMonth is { } nextFree && r.PromoSummary is { } summary
+                ? new DueQPromoDto(paid, nextFree, summary)
+                : null);
+
+    public static decimal ComputeDueQBalance(IEnumerable<DueQLedgerEntry> entries)
+    {
+        decimal balance = 0m;
+        foreach (var e in entries.OrderBy(x => x.Seq))
+        {
+            var delta = e.Kind switch
+            {
+                "bill" => e.PartnerShare ?? 0m,
+                "loan" => e.Amount ?? 0m,
+                _ => -Math.Abs(e.Amount ?? 0m),
+            };
+            balance = Math.Round(balance + delta, 2, MidpointRounding.AwayFromZero);
+        }
+
+        return balance;
+    }
 
     public static string WriteFiles(IEnumerable<StoredFileRef> files) => JsonSerializer.Serialize(files);
 

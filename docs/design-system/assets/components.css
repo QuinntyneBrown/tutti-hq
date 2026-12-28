@@ -1178,4 +1178,47 @@ hr, .divider {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .skeleton, .progress--indeterminate .progress__bar { animation: none; }
 }
+/* ---------- Vanessa Brown: DueQ Ledger & Family Outings (L2-044, L2-045) - */
+.hq-vanessa-stage { max-width: 48rem; margin-inline: auto; width: 100%; min-width: 0; }
+.hq-vanessa-head { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+.hq-vanessa-head__meta { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; min-width: 0; }
+.hq-vanessa-head__title { font: var(--font-weight-semibold) 1.25rem / 1.25 var(--font-family-sans); letter-spacing: var(--letter-spacing-tight); }
+.hq-dueq-hero { background: var(--color-bg-surface); border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-xl); padding: var(--space-6); }
+.hq-dueq-hero__top { display: flex; flex-direction: column; gap: var(--space-5); }
+@media (min-width: 36rem) { .hq-dueq-hero__top { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+.hq-dueq-balance { font-family: var(--font-family-mono); font-size: 2.25rem; font-weight: var(--font-weight-semibold); line-height: 1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--color-fg-default); }
+@media (min-width: 36rem) { .hq-dueq-balance { font-size: 2.625rem; } }
+.hq-dueq-breakdown { margin-top: var(--space-2); font-family: var(--font-family-mono); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+.hq-dueq-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.hq-dueq-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 2.125rem; padding: 0.5rem 0.875rem; border-radius: 0.75rem; border: var(--border-width-hairline) solid var(--color-border-default); background: transparent; color: var(--color-fg-default); font: var(--font-weight-semibold) var(--font-size-xs) / 1 var(--font-family-sans); cursor: pointer; }
+.hq-dueq-btn--signal { background: var(--palette-signal-600); border-color: var(--palette-signal-600); color: var(--color-fg-on-solid); }
+.hq-dueq-card { background: var(--color-bg-surface); border: var(--border-width-hairline) solid var(--color-border-default); border-radius: var(--radius-xl); overflow: hidden; }
+.hq-dueq-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 0.875rem 1.25rem; }
+.hq-dueq-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+.hq-dueq-filter { min-height: 1.75rem; padding: 0.25rem 0.625rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--color-fg-muted); font: var(--font-weight-medium) var(--font-size-xs) / 1.2 var(--font-family-sans); cursor: pointer; }
+.hq-dueq-filter[aria-pressed="true"] { background: var(--color-bg-subtle); color: var(--color-fg-default); }
+.hq-dueq-list { border-top: var(--border-width-hairline) solid var(--color-border-default); }
+.hq-dueq-item + .hq-dueq-item { border-top: var(--border-width-hairline) solid var(--color-border-default); }
+.hq-dueq-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 0.75rem 1.25rem; border: 0; background: transparent; color: var(--color-fg-default); text-align: left; }
+.hq-dueq-row__left { display: flex; align-items: center; gap: var(--space-3); min-width: 0; flex: 1; }
+.hq-dueq-row__icon { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 0.5rem; flex: none; background: var(--color-bg-subtle); color: var(--color-fg-muted); }
+.hq-dueq-row__icon--payment { background: var(--color-success-bg); color: var(--color-success-fg); }
+.hq-dueq-row__icon--loan { background: color-mix(in srgb, var(--color-member-vanessa) 15%, transparent); color: var(--color-member-vanessa); }
+.hq-dueq-row__title-line { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.hq-dueq-row__title { font: var(--font-weight-medium) var(--font-size-sm) / 1.35 var(--font-family-sans); }
+.hq-dueq-row__sub { font-family: var(--font-family-mono); font-size: var(--font-size-xs); color: var(--color-fg-muted); margin-top: 2px; }
+.hq-dueq-row__right { display: flex; align-items: center; gap: 0.625rem; flex: none; text-align: right; }
+.hq-dueq-row__delta { font-family: var(--font-family-mono); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.hq-dueq-row__delta--positive { color: var(--color-success-fg); }
+.hq-dueq-row__bal { font-family: var(--font-family-mono); font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+.hq-dueq-pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: var(--border-width-hairline) solid var(--color-border-default); padding: 0.625rem 1.25rem; }
+.hq-kid-dot { display: inline-block; width: 0.375rem; height: 0.375rem; border-radius: var(--radius-full); flex: none; }
+.hq-kid-dot--olivia { background: var(--color-member-olivia); }
+.hq-kid-dot--makayla { background: var(--color-member-makayla); }
+.hq-oggio-tabs { display: inline-flex; padding: 2px; border-radius: 0.75rem; background: var(--color-bg-subtle); }
+.hq-oggio-tab { min-height: 1.75rem; padding: 0.25rem 0.625rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--color-fg-muted); font: var(--font-weight-medium) var(--font-size-xs) / 1.2 var(--font-family-sans); }
+.hq-oggio-tab[aria-selected="true"] { background: var(--color-bg-surface); color: var(--color-fg-default); box-shadow: var(--shadow-1); }
+.hq-oggio-free { color: var(--color-success-fg); }
+.hq-oggio-score { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--font-family-mono); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+
 @media print { .hq-topbar, .hq-rail, .hq-fab-wrap, .toast-region, .mock-bar, .skip-link { display: none !important; } }

@@ -43,6 +43,7 @@ public static class WorkspaceEndpoints
         var conversations = await RecentConversations(db, 0, DefaultPageSize, ct);
         var documents = await db.Documents.AsNoTracking().OrderBy(d => d.Position).ToListAsync(ct);
         var videos = await db.Videos.AsNoTracking().OrderBy(v => v.Position).ToListAsync(ct);
+        var vanessa = await VanessaEndpoints.BuildWorkspaceAsync(db, ct);
 
         var tasksByOwner = tasks.ToLookup(t => (t.OwnerKind, t.OwnerId));
 
@@ -61,7 +62,8 @@ public static class WorkspaceEndpoints
             conversations,
             conversationTotal,
             documents.Select(d => d.ToDto()).ToList(),
-            videos.Select(v => v.ToDto()).ToList()));
+            videos.Select(v => v.ToDto()).ToList(),
+            vanessa));
     }
 
     private static async Task<IResult> ListConversations(int? skip, int? take, TuttiHqDbContext db, CancellationToken ct)

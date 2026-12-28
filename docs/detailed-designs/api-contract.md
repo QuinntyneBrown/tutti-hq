@@ -17,7 +17,8 @@ Single source of truth for the JSON contract between `projects/tutti-hq-app` (An
 | Method | Path | Response |
 | --- | --- | --- |
 | GET | `/healthz` | `200 { "status": "Healthy" }` |
-| GET | `/api/workspace` | `WorkspaceSnapshot` (below) |
+| GET | `/api/workspace` | `WorkspaceSnapshot` (below, including `vanessa: VanessaWorkspace`) |
+| GET | `/api/vanessa` | `VanessaWorkspace` (ledger entries, recurring rules, Oggio outings, saved outing IDs) |
 | GET | `/api/conversations?skip=0&take=50` | `{ items: Conversation[], total }` ordered by `updatedAt` desc (`L2-036`) |
 | GET | `/api/documents?q=&skip=0&take=50` | `{ items: Document[], total }` case-insensitive match on title or domain |
 
@@ -88,6 +89,14 @@ Seed data is the canonical Magic Patterns dataset (`components/data.ts` of frame
 | DELETE | `/api/settings/trusted-folders?path=` | — | `{ trustedFolders }` | Audited |
 | POST | `/api/documents/{id}/open` | — | `204` | |
 | POST | `/api/videos/{id}/play` | — | `204` | |
+| POST | `/api/vanessa/ledger/bills` | `{ title, fullAmount, dateLabel?, cycle, kids, promoNote?, note? }` | `201 DueQLedgerEntry` | 50/50 split (`partnerShare = round(fullAmount / 2, 2)`); `fullAmount >= 0`; audited (`L2-044`) |
+| POST | `/api/vanessa/ledger/loans` | `{ title?, amount, dateLabel?, method, note? }` | `201 DueQLedgerEntry` | 100% due to Q (`amount > 0`); audited (`L2-044`) |
+| POST | `/api/vanessa/ledger/payments` | `{ amount, dateLabel?, method, note? }` | `201 DueQLedgerEntry` | Payment from Vanessa (`amount > 0`); audited (`L2-044`) |
+| PATCH | `/api/vanessa/ledger/{id}/settled` | `{ settled }` | `DueQLedgerEntry` | Toggles settled on bills and loans (`400` on payments, `404` if missing) (`L2-044`) |
+| DELETE | `/api/vanessa/ledger/{id}` | — | `204` | Audited (`L2-044`) |
+| POST | `/api/vanessa/rules/{id}/log-debit` | — | `201 DueQLedgerEntry` | Logs rule amount (or `$0.00` when `nextIsFreeMonth` is true) as a 50/50 bill (`L2-044`) |
+| POST | `/api/vanessa/rules/{id}/toggle-free-month` | — | `DueQRecurringRule` | Toggles 3+1 promo next free month state (`L2-044`) |
+| PUT | `/api/vanessa/outings/{id}/saved` | `{ saved }` | `{ savedOutingIds }` | Persists saved/unsaved Oggio outing ID (`404` if unknown outing) (`L2-045`) |
 
 ## Simulated agent engine (`L2-040`)
 

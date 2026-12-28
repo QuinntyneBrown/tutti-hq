@@ -7,8 +7,8 @@
 <meta name="mock:kind" content="page">
 <meta name="mock:screen" content="family-member">
 <meta name="mock:state" content="default">
-<meta name="mock:requirements" content="L2-004, L2-005, L2-020, L2-021, L2-030, L2-037, L2-038, L2-040">
-<meta name="description" content="Vanessa Brown (Wife) family member workspace with Clara prompts and active priorities.">
+<meta name="mock:requirements" content="L2-004, L2-005, L2-020, L2-021, L2-030, L2-037, L2-038, L2-044, L2-045">
+<meta name="description" content="Vanessa Brown (Wife) family member workspace with Due to Q running-balance ledger and Oggio family outings.">
 <link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
 <link rel="stylesheet" href="../../../design-system/assets/components.css">
 <link rel="stylesheet" href="../../assets/mock.css">
@@ -104,44 +104,137 @@
     </nav>
 
     <main id="main" class="hq-main">
-      <div class="stack stack--lg">
-  <div class="cluster cluster--between" style="align-items: flex-end;">
-    <div class="stack stack--xs">
-      <nav class="hq-breadcrumb" aria-label="Breadcrumb">
-        <a href="../life-stack/default.html">Life Stack</a>
-        <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-        <a href="../wife-and-kids/default.html">Wife and Kids</a>
-      </nav>
-      <div class="hq-title-row">
-        <span class="hq-member-avatar hq-member-avatar--lg hq-member-avatar--vanessa" aria-hidden="true">VB</span>
-        <div class="min-w-0">
-          <h1>Vanessa Brown</h1>
-          <p class="text-sm text-muted">Wife</p>
-        </div>
+      <div class="hq-vanessa-stage stack stack--lg">
+  <div>
+    <nav class="hq-breadcrumb" aria-label="Breadcrumb">
+      <a href="../life-stack/default.html">Life Stack</a>
+      <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      <a href="../wife-and-kids/default.html">Wife and Kids</a>
+    </nav>
+    <div class="hq-vanessa-head">
+      <span class="hq-member-avatar hq-member-avatar--vanessa" aria-hidden="true">VB</span>
+      <div class="hq-vanessa-head__meta">
+        <h1 class="hq-vanessa-head__title">Vanessa Brown</h1>
+        <span class="text-sm text-muted">Wife</span>
       </div>
     </div>
   </div>
 
-  <div class="hq-strip-2">
-    <div class="hq-card stack stack--xs"><span class="text-caption text-muted">Next up</span><strong>Friday date night · 19:30</strong></div>
-    <div class="hq-card stack stack--xs"><span class="text-caption text-muted">Next milestone</span><strong>Anniversary dinner booking · Jan 14</strong></div>
-  </div>
-
-    <section class="hq-card stack">
-      <h2 class="hq-card__title">Active priorities</h2>
-      <form class="form-row">
-        <label class="visually-hidden" for="fm-task">Add an item for Vanessa</label>
-        <input class="input" id="fm-task" type="text" placeholder="Add an item for Vanessa…">
-        <button class="btn btn--ink" type="submit"><svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button>
-      </form>
-      <div class="stack stack--sm">
-        <label class="hq-priority-row"><span class="hq-priority-row__left"><input class="hq-priority-check" type="checkbox" checked><span class="hq-priority-row__text--done">Confirm babysitter for Friday date night</span></span><span class="hq-priority-row__due">Done</span></label>
-        <label class="hq-priority-row"><span class="hq-priority-row__left"><input class="hq-priority-check" type="checkbox"><span>Finalize anniversary dinner reservation for Jan 14</span></span><span class="hq-priority-row__due">Wed</span></label>
-        <label class="hq-priority-row"><span class="hq-priority-row__left"><input class="hq-priority-check" type="checkbox"><span>Review March Break cabin shortlist together</span></span><span class="hq-priority-row__due">Sun</span></label>
+  <section aria-label="Due to Q ledger" class="stack">
+    <div class="hq-dueq-hero">
+      <div class="hq-dueq-hero__top">
+        <div>
+          <div class="hq-dueq-balance">$528.00</div>
+          <div class="hq-dueq-breakdown">+$428.00 50/50 bills · +$200.00 lent · −$100.00 paid</div>
+        </div>
+        <div class="hq-dueq-actions">
+          <button class="hq-dueq-btn" type="button" aria-expanded="false">+ 50/50 bill</button>
+          <button class="hq-dueq-btn" type="button" aria-expanded="false">↗ Lend</button>
+          <button class="hq-dueq-btn hq-dueq-btn--signal" type="button" aria-expanded="false">↓ Payment</button>
+        </div>
       </div>
-    </section>
+    </div>
 
+    <div class="hq-dueq-card">
+      <div class="hq-dueq-card__head">
+        <div class="hq-dueq-filters" role="group" aria-label="Filter ledger">
+          <button class="hq-dueq-filter" type="button" aria-pressed="true">All</button>
+          <button class="hq-dueq-filter" type="button" aria-pressed="false">50/50 bills</button>
+          <button class="hq-dueq-filter" type="button" aria-pressed="false">Lent (1)</button>
+          <button class="hq-dueq-filter" type="button" aria-pressed="false">Payments (3)</button>
+          <button class="hq-dueq-filter" type="button" aria-pressed="false">Auto-debits (4)</button>
+        </div>
+      </div>
+      <div class="hq-dueq-list">
+        <div class="hq-dueq-item">
+          <button class="hq-dueq-row" type="button" aria-expanded="false">
+            <div class="hq-dueq-row__left">
+              <span class="hq-dueq-row__icon hq-dueq-row__icon--loan" aria-hidden="true">↗</span>
+              <div class="min-w-0">
+                <div class="hq-dueq-row__title-line"><span class="hq-dueq-row__title truncate">Lent to Vanessa — Holiday shopping</span></div>
+                <div class="hq-dueq-row__sub truncate">Dec 26 · 100% loan · e-Transfer</div>
+              </div>
+            </div>
+            <div class="hq-dueq-row__right">
+              <div>
+                <div class="hq-dueq-row__delta">+$200.00</div>
+                <div class="hq-dueq-row__bal">bal $528.00</div>
+              </div>
+            </div>
+          </button>
+        </div>
+        <div class="hq-dueq-item">
+          <button class="hq-dueq-row" type="button" aria-expanded="false">
+            <div class="hq-dueq-row__left">
+              <span class="hq-dueq-row__icon" aria-hidden="true">🧾</span>
+              <div class="min-w-0">
+                <div class="hq-dueq-row__title-line"><span class="hq-dueq-row__title truncate">Dance — Studio Mouvement</span><span class="hq-kid-dot hq-kid-dot--makayla" aria-hidden="true"></span></div>
+                <div class="hq-dueq-row__sub truncate">Dec 22 · $390.00 (50/50) · Every 3 mos</div>
+              </div>
+            </div>
+            <div class="hq-dueq-row__right">
+              <div>
+                <div class="hq-dueq-row__delta">+$195.00</div>
+                <div class="hq-dueq-row__bal">bal $328.00</div>
+              </div>
+            </div>
+          </button>
+        </div>
+        <div class="hq-dueq-item">
+          <button class="hq-dueq-row" type="button" aria-expanded="false">
+            <div class="hq-dueq-row__left">
+              <span class="hq-dueq-row__icon hq-dueq-row__icon--payment" aria-hidden="true">↓</span>
+              <div class="min-w-0">
+                <div class="hq-dueq-row__title-line"><span class="hq-dueq-row__title truncate">Payment from Vanessa</span></div>
+                <div class="hq-dueq-row__sub truncate">Dec 14 · e-Transfer</div>
+              </div>
+            </div>
+            <div class="hq-dueq-row__right">
+              <div>
+                <div class="hq-dueq-row__delta hq-dueq-row__delta--positive">−$100.00</div>
+                <div class="hq-dueq-row__bal">bal $26.00</div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div class="hq-dueq-pager">
+        <span class="mono text-caption text-muted">1–5 of 13</span>
+        <nav aria-label="Ledger pagination"><ul class="pagination"><li><button class="pagination__item" type="button" aria-current="page">1</button></li><li><button class="pagination__item" type="button">2</button></li><li><button class="pagination__item" type="button">3</button></li></ul></nav>
+      </div>
+    </div>
+  </section>
 
+  <section aria-labelledby="outings-heading" class="hq-dueq-card">
+    <div class="hq-dueq-card__head">
+      <h2 id="outings-heading" class="hq-card__title">Family outings</h2>
+      <div class="hq-oggio-tabs" role="tablist" aria-label="Outings view">
+        <button class="hq-oggio-tab" type="button" role="tab" aria-selected="true">Today</button>
+        <button class="hq-oggio-tab" type="button" role="tab" aria-selected="false">7 days</button>
+        <button class="hq-oggio-tab" type="button" role="tab" aria-selected="false">Search</button>
+      </div>
+    </div>
+    <div class="hq-dueq-list">
+      <div class="hq-dueq-item">
+        <button class="hq-dueq-row" type="button" aria-expanded="false">
+          <div class="min-w-0">
+            <div class="hq-dueq-row__title truncate">Winter Rink &amp; Family Maker Trail</div>
+            <div class="hq-dueq-row__sub truncate">1:30 PM – 3:30 PM · 14 min · <span class="hq-oggio-free">Free</span></div>
+          </div>
+          <div class="hq-dueq-row__right"><span class="hq-oggio-score">93</span></div>
+        </button>
+      </div>
+      <div class="hq-dueq-item">
+        <button class="hq-dueq-row" type="button" aria-expanded="false">
+          <div class="min-w-0">
+            <div class="hq-dueq-row__title truncate">Family Clay &amp; Winter Lantern Studio</div>
+            <div class="hq-dueq-row__sub truncate">3:45 PM – 5:00 PM · 18 min · $12</div>
+          </div>
+          <div class="hq-dueq-row__right"><span class="hq-oggio-score">88</span></div>
+        </button>
+      </div>
+    </div>
+  </section>
 </div>
     </main>
   </div>

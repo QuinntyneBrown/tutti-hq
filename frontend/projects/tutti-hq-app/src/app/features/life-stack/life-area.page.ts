@@ -8,7 +8,7 @@ import {
   TuttiStateFrameComponent,
 } from '@tutti/ui';
 import { LIFE_AREA_ICONS, memberLink, memberTone } from '../../core/nav';
-import { Task } from '../../core/models';
+import { Task, formatBalanceCad } from '../../core/models';
 import { WorkspaceStore } from '../../core/workspace-store';
 
 /** Life Stack domain detail workspace with interactive priorities (L2-019, L2-020). */
@@ -60,8 +60,13 @@ import { WorkspaceStore } from '../../core/workspace-store';
                       <tutti-icon name="chevron-right" size="sm" />
                     </div>
                     <div class="hq-member-card__foot">
-                      <span class="truncate"><strong>{{ m.highlightValue }}</strong></span>
-                      <span class="mono text-muted" data-testid="member-open-count">{{ openCount(m.tasks) }} open</span>
+                      @if (m.id === 'vanessa-brown') {
+                        <span class="text-muted">Balance</span>
+                        <span class="mono" data-testid="vanessa-balance"><strong>{{ formatBalanceCad(store.vanessaDueToQBalance()) }}</strong></span>
+                      } @else {
+                        <span class="truncate"><strong>{{ m.highlightValue }}</strong></span>
+                        <span class="mono text-muted" data-testid="member-open-count">{{ openCount(m.tasks) }} open</span>
+                      }
                     </div>
                   </a>
                 }
@@ -95,6 +100,7 @@ export class LifeAreaPage {
   protected readonly store = inject(WorkspaceStore);
   protected readonly memberLink = memberLink;
   protected readonly memberTone = memberTone;
+  protected readonly formatBalanceCad = formatBalanceCad;
 
   protected readonly area = computed(() => this.store.lifeAreas().find((a) => a.id === this.areaId()) ?? null);
 

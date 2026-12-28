@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.hq-oggio-main {
+  flex: 1;
+}
+
+.hq-oggio-actions {
+  flex: none;
+}
+
+.text-medium {
+  font-weight: var(--font-weight-medium);
+}
