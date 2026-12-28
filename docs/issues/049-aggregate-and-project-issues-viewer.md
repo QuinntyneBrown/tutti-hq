@@ -1,6 +1,6 @@
 # 049 — Aggregate and per-project issues viewer
 
-**Status:** Open · **Type:** Slice · **Journey:** J22 · **Effort:** 1.5 days · **Depends on:** #048
+**Status:** Completed · **Type:** Slice · **Journey:** J22 · **Effort:** 1.5 days · **Depends on:** #048
 **Epic:** [046 — Projects and Issues Viewer under Life Stack](046-epic-projects-and-issues-viewer.md)
 
 ## Goal
@@ -22,11 +22,11 @@ Implement the XSS-safe structured Markdown renderer and `IssuesViewerPage` handl
 
 ## Definition of done
 
-- [ ] 1. L1/L2 requirements confirmed
-- [ ] 2. `docs/journeys.md` updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) — N/A (reuses `@tutti/ui` tokens & restraint rules)
-- [ ] 4. HTML mocks — N/A (reuses shared `components.css`)
-- [ ] 5. Shared Angular components library reused without inline SVG
+- [x] 1. L1/L2 requirements confirmed
+- [x] 2. `docs/journeys.md` updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — N/A (reuses `@tutti/ui` tokens & restraint rules)
+- [x] 4. HTML mocks — N/A (reuses shared `components.css`)
+- [x] 5. Shared Angular components library reused without inline SVG
 - [ ] 6. Detailed design or notes updated (deferred to `#050`)
-- [ ] 7. Automated unit tests written and passing (`markdown-renderer.spec.ts`, `issues-viewer.page.spec.ts`)
-- [ ] 8. `docs/journeys.md` updated on completion (`J22` -> `100%`), pushed to `main`
+- [x] 7. Automated unit tests written and passing (`markdown-renderer.spec.ts`, `issues-viewer.page.spec.ts`)
+- [x] 8. `docs/journeys.md` updated on completion (`J22` -> `100%`), pushed to `main`
