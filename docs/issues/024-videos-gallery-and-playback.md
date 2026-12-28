@@ -54,3 +54,4 @@ Mark steps that do not apply as `N/A — <reason>`.
 - **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
 - **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
 - **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Verification (2026-12-28):** Added dedicated ATDD suites `backend/tests/TuttiHq.Api.Tests/VideosGalleryApiTests.cs` (4/4 passed) and `frontend/projects/tutti-hq-app/src/app/features/videos/videos.page.spec.ts` (4/4 passed) covering `L2-028`, `L2-030`, and `L2-037`; `npm test` passed (4/4).
