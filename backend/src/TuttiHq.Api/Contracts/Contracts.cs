@@ -1,0 +1,166 @@
+using System.Text.Json;
+using TuttiHq.Api.Application;
+using TuttiHq.Api.Domain;
+
+namespace TuttiHq.Api.Contracts;
+
+// ---- Responses (camelCase via System.Text.Json web defaults) ----
+public sealed record OperatorDto(string Name, string Initials);
+
+public sealed record SettingsDto(string Theme, IReadOnlyList<string> TrustedFolders);
+
+public sealed record CardDto(string Id, string Kind, string Title, int ColSpan, string? NoteBody);
+
+public sealed record DashboardDto(string Id, string Name, IReadOnlyList<CardDto> Cards);
+
+public sealed record MeetingDto(
+    string Id, string Title, string Time, IReadOnlyList<string> Participants, string LeadAgentId, bool Live,
+    string? JoinPrompt, string? BriefedAt);
+
+public sealed record ApprovalDto(string Id, string AgentName, string Meta, string Title, string Detail);
+
+public sealed record ScheduledJobDto(string Id, string Title, string AgentName, string Cadence, bool Paused, bool Running);
+
+public sealed record TelemetryDto(string Label, string Value);
+
+public sealed record TaskItemDto(string Id, string Text, bool Done, string? Due);
+
+public sealed record LifeAreaDto(
+    string Id, string Name, string Tagline, string Category, string AgentId, string HighlightLabel, string HighlightValue,
+    string NextMilestone, IReadOnlyList<TaskItemDto> Tasks, IReadOnlyList<string> QuickPrompts);
+
+public sealed record FamilyMemberDto(
+    string Id, string Name, string RoleLabel, string ShortMeta, int? Age, string Initials, string Tint, string AgentId,
+    string HighlightLabel, string HighlightValue, string NextMilestone, IReadOnlyList<TaskItemDto> Tasks,
+    IReadOnlyList<string> QuickPrompts);
+
+public sealed record AgentDto(
+    string Id, string Name, string Specialty, string Domain, string Status, string Bio, string Activity,
+    IReadOnlyList<string> Capabilities, string Initials, string Tint, bool Custom);
+
+public sealed record FileRefDto(string Id, string Name, long Size, string SizeLabel, string Kind);
+
+public sealed record MessageDto(
+    string Id, string Sender, string? AgentId, string Text, string Time, IReadOnlyList<FileRefDto> Files, string? Folder);
+
+public sealed record ConversationDto(
+    string Id, string Title, string AgentId, string Time, string? Folder, string? LifeArea, string UpdatedAt,
+    IReadOnlyList<MessageDto> Messages);
+
+public sealed record DocumentDto(string Id, string Title, string Domain, string Agent, string Updated, string Type, string Excerpt);
+
+public sealed record VideoDto(string Id, string Title, string Duration, string Domain, string Created, string Status, string Summary);
+
+public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Total);
+
+public sealed record WorkspaceSnapshotDto(
+    OperatorDto Operator,
+    SettingsDto Settings,
+    string DefaultDashboardId,
+    IReadOnlyList<DashboardDto> Dashboards,
+    IReadOnlyList<MeetingDto> Meetings,
+    IReadOnlyList<ApprovalDto> Approvals,
+    IReadOnlyList<ScheduledJobDto> ScheduledJobs,
+    IReadOnlyList<TelemetryDto> Telemetry,
+    IReadOnlyList<LifeAreaDto> LifeAreas,
+    IReadOnlyList<FamilyMemberDto> FamilyMembers,
+    IReadOnlyList<AgentDto> Agents,
+    IReadOnlyList<ConversationDto> Conversations,
+    int ConversationTotal,
+    IReadOnlyList<DocumentDto> Documents,
+    IReadOnlyList<VideoDto> Videos);
+
+public sealed record DeleteDashboardResponse(string DefaultDashboardId, IReadOnlyList<DashboardDto> Dashboards);
+
+public sealed record DefaultDashboardResponse(string DefaultDashboardId);
+
+public sealed record FolderPathResponse(string Path);
+
+public sealed record ThemeResponse(string Theme);
+
+public sealed record TrustedFoldersResponse(IReadOnlyList<string> TrustedFolders);
+
+public sealed record HealthResponse(string Status);
+
+// ---- Requests (all members nullable so missing fields surface as field-level validation errors) ----
+public sealed record NameRequest(string? Name);
+
+public sealed record AddCardRequest(string? Kind);
+
+public sealed record PatchCardRequest(string? Title, string? NoteBody, int? ColSpan);
+
+public sealed record LayoutItemRequest(string? Id, int? ColSpan);
+
+public sealed record LayoutRequest(List<LayoutItemRequest?>? Cards);
+
+public sealed record DecisionRequest(string? Decision);
+
+public sealed record PausedRequest(bool? Paused);
+
+public sealed record TaskTextRequest(string? Text);
+
+public sealed record TaskDoneRequest(bool? Done);
+
+public sealed record PathRequest(string? Path);
+
+public sealed record CreateConversationRequest(string? AgentId, string? Text, string? Folder, List<string?>? FileIds, string? LifeArea);
+
+public sealed record AppendMessageRequest(string? AgentId, string? Text, string? Folder, List<string?>? FileIds);
+
+public sealed record CreateAgentRequest(string? Name, string? Specialty, string? Domain);
+
+public sealed record ThemeRequest(string? Theme);
+
+public static class Map
+{
+    public static readonly OperatorDto Operator = new(AuditLogService.OperatorName, "QB");
+
+    public static CardDto ToDto(this DashboardCard c) => new(c.Id, c.Kind, c.Title, c.ColSpan, c.NoteBody);
+
+    public static DashboardDto ToDto(this Dashboard d) =>
+        new(d.Id, d.Name, d.Cards.OrderBy(c => c.Position).Select(ToDto).ToList());
+
+    public static MeetingDto ToDto(this Meeting m) =>
+        new(m.Id, m.Title, m.Time, m.Participants, m.LeadAgentId, m.Live, m.JoinPrompt,
+            m.BriefedAtUtc is { } at ? Clock.Iso(at) : null);
+
+    public static ApprovalDto ToDto(this Approval a) => new(a.Id, a.AgentName, a.Meta, a.Title, a.Detail);
+
+    public static ScheduledJobDto ToDto(this ScheduledJob j) => new(j.Id, j.Title, j.AgentName, j.Cadence, j.Paused, j.Running);
+
+    public static TaskItemDto ToDto(this WorkspaceTask t) => new(t.Id, t.Text, t.Done, t.Due);
+
+    public static LifeAreaDto ToDto(this LifeArea a, IEnumerable<WorkspaceTask> tasks) =>
+        new(a.Id, a.Name, a.Tagline, a.Category, a.AgentId, a.HighlightLabel, a.HighlightValue, a.NextMilestone,
+            OrderTasks(tasks), a.QuickPrompts);
+
+    public static FamilyMemberDto ToDto(this FamilyMember m, IEnumerable<WorkspaceTask> tasks) =>
+        new(m.Id, m.Name, m.RoleLabel, m.ShortMeta, m.Age, m.Initials, m.Tint, m.AgentId, m.HighlightLabel,
+            m.HighlightValue, m.NextMilestone, OrderTasks(tasks), m.QuickPrompts);
+
+    public static AgentDto ToDto(this Agent a) =>
+        new(a.Id, a.Name, a.Specialty, a.Domain, a.Status, a.Bio, a.Activity, a.Capabilities, a.Initials, a.Tint, a.Custom);
+
+    public static FileRefDto ToDto(this StoredFileRef f) => new(f.Id, f.Name, f.Size, f.SizeLabel, f.Kind);
+
+    public static FileRefDto ToFileRef(this UploadedFile f) => new(f.Id, f.Name, f.Size, f.SizeLabel, f.Kind);
+
+    public static MessageDto ToDto(this ChatMessage m) =>
+        new(m.Id, m.Sender, m.AgentId, m.Text, m.Time, ReadFiles(m.FilesJson).Select(ToDto).ToList(), m.Folder);
+
+    public static ConversationDto ToDto(this Conversation c) =>
+        new(c.Id, c.Title, c.AgentId, c.Time, c.Folder, c.LifeArea, Clock.Iso(c.UpdatedAtUtc),
+            c.Messages.OrderBy(m => m.Sequence).Select(ToDto).ToList());
+
+    public static DocumentDto ToDto(this Document d) => new(d.Id, d.Title, d.Domain, d.Agent, d.Updated, d.Type, d.Excerpt);
+
+    public static VideoDto ToDto(this Video v) => new(v.Id, v.Title, v.Duration, v.Domain, v.Created, v.Status, v.Summary);
+
+    public static string WriteFiles(IEnumerable<StoredFileRef> files) => JsonSerializer.Serialize(files);
+
+    public static IReadOnlyList<StoredFileRef> ReadFiles(string json) =>
+        string.IsNullOrWhiteSpace(json) ? [] : JsonSerializer.Deserialize<List<StoredFileRef>>(json) ?? [];
+
+    private static List<TaskItemDto> OrderTasks(IEnumerable<WorkspaceTask> tasks) =>
+        tasks.OrderBy(t => t.SortOrder).ThenBy(t => t.Id, StringComparer.Ordinal).Select(ToDto).ToList();
+}

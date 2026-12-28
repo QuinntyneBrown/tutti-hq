@@ -1,6 +1,6 @@
 # 003 — Workspace API, Magic Patterns seed, ProblemDetails and audit log
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2.5 days · **Depends on:** #002
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2.5 days · **Depends on:** #002
 
 **Epic:** [001 — Workspace foundation and shell](001-epic-workspace-foundation-and-shell.md)
 
@@ -31,24 +31,24 @@ Make the `.NET` ASP.NET Core Web API the durable SQLite/EF Core system of record
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit + `WebApplicationFactory<Program>` against isolated SQLite databases).
 
-- [ ] Given a clean SQLite store, when `GET /api/workspace` is called without credentials, then HTTP `200 OK` returns `3` dashboards (`Daily HQ` default, `Consulting Command`, `Photo Side Hustle`), `7` Life Stack domains, `3` Wife and Kids family members (`Vanessa Brown`, `Olivia Brown`, `Makayla Brown`), `8` specialist agents, `5` recent conversations, `5` documents, `4` videos, and `3` trusted folders (`L2-041` AC1, AC3).
-- [ ] Given an unhandled backend exception, when the API responds HTTP `500 Internal Server Error`, then the body is RFC 7807 `ProblemDetails` JSON containing a correlation ID and generic message with zero stack traces, SQL internals, or server paths (`L2-034` AC3).
-- [ ] Given a non-development environment with HTTPS enabled, when a request completes, then HSTS `max-age>=31536000; includeSubDomains` is present (`L2-034` AC1).
-- [ ] Given an audited workspace mutation completes, when inspected, then an append-only audit record is written with UTC ISO-8601 timestamp, operator `"Quinntyne Brown"`, action type, target resource ID, outcome, and correlation ID (`L2-039` AC1).
-- [ ] Given `/healthz` is polled against a healthy SQLite store, when called, then HTTP `200 OK` responds within `<= 200ms` without leaking configuration (`L2-039` AC3).
+- [x] Given a clean SQLite store, when `GET /api/workspace` is called without credentials, then HTTP `200 OK` returns `3` dashboards (`Daily HQ` default, `Consulting Command`, `Photo Side Hustle`), `7` Life Stack domains, `3` Wife and Kids family members (`Vanessa Brown`, `Olivia Brown`, `Makayla Brown`), `8` specialist agents, `5` recent conversations, `5` documents, `4` videos, and `3` trusted folders (`L2-041` AC1, AC3).
+- [x] Given an unhandled backend exception, when the API responds HTTP `500 Internal Server Error`, then the body is RFC 7807 `ProblemDetails` JSON containing a correlation ID and generic message with zero stack traces, SQL internals, or server paths (`L2-034` AC3).
+- [x] Given a non-development environment with HTTPS enabled, when a request completes, then HSTS `max-age>=31536000; includeSubDomains` is present (`L2-034` AC1).
+- [x] Given an audited workspace mutation completes, when inspected, then an append-only audit record is written with UTC ISO-8601 timestamp, operator `"Quinntyne Brown"`, action type, target resource ID, outcome, and correlation ID (`L2-039` AC1).
+- [x] Given `/healthz` is polled against a healthy SQLite store, when called, then HTTP `200 OK` responds within `<= 200ms` without leaking configuration (`L2-039` AC3).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (`N/A — backend API and seed data; verified against Magic Patterns data.ts`)
-- [ ] 4. HTML mocks match the design (`N/A — backend API; seed values match docs/mocks/`)
-- [ ] 5. Shared Angular components library updated (`N/A — backend slice; typed DTO models consumed by #005`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J01` and current estimate)
+- [x] 3. Magic Patterns design confirmed (`N/A — backend API and seed data; verified against Magic Patterns data.ts`)
+- [x] 4. HTML mocks match the design (`N/A — backend API; seed values match docs/mocks/`)
+- [x] 5. Shared Angular components library updated (`N/A — backend slice; typed DTO models consumed by #005`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing (`dotnet test backend`: 63/63 passed; `npm test`: 4/4 passed)
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

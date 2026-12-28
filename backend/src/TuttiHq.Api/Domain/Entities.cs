@@ -1,0 +1,222 @@
+namespace TuttiHq.Api.Domain;
+
+public sealed class WorkspaceSettings
+{
+    public int Id { get; set; } = 1;
+    public string Theme { get; set; } = "light";
+    public string DefaultDashboardId { get; set; } = "";
+}
+
+public sealed class TrustedFolder
+{
+    public int Id { get; set; }
+    public string Path { get; set; } = "";
+    public int Position { get; set; }
+}
+
+public sealed class Dashboard
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public int Position { get; set; }
+    public List<DashboardCard> Cards { get; set; } = [];
+}
+
+public sealed class DashboardCard
+{
+    public string Id { get; set; } = "";
+    public string DashboardId { get; set; } = "";
+    public string Kind { get; set; } = "";
+    public string Title { get; set; } = "";
+    public int ColSpan { get; set; }
+    public string? NoteBody { get; set; }
+    public int Position { get; set; }
+}
+
+public sealed class Meeting
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Time { get; set; } = "";
+    public List<string> Participants { get; set; } = [];
+    public string LeadAgentId { get; set; } = "";
+    public bool Live { get; set; }
+    public string? JoinPrompt { get; set; }
+    public DateTime? BriefedAtUtc { get; set; }
+    public int Position { get; set; }
+}
+
+public sealed class Approval
+{
+    public string Id { get; set; } = "";
+    public string AgentName { get; set; } = "";
+    public string Meta { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Detail { get; set; } = "";
+    public int Position { get; set; }
+    public string? Decision { get; set; }
+    public DateTime? DecidedAtUtc { get; set; }
+}
+
+public sealed class ScheduledJob
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string AgentName { get; set; } = "";
+    public string Cadence { get; set; } = "";
+    public bool Paused { get; set; }
+    public bool Running { get; set; }
+    public DateTime? LastRunAtUtc { get; set; }
+    public int Position { get; set; }
+}
+
+public sealed class TelemetryMetric
+{
+    public int Id { get; set; }
+    public string Label { get; set; } = "";
+    public string Value { get; set; } = "";
+    public int Position { get; set; }
+}
+
+public sealed class LifeArea
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Tagline { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string AgentId { get; set; } = "";
+    public string HighlightLabel { get; set; } = "";
+    public string HighlightValue { get; set; } = "";
+    public string NextMilestone { get; set; } = "";
+    public List<string> QuickPrompts { get; set; } = [];
+    public int Position { get; set; }
+}
+
+public sealed class FamilyMember
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string RoleLabel { get; set; } = "";
+    public string ShortMeta { get; set; } = "";
+    public int? Age { get; set; }
+    public string Initials { get; set; } = "";
+    public string Tint { get; set; } = "";
+    public string AgentId { get; set; } = "";
+    public string HighlightLabel { get; set; } = "";
+    public string HighlightValue { get; set; } = "";
+    public string NextMilestone { get; set; } = "";
+    public List<string> QuickPrompts { get; set; } = [];
+    public int Position { get; set; }
+}
+
+public static class TaskOwnerKinds
+{
+    public const string LifeArea = "life-area";
+    public const string FamilyMember = "family-member";
+}
+
+public sealed class WorkspaceTask
+{
+    public string Id { get; set; } = "";
+    public string OwnerKind { get; set; } = "";
+    public string OwnerId { get; set; } = "";
+    public string Text { get; set; } = "";
+    public bool Done { get; set; }
+    public string? Due { get; set; }
+    public int SortOrder { get; set; }
+}
+
+public sealed class Agent
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Specialty { get; set; } = "";
+    public string Domain { get; set; } = "";
+    public string Status { get; set; } = "ready";
+    public string Bio { get; set; } = "";
+    public string Activity { get; set; } = "";
+    public List<string> Capabilities { get; set; } = [];
+    public string Initials { get; set; } = "";
+    public string Tint { get; set; } = "";
+    public bool Custom { get; set; }
+    public int Position { get; set; }
+}
+
+public sealed class Conversation
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string AgentId { get; set; } = "";
+    public string Time { get; set; } = "";
+    public string? Folder { get; set; }
+    public string? LifeArea { get; set; }
+    public DateTime UpdatedAtUtc { get; set; }
+    public List<ChatMessage> Messages { get; set; } = [];
+}
+
+public sealed class ChatMessage
+{
+    public string Id { get; set; } = "";
+    public string ConversationId { get; set; } = "";
+    public int Sequence { get; set; }
+    public string Sender { get; set; } = "user";
+    public string? AgentId { get; set; }
+    public string Text { get; set; } = "";
+    public string Time { get; set; } = "";
+    public string? Folder { get; set; }
+
+    /// <summary>JSON array of <see cref="StoredFileRef"/>.</summary>
+    public string FilesJson { get; set; } = "[]";
+}
+
+public sealed record StoredFileRef(string Id, string Name, long Size, string SizeLabel, string Kind);
+
+public sealed class UploadedFile
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public long Size { get; set; }
+    public string SizeLabel { get; set; } = "";
+    public string Kind { get; set; } = "doc";
+    public string ContentType { get; set; } = "";
+    public string StoredFileName { get; set; } = "";
+    public DateTime UploadedAtUtc { get; set; }
+}
+
+public sealed class Document
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Domain { get; set; } = "";
+    public string Agent { get; set; } = "";
+    public string Updated { get; set; } = "";
+    public string Type { get; set; } = "";
+    public string Excerpt { get; set; } = "";
+    public int Position { get; set; }
+    public DateTime? LastOpenedAtUtc { get; set; }
+}
+
+public sealed class Video
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Duration { get; set; } = "";
+    public string Domain { get; set; } = "";
+    public string Created { get; set; } = "";
+    public string Status { get; set; } = "";
+    public string Summary { get; set; } = "";
+    public int Position { get; set; }
+    public DateTime? LastPlayedAtUtc { get; set; }
+}
+
+/// <summary>Append-only audit trail record (L2-039).</summary>
+public sealed class AuditEvent
+{
+    public long Id { get; set; }
+    public string TimestampUtc { get; set; } = "";
+    public string Operator { get; set; } = "";
+    public string ActionType { get; set; } = "";
+    public string TargetId { get; set; } = "";
+    public string Outcome { get; set; } = "";
+    public string CorrelationId { get; set; } = "";
+}

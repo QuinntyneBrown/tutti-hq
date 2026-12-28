@@ -6,7 +6,7 @@
 
 | Name | Description | Completion % | Estimate (days) |
 | --- | --- | --- | --- |
-| J01 — Workspace Shell & Paper/Night Theming | Open as QB with nav rail, toasts, Paper and Night themes. | 0% | 10 |
+| J01 — Workspace Shell & Paper/Night Theming | Open as QB with nav rail, toasts, Paper and Night themes. | 25% | 7.5 |
 | J02 — Simulated Agent Chat & Recents | Chat with simulated specialists, reset threads, and sync Recents history. | 0% | 3 |
 | J03 — Operational Command Cards | Run Quick Chat, join Meetings, resolve Approvals, control Scheduled work. | 0% | 3 |
 | J04 — Life Stack Domains & Priorities | Browse seven Life Stack domains, track priorities, launch specialist prompts. | 0% | 2.5 |
@@ -22,4 +22,4 @@
 
 ---
 
-*Verified 2026-12-28: 0% complete across 13 journeys (37 journey developer-days + 1.5 cross-cutting audit days in `#025` = 38.5 developer-days remaining). All 20 open MVP implementation slices in [docs/issues/implementation-plan.md](issues/implementation-plan.md) (5 epics excluded; 100% journey, L2, and design-system coverage) are queued for execution; no `.NET` API or Angular runtime merged on `main` yet. Update this table on every change.*
+*Verified 2026-12-28: Slice `#003` (Workspace API, canonical Magic Patterns seed, RFC 7807 `ProblemDetails`, HSTS, append-only audit log, and `/healthz`) verified by `dotnet test backend` (63/63 passed) and `npm test` (4/4 passed). J01 is now 25% complete (2.5 of 10 developer-days delivered; 7.5 days remaining in `#002`/`#004`/`#005`). Overall remaining: 34.5 journey developer-days + 1.5 cross-cutting audit days in `#025` = 36 developer-days. Update this table on every change.*
