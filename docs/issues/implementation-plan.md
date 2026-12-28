@@ -55,3 +55,9 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 - **Design system coverage:** `40/40` components, `12/12` foundations, and `8/8` patterns in [docs/design-system/](../design-system/index.html) owned by `@tutti/ui` and linked from UI slices.
 - **Total slice effort:** `38.5` developer-days (`37` journey-attributed days in [journeys.md](../journeys.md) + `1.5` cross-cutting acceptance audit days in `#025`).
 - **Dependency graph:** Strictly acyclic; zero epic containers appear as blockers; every slice's prerequisites appear earlier in the ordered paths list.
+
+## Queue status
+
+- **Verified & queued:** `2026-12-28` — Batch 1 queued all `20/20` open implementation slices (`#002` through `#025` in the exact topological order above; epic containers `#001`, `#006`, `#008`, `#015`, `#020` excluded).
+- **Remaining unqueued slices:** `0` (all planned MVP slices fit within the 20-task batch limit; no follow-up queue batch required).
+- **Worker guardrails enforced across all 20 queued jobs:** `.NET` ASP.NET Core Web API backend (`backend/`), Angular multi-project workspace (`frontend/`) with `@tutti/ui` (`projects/tutti-ui`) as the single source of truth for all design system components, strict Magic Patterns MVP scope (zero sign-in/auth flows, deterministic simulated agent interactions), [AGENTS.md](../../AGENTS.md) UI restraint, ATDD starting from failing `L2-XXX` acceptance tests, and mandatory updates to [journeys.md](../journeys.md) plus slice/epic tracking on every change.

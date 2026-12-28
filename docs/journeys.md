@@ -22,4 +22,4 @@
 
 ---
 
-*Verified 2026-12-28: 0% complete across 13 journeys (37 journey developer-days + 1.5 cross-cutting audit days in `#025` = 38.5 developer-days remaining). MVP delivery planned in [docs/issues/implementation-plan.md](issues/implementation-plan.md) (20 slices, 5 epics, 100% journey, L2, and design-system coverage); no `.NET` API or Angular runtime merged on `main` yet. Update this table on every change.*
+*Verified 2026-12-28: 0% complete across 13 journeys (37 journey developer-days + 1.5 cross-cutting audit days in `#025` = 38.5 developer-days remaining). All 20 open MVP implementation slices in [docs/issues/implementation-plan.md](issues/implementation-plan.md) (5 epics excluded; 100% journey, L2, and design-system coverage) are queued for execution; no `.NET` API or Angular runtime merged on `main` yet. Update this table on every change.*
