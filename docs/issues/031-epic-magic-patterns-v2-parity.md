@@ -14,7 +14,7 @@ Deliver 100% implementation parity between the running `.NET` + Angular Tutti HQ
 - [x] [035 — Photography bespoke shoot pipeline workspace](035-photography-bespoke-workspace.md)
 - [x] [036 — Software Consulting bespoke workspace](036-software-consulting-bespoke-workspace.md)
 - [x] [037 — Health bespoke workouts and checkups workspace](037-health-bespoke-workspace.md)
-- [ ] [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md)
+- [x] [038 — Nutrition bespoke macros and hydration workspace](038-nutrition-bespoke-workspace.md)
 - [ ] [039 — Shopping bespoke checklist workspace with Clear bought Undo](039-shopping-bespoke-workspace.md)
 - [ ] [040 — Finance and Saving bespoke workspace](040-finance-and-saving-bespoke-workspace.md)
 - [ ] [041 — Simulated agent chat v2 with starters and turn disclosure](041-simulated-chat-v2-starters-and-turn-disclosure.md)
