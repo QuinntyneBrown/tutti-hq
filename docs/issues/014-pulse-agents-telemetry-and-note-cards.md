@@ -55,3 +55,4 @@ Mark steps that do not apply as `N/A — <reason>`.
 - **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
 - **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
 - **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Verified ATDD coverage:** Dedicated unit, API, and E2E tests added in `PulseAgentsTelemetryNoteApiTests.cs` (2/2), `pulse-agents-telemetry-note.spec.ts` (4/4), and `frontend/e2e/tutti-hq.spec.ts` (all 4 ACs verified against live `.NET` API on port `5194`). Fixed `<select>` initial option selection in `chat.page.ts` so navigating from `Agents` card tiles reliably pre-selects the chosen specialist agent.

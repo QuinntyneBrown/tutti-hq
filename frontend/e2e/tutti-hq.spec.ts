@@ -92,6 +92,56 @@ test.describe('Tutti HQ MVP end-to-end', () => {
     await expect(page.getByTestId('toast-region')).toContainText('Created dashboard "Q1 Planning"');
   });
 
+  test('Life Stack pulse, Agents, Telemetry and Note card persistence (L2-002, L2-013, L2-017)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Life Stack pulse -> Wife and Kids with no individual family member pre-selected (L2-017 AC2)
+    await page.goto('/dashboard');
+    await page.locator('hq-life-pulse-card button', { hasText: 'Wife and Kids' }).click();
+    await expect(page).toHaveURL(/\/life-stack\/wife-and-kids$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Wife and Kids' })).toBeVisible();
+
+    // Consulting Command -> Telemetry in JetBrains Mono tabular-nums & Agents -> Chat pre-selected (L2-017 AC3-AC4, L2-002 AC3)
+    await page.goto('/dashboard');
+    await page.getByRole('tab', { name: 'Consulting Command' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Consulting Command' })).toBeVisible();
+
+    const metricValues = page.getByTestId('metric-value');
+    await expect(metricValues).toHaveCount(3);
+    await expect(metricValues.nth(0)).toHaveText('32.5 hrs');
+    await expect(metricValues.nth(1)).toHaveText('3 shoots');
+    await expect(metricValues.nth(2)).toHaveText('34.2%');
+    const metricStyles = await metricValues.nth(0).evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { fontFamily: s.fontFamily, fontVariantNumeric: s.fontVariantNumeric };
+    });
+    expect(metricStyles.fontFamily).toContain('JetBrains Mono');
+    expect(metricStyles.fontVariantNumeric).toContain('tabular-nums');
+
+    await page.locator('hq-agents-card button[aria-label="Chat with Atlas"]').click();
+    await expect(page).toHaveURL(/\/chat$/);
+    await expect(page.getByLabel('Choose agent')).toHaveValue('atlas');
+
+    // Note card inline edit title & body persists from .NET API across reload (L2-013 AC2)
+    await page.goto('/dashboard');
+    await page.getByRole('tab', { name: 'Photo Side Hustle' }).click();
+    const noteCard = page.locator('[data-card-id="cp-note"]');
+    await noteCard.locator('.hq-card__menu-btn').click();
+    await page.getByRole('menuitem', { name: 'Edit' }).click();
+
+    const titleInput = page.locator('#card-title-cp-note');
+    await titleInput.fill('Studio sprint notes');
+    const bodyInput = page.locator('#note-cp-note');
+    await bodyInput.fill('Deliver Chen family gallery and prep Morales reflectors.');
+    await bodyInput.blur();
+    await expect(page.getByTestId('toast-region')).not.toContainText('Could not save');
+
+    await page.reload();
+    await page.getByRole('tab', { name: 'Photo Side Hustle' }).click();
+    await expect(page.locator('[data-card-id="cp-note"]')).toContainText('Studio sprint notes');
+    await expect(page.locator('[data-card-id="cp-note"]')).toContainText('Deliver Chen family gallery and prep Morales reflectors.');
+  });
+
   test('Life Stack domains, nested Wife and Kids workspaces, and no nested interactive controls (L2-018..L2-021, L2-038)', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/life-stack');

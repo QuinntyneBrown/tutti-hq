@@ -41,7 +41,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
           <div>
             <select class="hq-agent-select" aria-label="Choose agent" [value]="store.selectedAgentId()" (change)="store.selectedAgentId.set($any($event.target).value)">
               @for (ag of store.agents(); track ag.id) {
-                <option [value]="ag.id">{{ ag.name }} — {{ ag.specialty }}</option>
+                <option [value]="ag.id" [selected]="ag.id === store.selectedAgentId()">{{ ag.name }} — {{ ag.specialty }}</option>
               }
             </select>
             <h1 class="hq-chat__conv-title">{{ conv()?.title ?? 'New conversation' }}</h1>
