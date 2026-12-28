@@ -1,6 +1,6 @@
 # 009 — Named dashboards: switch, create, rename, delete, set default
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days · **Depends on:** #005
+**Status:** Completed · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days · **Depends on:** #005
 
 **Epic:** [008 — Named dashboards, 12-column grid and operational cards](008-epic-named-dashboards-and-grid.md)
 
@@ -34,26 +34,26 @@ The operator switches between named dashboards (`Daily HQ`, `Consulting Command`
 
 Write these first as failing tests tagged `// Traces to: L2-XXX` (xUnit for the API, Vitest for `@tutti/ui`, Playwright for end-to-end).
 
-- [ ] Given three seeded dashboards, when Dashboard renders, then `"Daily HQ"` displays the filled Signal star icon and is selected on initial load (`L2-008` AC1).
-- [ ] Given `"Consulting Command"` is selected and `"Set as default"` is chosen from `...`, then the Signal star moves, persists across reload via `.NET` API, and shows toast `"Default dashboard set to \"Consulting Command\""`; when already default, `"Default dashboard"` renders as a non-clickable indicator (`L2-008` AC2, AC3).
-- [ ] Given `+` is clicked and `"Q1 Planning"` is submitted, then `"Q1 Planning"` appears with 3 starter cards (`Ask Tutti Bot` span 12, `"Q1 Planning"` Note span 6, `Agents` span 6), becomes active in Edit mode, and shows toast `"Created dashboard \"Q1 Planning\""`; Escape/Cancel closes cleanly (`L2-009` AC1, AC3).
-- [ ] Given an empty, whitespace-only, or `> 60`-char name on create or rename, then submission is rejected with an inline validation error and HTTP `400` (`L2-009` AC2, `L2-010` AC2, `L2-032` AC3).
-- [ ] Given `"Rename"` updates the title to `"Executive HQ"`, then tab label and `<h1>` update immediately and persist (`L2-010` AC1).
-- [ ] Given deletion of the active default dashboard is confirmed when `>= 2` dashboards exist, then the first remaining dashboard becomes active and default and toast `"Deleted \"<name>\""` shows; with `1` dashboard remaining, `"Delete"` is omitted (`L2-010` AC3, AC4).
-- [ ] Given server deletion fails, then optimistic state rolls back and a `danger` toast (`role="alert"`) displays (`L2-037` AC3).
+- [x] Given three seeded dashboards, when Dashboard renders, then `"Daily HQ"` displays the filled Signal star icon and is selected on initial load (`L2-008` AC1).
+- [x] Given `"Consulting Command"` is selected and `"Set as default"` is chosen from `...`, then the Signal star moves, persists across reload via `.NET` API, and shows toast `"Default dashboard set to \"Consulting Command\""`; when already default, `"Default dashboard"` renders as a non-clickable indicator (`L2-008` AC2, AC3).
+- [x] Given `+` is clicked and `"Q1 Planning"` is submitted, then `"Q1 Planning"` appears with 3 starter cards (`Ask Tutti Bot` span 12, `"Q1 Planning"` Note span 6, `Agents` span 6), becomes active in Edit mode, and shows toast `"Created dashboard \"Q1 Planning\""`; Escape/Cancel closes cleanly (`L2-009` AC1, AC3).
+- [x] Given an empty, whitespace-only, or `> 60`-char name on create or rename, then submission is rejected with an inline validation error and HTTP `400` (`L2-009` AC2, `L2-010` AC2, `L2-032` AC3).
+- [x] Given `"Rename"` updates the title to `"Executive HQ"`, then tab label and `<h1>` update immediately and persist (`L2-010` AC1).
+- [x] Given deletion of the active default dashboard is confirmed when `>= 2` dashboards exist, then the first remaining dashboard becomes active and default and toast `"Deleted \"<name>\""` shows; with `1` dashboard remaining, `"Delete"` is omitted (`L2-010` AC3, AC4).
+- [x] Given server deletion fails, then optimistic state rolls back and a `danger` toast (`role="alert"`) displays (`L2-037` AC3).
 
 ## Definition of done
 
 Mark steps that do not apply as `N/A — <reason>`.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. `docs/journeys.md` updated at start (target journey `J07` and current estimate)
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
-- [ ] 6. Detailed design or notes updated
-- [ ] 7. Automated tests written and passing
-- [ ] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. `docs/journeys.md` updated at start (target journey `J07` and current estimate)
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Shared Angular components library (`@tutti/ui`) consumed exclusively (zero duplicated primitives in `tutti-hq-app`)
+- [x] 6. Detailed design or notes updated
+- [x] 7. Automated tests written and passing (`NamedDashboardsTests` xUnit 9/9, `dashboard.page.spec.ts` Vitest 7/7)
+- [x] 8. `docs/journeys.md` updated on completion (verified `Completion %` and updated `Estimate (days)`), requirement and issue statuses updated, pushed to `main`
 
 ## Notes
 

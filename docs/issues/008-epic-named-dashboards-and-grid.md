@@ -8,10 +8,10 @@ The operator runs daily operations from multiple named dashboards on a Live/Edit
 
 ## Slices
 
-- [ ] [009 — Named dashboards: switch, create, rename, delete, set default](009-named-dashboards-management.md) · J07 · 2 d
-- [ ] [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md) · J08 · 2.5 d
+- [x] [009 — Named dashboards: switch, create, rename, delete, set default](009-named-dashboards-management.md) · J07 · 2 d
+- [x] [010 — Live/Edit 12-column grid, FAB card templates and card overflow menu](010-dashboard-live-edit-grid-fab-and-card-menu.md) · J08 · 2.5 d
 - [ ] [011 — Direct drag-to-reorder and drag-to-resize cards](011-dashboard-drag-reorder-and-resize.md) · J08 · 1.5 d
-- [ ] [012 — Ask Tutti Bot, Meetings and Approvals cards](012-ask-tutti-bot-meetings-and-approvals-cards.md) · J03 · 2 d
+- [x] [012 — Ask Tutti Bot, Meetings and Approvals cards](012-ask-tutti-bot-meetings-and-approvals-cards.md) · J03 · 2 d
 - [ ] [013 — Scheduled work card: run, pause and resume](013-scheduled-work-card.md) · J03 · 1 d
 - [ ] [014 — Life Stack pulse, Agents, Telemetry and Note cards](014-pulse-agents-telemetry-and-note-cards.md) · J09 · 1 d
 
