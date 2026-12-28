@@ -121,7 +121,7 @@ export class TuttiMemberAvatarComponent {
       }
     </span>
   `,
-  styles: `.tutti-chip-x { width: 1.25rem; min-height: 1.25rem; }`,
+  styles: `.tutti-chip-x { width: var(--target-min); height: var(--target-min); min-width: var(--target-min); min-height: var(--target-min); }`,
 })
 export class TuttiFileChipComponent {
   readonly name = input.required<string>();
@@ -146,7 +146,7 @@ export class TuttiFileChipComponent {
       }
     </span>
   `,
-  styles: `.tutti-chip-x { width: 1.25rem; min-height: 1.25rem; }`,
+  styles: `.tutti-chip-x { width: var(--target-min); height: var(--target-min); min-width: var(--target-min); min-height: var(--target-min); }`,
 })
 export class TuttiFolderChipComponent {
   readonly path = input.required<string>();
@@ -173,7 +173,7 @@ export interface TuttiPriority {
     <form class="form-row" novalidate (submit)="submit($event)">
       <div class="field tutti-priority-field">
         <label class="visually-hidden" [for]="inputId()">{{ addLabel() }}</label>
-        <input class="input" [id]="inputId()" type="text" maxlength="500" [placeholder]="placeholder()" [value]="draft()"
+        <input class="input" [id]="inputId()" type="text" [placeholder]="placeholder()" [value]="draft()"
                [attr.aria-invalid]="error() ? 'true' : null" [attr.aria-describedby]="error() ? inputId() + '-err' : null"
                (input)="draft.set($any($event.target).value); error.set('')" />
         @if (error()) {<span class="field__error" [id]="inputId() + '-err'">{{ error() }}</span>}

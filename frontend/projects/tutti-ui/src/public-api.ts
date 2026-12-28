@@ -12,6 +12,7 @@ export * from './lib/feedback/feedback';
 export * from './lib/data-display/data-display';
 export * from './lib/overlay/overlay';
 export * from './lib/dashboard/dashboard-card';
+export * from './lib/file-upload/file-upload';
 export * from './lib/primitives/primitives';
 export * from './lib/core/actions';
 export * from './lib/core/forms';

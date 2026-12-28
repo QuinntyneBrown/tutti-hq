@@ -22,4 +22,4 @@
 
 ---
 
-*Verified 2026-12-28: 100% complete across 13 journeys (0 developer-days remaining). Verified via: `.NET 10` xUnit acceptance suite (37/37 passed), Angular `@tutti/ui` unit suite (5/5 passed), `tutti-hq-app` unit suite (1/1 passed), Playwright full-stack E2E suite (5/5 passed, 0 CSP/console errors, 0 horizontal overflow across 390/768/1280px), design system checker (61 pages, 0 errors, 0 warnings), contrast checker (144/144 passed), mocks checker (16 screens, 69 mocks, 0 errors, 0 warnings), and issues-viewer tests (4/4 passed). Update this table on every change.*
+*Verified 2026-12-28: 100% complete across 13 journeys (0 developer-days remaining). Slice 016 (J04) re-verified with Space-key activation on Life Stack domain cards, un-truncated >500-char inline validation in `TuttiPriorityListComponent`, new `LifeStackOverviewAndPrioritiesTests` (xUnit 4/4 passed), `@tutti/ui` Vitest suite (20/20 passed), `life-stack.page.spec.ts` (5/5 passed), and `npm test` (4/4 passed). Update this table on every change.*

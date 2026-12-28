@@ -199,4 +199,81 @@ describe('ChatPage & Recents sync (slice 007)', () => {
     const active = (railFixture.nativeElement as HTMLElement).querySelector('.hq-rail__recent-item[aria-current="page"]');
     expect(active?.textContent).toContain('Conversation 3');
   });
+
+  it('shows full-canvas "Drop files to attach" overlay on dragover and dismisses on drop or dragleave (L2-023 AC1)', () => {
+    const fixture = TestBed.createComponent(ChatPage);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const chatRoot = el.querySelector('.hq-chat') as HTMLElement;
+
+    expect(el.querySelector('[data-testid="chat-dropzone"]')).toBeNull();
+
+    const dragOver = new Event('dragover', { cancelable: true, bubbles: true });
+    Object.defineProperty(dragOver, 'dataTransfer', { value: { types: ['Files'] } });
+    chatRoot.dispatchEvent(dragOver);
+    fixture.detectChanges();
+
+    const overlay = el.querySelector('[data-testid="chat-dropzone"]');
+    expect(overlay).toBeTruthy();
+    expect(overlay?.textContent).toContain('Drop files to attach');
+
+    const dragLeave = new Event('dragleave', { bubbles: true });
+    chatRoot.dispatchEvent(dragLeave);
+    fixture.detectChanges();
+    expect(el.querySelector('[data-testid="chat-dropzone"]')).toBeNull();
+  });
+
+  it('attaches architecture-notes.md and studio-select.jpg, enables Send with empty text, and removes one chip (L2-023 AC2, AC3)', async () => {
+    const fixture = TestBed.createComponent(ChatPage);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const md = new File(['# Notes'], 'architecture-notes.md', { type: 'text/markdown' });
+    const jpg = new File(['img'], 'studio-select.jpg', { type: 'image/jpeg' });
+    const input = el.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', { value: [md, jpg], configurable: true });
+    input.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    const uploadReq = http.expectOne('/api/uploads');
+    expect(uploadReq.request.method).toBe('POST');
+    uploadReq.flush([
+      { id: 'f1', name: 'architecture-notes.md', size: 14541, sizeLabel: '14.2 KB', kind: 'code' },
+      { id: 'f2', name: 'studio-select.jpg', size: 2516582, sizeLabel: '2.4 MB', kind: 'image' },
+    ]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const chips = el.querySelectorAll('[data-testid="file-chip"]');
+    expect(chips.length).toBe(2);
+    expect(chips[0].getAttribute('data-kind')).toBe('code');
+    expect(chips[0].textContent).toContain('14.2 KB');
+    expect(chips[1].getAttribute('data-kind')).toBe('image');
+    expect(chips[1].textContent).toContain('2.4 MB');
+
+    const sendBtn = el.querySelector('[data-testid="chat-send"]') as HTMLButtonElement;
+    expect(sendBtn.disabled).toBe(false);
+
+    (el.querySelector('button[aria-label="Remove architecture-notes.md"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const remaining = el.querySelectorAll('[data-testid="file-chip"]');
+    expect(remaining.length).toBe(1);
+    expect(remaining[0].textContent).toContain('studio-select.jpg');
+  });
+
+  it('rejects executable files and oversize files inline without calling /api/uploads (L2-032 AC2)', () => {
+    const fixture = TestBed.createComponent(ChatPage);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const bad = new File(['MZ'], 'malware.ps1', { type: 'application/octet-stream' });
+    const input = el.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', { value: [bad], configurable: true });
+    input.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+
+    http.expectNone('/api/uploads');
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain('.ps1');
+  });
 });

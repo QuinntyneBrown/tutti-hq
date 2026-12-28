@@ -82,6 +82,105 @@ public sealed class ChatSecurityAndAgentsTests
         Assert.Equal(HttpStatusCode.BadRequest, badRes.StatusCode);
     }
 
+    // Traces to: L2-032
+    [Theory]
+    [InlineData("payload.exe")]
+    [InlineData("script.bat")]
+    [InlineData("run.ps1")]
+    [InlineData("cmd.cmd")]
+    [InlineData("install.sh")]
+    [InlineData("lib.dll")]
+    public async Task Upload_rejects_all_blocked_executable_extensions_with_400(string filename)
+    {
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        using var form = new MultipartFormDataContent();
+        form.Add(new ByteArrayContent([1, 2, 3, 4]), "files", filename);
+        var res = await client.PostAsync("/api/uploads", form);
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+    }
+
+    // Traces to: L2-032
+    [Fact]
+    public async Task Upload_rejects_single_file_over_25mb_with_400()
+    {
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        using var form = new MultipartFormDataContent();
+        var content = new ByteArrayContent(new byte[(25 * 1024 * 1024) + 1]);
+        content.Headers.ContentType = new MediaTypeHeaderValue("text/plain");
+        form.Add(content, "files", "huge-notes.txt");
+
+        var res = await client.PostAsync("/api/uploads", form);
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+    }
+
+    // Traces to: L2-032
+    [Fact]
+    public async Task Upload_rejects_combined_message_over_100mb_with_400()
+    {
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        using var form = new MultipartFormDataContent();
+        for (var i = 0; i < 5; i++)
+        {
+            var chunk = new ByteArrayContent(new byte[21 * 1024 * 1024]);
+            chunk.Headers.ContentType = new MediaTypeHeaderValue("text/plain");
+            form.Add(chunk, "files", $"part-{i}.txt");
+        }
+
+        var res = await client.PostAsync("/api/uploads", form);
+        Assert.Equal(HttpStatusCode.BadRequest, res.StatusCode);
+    }
+
+    // Traces to: L2-040
+    [Fact]
+    public async Task Atlas_reply_acknowledges_file_count_and_names_for_retry_ts_and_trace_json_and_persists_messages()
+    {
+        using var factory = new TuttiHqFactory();
+        var client = factory.CreateClient();
+
+        using var form = new MultipartFormDataContent();
+        var ts = new ByteArrayContent("export const retry = () => true;"u8.ToArray());
+        ts.Headers.ContentType = new MediaTypeHeaderValue("text/plain");
+        form.Add(ts, "files", "retry.ts");
+
+        var json = new ByteArrayContent("{\"ok\":true}"u8.ToArray());
+        json.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        form.Add(json, "files", "trace.json");
+
+        var uploadRes = await client.PostAsync("/api/uploads", form);
+        Assert.Equal(HttpStatusCode.Created, uploadRes.StatusCode);
+        var files = await uploadRes.Content.ReadFromJsonAsync<List<FileRefDto>>();
+        Assert.NotNull(files);
+        Assert.Equal(2, files.Count);
+        Assert.All(files, f => Assert.Equal("code", f.Kind));
+
+        var convRes = await client.PostAsJsonAsync("/api/conversations", new
+        {
+            agentId = "atlas",
+            text = "",
+            fileIds = files.Select(f => f.Id).ToArray()
+        });
+        Assert.Equal(HttpStatusCode.Created, convRes.StatusCode);
+        var conv = await convRes.Content.ReadFromJsonAsync<ConversationDto>();
+        Assert.NotNull(conv);
+        Assert.Equal(2, conv.Messages.Count);
+        Assert.Contains("2 attached file(s)", conv.Messages[1].Text);
+        Assert.Contains("retry.ts", conv.Messages[1].Text);
+        Assert.Contains("trace.json", conv.Messages[1].Text);
+
+        await factory.WithDbAsync(async db =>
+        {
+            var persisted = await db.Conversations.Include(c => c.Messages).SingleOrDefaultAsync(c => c.Id == conv.Id);
+            Assert.NotNull(persisted);
+            Assert.Equal(2, persisted!.Messages.Count);
+        });
+    }
+
     [Fact]
     public async Task Folder_traversal_is_forbidden_and_audited_and_removed_folder_blocks_send()
     {

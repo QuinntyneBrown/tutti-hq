@@ -56,3 +56,4 @@ Mark steps that do not apply as `N/A — <reason>`.
 - **Architecture (non-negotiable):** `.NET` ASP.NET Core Web API (`backend/`) + Angular multi-project workspace (`frontend/`: `@tutti/ui` library + `tutti-hq-app`).
 - **Scope:** Strictly Magic Patterns (`o23nt8cjBzPcRRCSzVuSa8`); zero sign-in/login/auth; deterministic simulated agents only.
 - **Living journeys:** Update [journeys.md](../journeys.md) `Completion %` and `Estimate (days)` on every change.
+- **Verification update (2026-12-28):** Extracted `TuttiFileUploadComponent` plus `tuttiClassifyFile`, `tuttiFormatFileSize`, and `tuttiValidateFiles` into `@tutti/ui` as single source of truth (removed inline dropzone/validation duplication from `chat.page.ts`), snapped chip dismiss targets to `var(--target-min)` (`24px`, WCAG 2.5.8), added combined `100 MB` client validation, and added ATDD tests for `L2-023`, `L2-032`, and `L2-040` across `@tutti/ui`, `tutti-hq-app`, and xUnit.

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TuttiBadgeComponent, TuttiIconComponent, TuttiStateFrameComponent } from '@tutti/ui';
 import { LIFE_AREA_ICONS, memberLink, memberTone } from '../../core/nav';
 import { LifeArea, Task } from '../../core/models';
@@ -31,12 +31,13 @@ import { WorkspaceStore } from '../../core/workspace-store';
                       <tutti-badge>{{ area.category }}</tutti-badge>
                     </div>
                     <h2 class="hq-card__title">
-                      <a class="hq-domain-card__link" [routerLink]="['/life-stack', area.id]">{{ area.name }}</a>
+                      <a class="hq-domain-card__link" [routerLink]="['/life-stack', area.id]" (keydown.space)="openArea($event, area.id)">{{ area.name }}</a>
                     </h2>
                     <p class="text-caption">{{ area.tagline }}</p>
                     <div class="hq-member-chips" aria-label="Family members">
                       @for (member of store.familyMembers(); track member.id) {
-                        <a class="hq-member-chip" [routerLink]="memberLink(member.id)" [attr.data-member]="member.id">
+                        <a class="hq-member-chip" [routerLink]="memberLink(member.id)" [attr.data-member]="member.id"
+                           [attr.aria-label]="member.age != null ? firstName(member.name) + ' ' + member.age : firstName(member.name)">
                           <span [class]="'hq-rail__member-dot hq-rail__member-dot--' + memberTone(member.id)" aria-hidden="true"></span>
                           <span>{{ firstName(member.name) }}</span>
                           @if (member.age != null) {<span class="hq-member-chip__age">{{ member.age }}</span>}
@@ -50,7 +51,7 @@ import { WorkspaceStore } from '../../core/workspace-store';
                   </div>
                 </article>
               } @else {
-                <a class="hq-domain-card" [routerLink]="['/life-stack', area.id]" [attr.data-area]="area.id">
+                <a class="hq-domain-card" [routerLink]="['/life-stack', area.id]" [attr.data-area]="area.id" (keydown.space)="openArea($event, area.id)">
                   <div class="stack stack--sm">
                     <div class="cluster cluster--between">
                       <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="iconFor(area.id)" /></span>
@@ -73,9 +74,15 @@ import { WorkspaceStore } from '../../core/workspace-store';
   `,
 })
 export class LifeStackPage {
+  private readonly router = inject(Router);
   protected readonly store = inject(WorkspaceStore);
   protected readonly memberLink = memberLink;
   protected readonly memberTone = memberTone;
+
+  protected openArea(event: Event, id: string): void {
+    event.preventDefault();
+    void this.router.navigate(['/life-stack', id]);
+  }
 
   protected iconFor(id: string) {
     return LIFE_AREA_ICONS[id] ?? 'layers';

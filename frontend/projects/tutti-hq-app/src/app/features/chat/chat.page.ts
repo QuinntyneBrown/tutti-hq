@@ -1,22 +1,21 @@
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   TuttiAgentAvatarComponent,
   TuttiFileChipComponent,
+  TuttiFileUploadComponent,
   TuttiFolderChipComponent,
   TuttiHqMarkComponent,
   TuttiIconComponent,
   TuttiPopoverComponent,
   TuttiStateFrameComponent,
   TuttiToastService,
+  tuttiValidateFiles,
 } from '@tutti/ui';
 import { firstValueFrom } from 'rxjs';
 import { FileRef } from '../../core/models';
 import { WorkspaceApi, problemMessage } from '../../core/workspace-api';
 import { WorkspaceStore } from '../../core/workspace-store';
-
-const BLOCKED_EXTENSIONS = new Set(['.exe', '.bat', '.cmd', '.ps1', '.sh', '.dll', '.msi', '.com', '.scr']);
-const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 /** Simulated agent chat with multi-file picker/dropzone and trusted local folder picker (L2-022..L2-024, L2-032, L2-033, L2-040). */
 @Component({
@@ -25,6 +24,7 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
   imports: [
     TuttiAgentAvatarComponent,
     TuttiFileChipComponent,
+    TuttiFileUploadComponent,
     TuttiFolderChipComponent,
     TuttiHqMarkComponent,
     TuttiIconComponent,
@@ -32,7 +32,7 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
     TuttiStateFrameComponent,
   ],
   template: `
-    <div class="hq-chat" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+    <div class="hq-chat" (dragover)="fileUpload()?.onExternalDragOver($event)" (dragleave)="fileUpload()?.onExternalDragLeave($event)" (drop)="fileUpload()?.onExternalDrop($event)">
       <div class="hq-chat__head">
         <div class="cluster">
           @if (activeAgent(); as ag) {
@@ -109,10 +109,12 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
                       [value]="draft()" (input)="draft.set($any($event.target).value)" (keydown)="onKeyDown($event)"></textarea>
             <div class="hq-composer__bar">
               <div class="cluster">
-                <input #fileInput type="file" multiple class="visually-hidden" (change)="onFilesPicked($event)" />
-                <button class="btn btn--sm" type="button" (click)="fileInput.click()">
-                  <tutti-icon name="paperclip" size="sm" /><span>Attach files</span>
-                </button>
+                <tutti-file-upload
+                  #fileUpload
+                  [showChips]="false"
+                  [existingBytes]="pendingBytes()"
+                  (filesSelected)="attachFiles($event)"
+                  (validationError)="uploadError.set($event)" />
                 <div class="hq-folder-anchor">
                   <button class="btn btn--sm" type="button" [attr.aria-expanded]="folderOpen()" (click)="toggleFolderPicker($event)">
                     <tutti-icon name="folder" size="sm" /><span>Add folder</span>
@@ -146,16 +148,6 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
         }
       }
     </div>
-
-    @if (dragging()) {
-      <div class="hq-dropzone" role="region" aria-label="Drop files to attach" data-testid="chat-dropzone">
-        <div class="hq-dropzone__box" data-state="dragging">
-          <tutti-icon name="upload" />
-          <h2>Drop files to attach</h2>
-          <p class="text-sm text-muted">Documents, code, screenshots, or spreadsheets attach directly to your prompt.</p>
-        </div>
-      </div>
-    }
   `,
   styles: `
     .hq-chat-welcome { margin-block: var(--space-10); }
@@ -163,7 +155,6 @@ const MAX_FILE_BYTES = 25 * 1024 * 1024;
     .hq-msg-folder { opacity: 0.8; margin-bottom: var(--space-1); }
     .hq-msg-files { margin-bottom: var(--space-2); }
     .hq-upload-err { padding: 0 var(--space-3); }
-    .hq-dropzone tutti-icon { color: var(--color-brand-signal); }
   `,
 })
 export class ChatPage {
@@ -173,7 +164,7 @@ export class ChatPage {
   private readonly api = inject(WorkspaceApi);
   private readonly toast = inject(TuttiToastService);
   private readonly router = inject(Router);
-  private readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileInput');
+  protected readonly fileUpload = viewChild<TuttiFileUploadComponent>('fileUpload');
 
   protected readonly draft = signal('');
   protected readonly pendingFiles = signal<FileRef[]>([]);
@@ -182,10 +173,9 @@ export class ChatPage {
   protected readonly customFolder = signal('');
   protected readonly folderError = signal('');
   protected readonly uploadError = signal('');
-  protected readonly dragging = signal(false);
-  private dragDepth = 0;
 
   protected readonly conv = computed(() => this.store.activeConversation());
+  protected readonly pendingBytes = computed(() => this.pendingFiles().reduce((sum, f) => sum + f.size, 0));
 
   constructor() {
     effect(() => {
@@ -239,69 +229,22 @@ export class ChatPage {
   }
 
   // ---------------------------------------------------------------- file attachments
-  protected async onFilesPicked(event: Event): Promise<void> {
-    const inputEl = event.target as HTMLInputElement;
-    const list = inputEl.files ? Array.from(inputEl.files) : [];
-    inputEl.value = '';
-    if (list.length > 0) await this.attachFiles(list);
-  }
-
   protected removeFile(id: string): void {
     this.pendingFiles.update((list) => list.filter((f) => f.id !== id));
   }
 
-  protected onDragOver(event: DragEvent): void {
-    if (!event.dataTransfer?.types.includes('Files')) return;
-    event.preventDefault();
-    if (!this.dragging()) this.dragging.set(true);
-  }
-
-  protected onDragLeave(event: DragEvent): void {
-    if (event.relatedTarget && (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)) return;
-    this.dragDepth = 0;
-    this.dragging.set(false);
-  }
-
-  protected async onDrop(event: DragEvent): Promise<void> {
-    event.preventDefault();
-    this.dragDepth = 0;
-    this.dragging.set(false);
-    const list = event.dataTransfer?.files ? Array.from(event.dataTransfer.files) : [];
-    if (list.length > 0) await this.attachFiles(list);
-  }
-
-  @HostListener('window:dragenter', ['$event'])
-  protected onWindowDragEnter(event: DragEvent): void {
-    if (!event.dataTransfer?.types.includes('Files')) return;
-    this.dragDepth++;
-    this.dragging.set(true);
-  }
-
-  @HostListener('window:dragleave')
-  protected onWindowDragLeave(): void {
-    this.dragDepth = Math.max(0, this.dragDepth - 1);
-    if (this.dragDepth === 0) this.dragging.set(false);
-  }
-
-  private async attachFiles(files: File[]): Promise<void> {
+  protected async attachFiles(files: File[]): Promise<void> {
     this.uploadError.set('');
-    for (const f of files) {
-      const dot = f.name.lastIndexOf('.');
-      const ext = dot >= 0 ? f.name.slice(dot).toLowerCase() : '';
-      if (BLOCKED_EXTENSIONS.has(ext)) {
-        this.uploadError.set(`Blocked file type "${ext}" (${f.name}). Executable files cannot be attached.`);
-        return;
-      }
-      if (f.size > MAX_FILE_BYTES) {
-        this.uploadError.set(`${f.name} exceeds the 25 MB per-file limit.`);
-        return;
-      }
+    const err = tuttiValidateFiles(files, this.pendingBytes());
+    if (err) {
+      this.uploadError.set(err);
+      return;
     }
     try {
       const uploaded = await firstValueFrom(this.api.upload(files));
       this.pendingFiles.update((list) => [...list, ...uploaded]);
-    } catch (err) {
-      this.uploadError.set(problemMessage(err, 'Could not attach files.'));
+    } catch (uploadErr) {
+      this.uploadError.set(problemMessage(uploadErr, 'Could not attach files.'));
     }
   }
 
