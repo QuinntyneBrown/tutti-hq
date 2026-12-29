@@ -260,7 +260,7 @@ const WEEK_FILTERS: TuttiDisclosureFilterOption[] = [
             </div>
           }
         } @else {
-          <tutti-state-frame state="empty" icon="layers" heading="Domain not found" text="Choose one of the eight Life Stack domains." />
+          <tutti-state-frame state="empty" icon="layers" heading="Domain not found" text="Choose one of the seven Life Stack domains." />
         }
       }
     }

@@ -23,11 +23,12 @@ function findFiles(dir: string, exts: string[]): string[] {
 
 const ALL_ROUTES = [
   { path: '/dashboard', name: 'Dashboard' },
+  { path: '/projects', name: 'Projects' },
+  { path: '/projects/tutti-hq', name: 'Tutti HQ Project' },
+  { path: '/issues', name: 'Issues' },
+  { path: '/issues/tutti-hq', name: 'Tutti HQ Issues' },
+  { path: '/issues/christian-fitness', name: 'Christian Fitness Issues' },
   { path: '/life-stack', name: 'Life Stack' },
-  { path: '/life-stack/projects', name: 'Projects' },
-  { path: '/life-stack/projects/issues', name: 'Issues' },
-  { path: '/life-stack/projects/issues/tutti-hq', name: 'Tutti HQ Issues' },
-  { path: '/life-stack/projects/issues/christian-fitness', name: 'Christian Fitness Issues' },
   { path: '/life-stack/wife-and-kids', name: 'Wife and Kids' },
   { path: '/life-stack/wife-and-kids/vanessa-brown', name: 'Vanessa Brown' },
   { path: '/life-stack/wife-and-kids/olivia-brown', name: 'Olivia Brown' },
@@ -263,7 +264,7 @@ test.describe('Slice 025 — Responsive, accessibility, XSS, restraint and perfo
     await expect(page.locator('.hq-user-avatar')).toHaveText('QB');
 
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-    for (const section of ['Dashboard', 'Life Stack', 'Chat', 'Documents', 'Videos', 'Settings', 'Agents']) {
+    for (const section of ['Dashboard', 'Life Stack', 'Projects', 'Issues', 'Chat', 'Documents', 'Videos', 'Settings', 'Agents']) {
       await expect(nav.getByRole('link', { name: section, exact: true })).toBeVisible();
     }
 

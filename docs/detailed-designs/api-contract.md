@@ -36,7 +36,7 @@ interface WorkspaceSnapshot {
   approvals: Approval[];              // pending only
   scheduledJobs: ScheduledJob[];
   telemetry: { label: string; value: string }[]; // Consulting 32.5 hrs · Photography 3 shoots · Savings rate 34.2%
-  lifeAreas: LifeArea[];              // 8, canonical order (includes projects)
+  lifeAreas: LifeArea[];              // 7, canonical order
   familyMembers: FamilyMember[];      // 3
   agents: Agent[];                    // 8 seeded + custom
   conversations: Conversation[];      // first 50 by updatedAt desc

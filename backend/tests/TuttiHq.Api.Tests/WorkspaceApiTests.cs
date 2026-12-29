@@ -39,7 +39,7 @@ public sealed class WorkspaceApiTests : IClassFixture<TuttiHqFactory>
         Assert.Equal("QB", snap.Operator.Initials);
         Assert.Equal("dash-hq", snap.DefaultDashboardId);
         Assert.Equal(3, snap.Dashboards.Count);
-        Assert.Equal(8, snap.LifeAreas.Count);
+        Assert.Equal(7, snap.LifeAreas.Count);
         Assert.Equal(8, snap.Projects.Count);
         Assert.Equal(3, snap.FamilyMembers.Count);
         Assert.Equal(8, snap.Agents.Count);

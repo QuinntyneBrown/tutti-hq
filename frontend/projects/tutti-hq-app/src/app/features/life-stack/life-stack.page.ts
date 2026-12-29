@@ -4,7 +4,7 @@ import { TuttiIconComponent, TuttiStateFrameComponent } from '@tutti/ui';
 import { LIFE_AREA_ICONS, memberLink, memberTone } from '../../core/nav';
 import { WorkspaceStore } from '../../core/workspace-store';
 
-/** Metric-first eight-domain Life Stack overview with sibling overlay links and quick-jump chips (L2-018, L2-020, L2-038, L2-050). */
+/** Metric-first seven-domain Life Stack overview with sibling overlay links and quick-jump family chips (L2-018, L2-020, L2-038). */
 @Component({
   selector: 'hq-life-stack-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,14 +52,6 @@ import { WorkspaceStore } from '../../core/workspace-store';
                           <span>{{ firstName(member.name) }}@if (member.age != null) {&#160;<span class="hq-member-chip__age">{{ member.age }}</span>}</span>
                         </a>
                       }
-                    </div>
-                  }
-                  @if (area.id === 'projects') {
-                    <div class="hq-domain-card-v2__chips" aria-label="Projects shortcuts">
-                      <a class="hq-member-chip" routerLink="/life-stack/projects/issues" data-testid="projects-issues-chip">
-                        <tutti-icon name="list-checks" size="sm" />
-                        <span>Issues</span>
-                      </a>
                     </div>
                   }
                 </article>

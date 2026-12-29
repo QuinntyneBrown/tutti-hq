@@ -47,6 +47,7 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 | 41 | [docs/issues/048-projects-nav-rail-and-workspace.md](048-projects-nav-rail-and-workspace.md) — 4-level nav rail and Projects workspace | J21 | 1 d | #047 |
 | 42 | [docs/issues/049-aggregate-and-project-issues-viewer.md](049-aggregate-and-project-issues-viewer.md) — Aggregate and per-project issues viewer | J22 | 1.5 d | #048 |
 | 43 | [docs/issues/050-projects-and-issues-e2e-audit-and-close-epic.md](050-projects-and-issues-e2e-audit-and-close-epic.md) — Projects and issues E2E audit, docs, and close epic | J22 | 0.5 d | #049 |
+| 44 | [docs/issues/051-promote-projects-and-issues-to-top-level-siblings.md](051-promote-projects-and-issues-to-top-level-siblings.md) — Promote Projects and Issues to top-level siblings of Life Stack | J21 | 0.5 d | #050 |
 
 ## Ordered paths
 
@@ -93,6 +94,7 @@ Ordered implementation slices (epic containers `#001`, `#006`, `#008`, `#015`, `
 41. docs/issues/048-projects-nav-rail-and-workspace.md
 42. docs/issues/049-aggregate-and-project-issues-viewer.md
 43. docs/issues/050-projects-and-issues-e2e-audit-and-close-epic.md
+44. docs/issues/051-promote-projects-and-issues-to-top-level-siblings.md
 
 ## Coverage
 

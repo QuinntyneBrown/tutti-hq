@@ -19,8 +19,8 @@ public sealed class ProjectsAndIssuesApiTests
 
         var snap = await client.GetFromJsonAsync<WorkspaceSnapshotDto>("/api/workspace", JsonOptions);
         Assert.NotNull(snap);
-        Assert.Equal(8, snap.LifeAreas.Count);
-        Assert.Contains(snap.LifeAreas, a => a.Id == "projects" && a.Name == "Projects");
+        Assert.Equal(7, snap.LifeAreas.Count);
+        Assert.DoesNotContain(snap.LifeAreas, a => a.Id == "projects");
         Assert.Equal(8, snap.Projects.Count);
 
         var projects = await client.GetFromJsonAsync<List<ProjectDto>>("/api/projects", JsonOptions);

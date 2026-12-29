@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  TuttiBreadcrumbComponent,
   TuttiConfirmDialogComponent,
   TuttiDisclosureFilterOption,
   TuttiIconComponent,
@@ -11,13 +10,12 @@ import {
 import { ProjectItem } from '../../../core/models';
 import { WorkspaceStore } from '../../../core/workspace-store';
 
-/** First-class open-source Projects workspace under Life Stack (L2-050). */
+/** Top-level open-source Projects directory workspace (`/projects`, L2-050). */
 @Component({
   selector: 'hq-projects-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    TuttiBreadcrumbComponent,
     TuttiConfirmDialogComponent,
     TuttiIconComponent,
     TuttiStatHeroComponent,
@@ -25,12 +23,9 @@ import { WorkspaceStore } from '../../../core/workspace-store';
   ],
   template: `
     <div class="hq-stage-sm stack stack--lg">
-      <div>
-        <tutti-breadcrumb [crumbs]="[{ label: 'Life Stack', link: '/life-stack' }]" />
-        <div class="hq-title-row hq-domain-title-row">
-          <span class="hq-domain-icon" aria-hidden="true"><tutti-icon name="git-branch" size="sm" /></span>
-          <h1 class="hq-screen-title">Projects</h1>
-        </div>
+      <div class="hq-title-row">
+        <span class="hq-domain-icon" aria-hidden="true"><tutti-icon name="git-branch" size="sm" /></span>
+        <h1 class="hq-screen-title">Projects</h1>
       </div>
 
       @switch (store.status()) {
@@ -42,7 +37,7 @@ import { WorkspaceStore } from '../../../core/workspace-store';
         }
         @default {
           <tutti-stat-hero [value]="heroValue()" [breakdown]="heroBreakdown()" ariaLabel="Projects summary">
-            <a heroActions class="hq-dueq-btn" routerLink="/life-stack/projects/issues" data-testid="all-issues-link">
+            <a heroActions class="hq-dueq-btn" routerLink="/issues" data-testid="all-issues-link">
               <tutti-icon name="list-checks" size="sm" /><span>Issues</span>
             </a>
             <button
@@ -134,7 +129,7 @@ import { WorkspaceStore } from '../../../core/workspace-store';
                 <article class="hq-proj-row" [attr.data-project]="p.id" data-testid="project-row">
                   <div class="hq-proj-row__main min-w-0">
                     <div class="hq-proj-row__title-line">
-                      <a class="hq-proj-row__name" [routerLink]="['/life-stack/projects/issues', p.id]">{{ p.name }}</a>
+                      <a class="hq-proj-row__name" [routerLink]="['/projects', p.id]">{{ p.name }}</a>
                       <span class="hq-proj-cat">{{ p.category }}</span>
                     </div>
                     @if (p.description) {
@@ -154,7 +149,7 @@ import { WorkspaceStore } from '../../../core/workspace-store';
                     <a class="btn btn--ghost btn--sm" [href]="p.gitHubUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="p.name + ' on GitHub'">
                       <tutti-icon name="external-link" size="sm" /><span>GitHub</span>
                     </a>
-                    <a class="btn btn--sm" [routerLink]="['/life-stack/projects/issues', p.id]">Issues</a>
+                    <a class="btn btn--sm" [routerLink]="['/issues', p.id]">Issues</a>
                     <div class="hq-proj-menu-wrap">
                       <button
                         class="btn btn--ghost btn--icon btn--sm"
@@ -188,7 +183,7 @@ import { WorkspaceStore } from '../../../core/workspace-store';
     <tutti-confirm-dialog
       #confirmDlg
       heading="Delete project?"
-      [text]="pendingDelete() ? 'Removes “' + pendingDelete()!.name + '” from Life Stack Projects. Local repository files are never modified.' : ''"
+      [text]="pendingDelete() ? 'Removes “' + pendingDelete()!.name + '” from Projects. Local repository files are never modified.' : ''"
       confirmLabel="Delete"
       (confirmed)="confirmDelete()"
     />

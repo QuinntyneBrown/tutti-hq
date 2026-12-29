@@ -71,7 +71,7 @@ public static class WorkspaceEndpoints
             telemetry.Select(t => new TelemetryDto(t.Label, t.Value)).ToList(),
             areas.Select(a =>
             {
-                var (metric, note) = LifeStackV2Catalog.ComputeHeadline(a.Id, entries, vanessa.Balance, nutrition, projectDtos);
+                var (metric, note) = LifeStackV2Catalog.ComputeHeadline(a.Id, entries, vanessa.Balance, nutrition);
                 return a.ToDto(tasksByOwner[(TaskOwnerKinds.LifeArea, a.Id)], metric, note);
             }).ToList(),
             members.Select(m => m.ToDto(tasksByOwner[(TaskOwnerKinds.FamilyMember, m.Id)])).ToList(),

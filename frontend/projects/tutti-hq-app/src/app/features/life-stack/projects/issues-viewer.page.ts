@@ -21,9 +21,9 @@ import { MarkdownBlock, parseMarkdownBlocks } from './markdown-renderer';
 type ViewMode = 'loading' | 'ready' | 'error';
 
 /**
- * Dual-mode Issues Viewer under Life Stack > Projects > Issues (L2-051):
- * - `/life-stack/projects/issues` -> Aggregate cross-project issues with filters, search, pagination
- * - `/life-stack/projects/issues/:projectId` -> Single-project general issue viewer (or empty state when !hasViewer)
+ * Dual-mode top-level Issues Viewer (L2-051):
+ * - `/issues` -> Aggregate cross-project issues with filters, search, pagination
+ * - `/issues/:projectId` -> Single-project general issue viewer (or empty state when !hasViewer)
  */
 @Component({
   selector: 'hq-issues-viewer-page',
@@ -39,8 +39,10 @@ type ViewMode = 'loading' | 'ready' | 'error';
   template: `
     <div class="hq-stage-lg stack stack--lg">
       <div>
-        <tutti-breadcrumb [crumbs]="breadcrumbs()" />
-        <div class="hq-title-row hq-domain-title-row">
+        @if (breadcrumbs().length > 0) {
+          <tutti-breadcrumb [crumbs]="breadcrumbs()" />
+        }
+        <div class="hq-title-row" [class.hq-domain-title-row]="breadcrumbs().length > 0">
           <span class="hq-domain-icon" aria-hidden="true"><tutti-icon [name]="projectId() ? 'git-branch' : 'list-checks'" size="sm" /></span>
           <h1 class="hq-screen-title">{{ pageTitle() }}</h1>
         </div>
@@ -80,8 +82,13 @@ type ViewMode = 'loading' | 'ready' | 'error';
             </div>
           } @else {
             <tutti-stat-hero [value]="heroValue()" [breakdown]="heroBreakdown()" [ariaLabel]="pageTitle() + ' summary'">
-              @if (currentProject()?.gitHubUrl; as ghUrl) {
-                <a heroActions class="hq-dueq-btn" [href]="ghUrl" target="_blank" rel="noopener noreferrer">
+              @if (currentProject(); as proj) {
+                <a heroActions class="hq-dueq-btn" [routerLink]="['/projects', proj.id]">
+                  <tutti-icon name="git-branch" size="sm" /><span>Project</span>
+                </a>
+              }
+              @if (currentProject(); as proj) {
+                <a heroActions class="hq-dueq-btn" [href]="proj.gitHubUrl" target="_blank" rel="noopener noreferrer">
                   <tutti-icon name="external-link" size="sm" /><span>GitHub</span>
                 </a>
               }
@@ -232,7 +239,7 @@ type ViewMode = 'loading' | 'ready' | 'error';
                         }
                       </div>
                       @if (!projectId()) {
-                        <a class="btn btn--sm" [routerLink]="['/life-stack/projects/issues', issue.projectId]">
+                        <a class="btn btn--sm" [routerLink]="['/issues', issue.projectId]">
                           Open {{ issue.projectName }}
                         </a>
                       }
@@ -387,16 +394,9 @@ export class IssuesViewerPage {
   protected readonly breadcrumbs = computed(() => {
     const pid = this.projectId();
     if (pid) {
-      return [
-        { label: 'Life Stack', link: '/life-stack' },
-        { label: 'Projects', link: '/life-stack/projects' },
-        { label: 'Issues', link: '/life-stack/projects/issues' },
-      ];
+      return [{ label: 'Issues', link: '/issues' }];
     }
-    return [
-      { label: 'Life Stack', link: '/life-stack' },
-      { label: 'Projects', link: '/life-stack/projects' },
-    ];
+    return [];
   });
 
   protected readonly pageTitle = computed(() => {

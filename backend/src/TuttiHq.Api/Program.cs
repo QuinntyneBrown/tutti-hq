@@ -118,6 +118,7 @@ if (staticProvider is not null)
             return;
         }
 
+        context.Response.Headers.CacheControl = "no-cache, no-store, must-revalidate";
         context.Response.ContentType = "text/html; charset=utf-8";
         await context.Response.SendFileAsync(indexPath);
     });

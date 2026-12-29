@@ -22,7 +22,6 @@ const AGENTS: Agent[] = [
 function makeAreas(): LifeArea[] {
   return [
     { id: 'wife-and-kids', name: 'Wife and Kids', tagline: 'Family rhythm', category: 'Family', agentId: 'clara', highlightLabel: 'This weekend', highlightValue: 'Skating', nextMilestone: 'Anniversary dinner', quickPrompts: [], tasks: [{ id: 'wk1', text: 'Check skates', done: false, due: 'Thu' }] },
-    { id: 'projects', name: 'Projects', tagline: 'Open-source repos', category: 'Open Source', agentId: 'atlas', highlightLabel: 'Repositories', highlightValue: '8 repos', nextMilestone: 'Browse issues', quickPrompts: [], tasks: [] },
     { id: 'photography', name: 'Photography', tagline: 'Side hustle', category: 'Side hustle', agentId: 'luma', highlightLabel: 'Active', highlightValue: '3 shoots', nextMilestone: 'Chen gallery', quickPrompts: [], tasks: [{ id: 'ph1', text: 'Export selects', done: false, due: 'Wed' }] },
     { id: 'software-consulting', name: 'Software Consulting', tagline: 'Client architecture', category: 'Career', agentId: 'atlas', highlightLabel: 'Billable', highlightValue: '32.5 / 36 hrs', nextMilestone: 'Review', quickPrompts: [], tasks: [{ id: 'sc1', text: 'PR #418', done: false, due: 'Today' }] },
     { id: 'health', name: 'Health', tagline: 'Strength & cycling', category: 'Vitality', agentId: 'nora', highlightLabel: 'Weekly', highlightValue: '4 / 5 sessions', nextMilestone: 'Zone 2', quickPrompts: [], tasks: [{ id: 'hl1', text: 'Zone 2', done: false, due: 'Tomorrow' }] },
@@ -77,7 +76,7 @@ function setup(apiOverrides: Partial<Record<keyof WorkspaceApi, unknown>> = {}) 
 
 describe('Life Stack overview and domain routing (Slices 016, 033)', () => {
   // Traces to: L2-018
-  it('renders all 8 metric-first domain cards with sibling overlay links and zero nested interactive controls', () => {
+  it('renders all 7 metric-first domain cards with sibling overlay links and zero nested interactive controls', () => {
     setup();
     const fixture = TestBed.createComponent(LifeStackPage);
     fixture.detectChanges();
@@ -85,7 +84,6 @@ describe('Life Stack overview and domain routing (Slices 016, 033)', () => {
     const titles = fixture.nativeElement.querySelectorAll('.hq-domain-card-v2 .hq-domain-card-v2__name');
     expect(Array.from(titles).map((el) => (el as HTMLElement).textContent?.trim())).toEqual([
       'Wife and Kids',
-      'Projects',
       'Photography',
       'Software Consulting',
       'Health',
@@ -100,7 +98,7 @@ describe('Life Stack overview and domain routing (Slices 016, 033)', () => {
     }
 
     const metrics = fixture.nativeElement.querySelectorAll('[data-testid="domain-metric"]');
-    expect(metrics.length).toBe(8);
+    expect(metrics.length).toBe(7);
     expect(fixture.nativeElement.textContent).not.toContain('Agent: ');
   });
 

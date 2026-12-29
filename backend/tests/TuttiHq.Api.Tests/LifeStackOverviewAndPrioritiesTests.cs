@@ -22,7 +22,6 @@ public sealed class LifeStackOverviewAndPrioritiesTests
         Assert.Equal(
             [
                 "Wife and Kids",
-                "Projects",
                 "Photography",
                 "Software Consulting",
                 "Health",

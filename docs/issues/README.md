@@ -108,3 +108,4 @@ Implementation order (24 slices in user-value and dependency order, 5 epic conta
 | [048 — 4-level nav rail and Projects workspace](048-projects-nav-rail-and-workspace.md) | Slice | J21 | 1 d | #047 | Completed |
 | [049 — Aggregate and per-project issues viewer](049-aggregate-and-project-issues-viewer.md) | Slice | J22 | 1.5 d | #048 | Completed |
 | [050 — Projects and issues E2E audit, docs, and close epic](050-projects-and-issues-e2e-audit-and-close-epic.md) | Slice | J22 | 0.5 d | #049 | Completed |
+| [051 — Promote Projects and Issues to top-level siblings of Life Stack](051-promote-projects-and-issues-to-top-level-siblings.md) | Slice | J21 | 0.5 d | #050 | Completed |

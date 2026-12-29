@@ -81,22 +81,33 @@ describe('ProjectsPage and 4-level nav helper (Slice 048)', () => {
     return { store, apiMock };
   }
 
-  it('builds 4-level navigation hierarchy under Life Stack > Projects > Issues > <Project>', () => {
+  it('places Life Stack, Projects, and Issues as top-level siblings with matching project children', () => {
     const nav = buildNav(
-      [{ id: 'projects', name: 'Projects', tagline: '', category: 'Open Source', agentId: 'atlas', highlightLabel: '', highlightValue: '', nextMilestone: '', tasks: [], quickPrompts: [] }],
+      [{ id: 'wife-and-kids', name: 'Wife and Kids', tagline: '', category: 'Family', agentId: 'clara', highlightLabel: '', highlightValue: '', nextMilestone: '', tasks: [], quickPrompts: [] }],
       [],
       SAMPLE_PROJECTS,
     );
-    const projects = nav.find((n) => n.id === 'life-stack')?.children?.find((c) => c.id === 'area:projects');
-    expect(projects?.children?.[0].id).toBe('issues:projects');
-    expect(projects?.children?.[0].link).toBe('/life-stack/projects/issues');
-    expect(projects?.children?.[0].children?.map((c) => c.id)).toEqual([
-      'project-issues:tutti-hq',
-      'project-issues:christian-fitness',
+    expect(nav.map((n) => n.id)).toEqual([
+      'dashboard',
+      'life-stack',
+      'projects',
+      'issues',
+      'chat',
+      'documents',
+      'videos',
+      'settings',
+      'agents',
     ]);
-    expect(activeNavId('/life-stack/projects')).toBe('area:projects');
-    expect(activeNavId('/life-stack/projects/issues')).toBe('issues:projects');
-    expect(activeNavId('/life-stack/projects/issues/tutti-hq')).toBe('project-issues:tutti-hq');
+    const projects = nav.find((n) => n.id === 'projects');
+    const issues = nav.find((n) => n.id === 'issues');
+    expect(projects?.children?.map((c) => c.label)).toEqual(['Tutti HQ', 'Christian Fitness']);
+    expect(projects?.children?.map((c) => c.link)).toEqual(['/projects/tutti-hq', '/projects/christian-fitness']);
+    expect(issues?.children?.map((c) => c.label)).toEqual(['Tutti HQ', 'Christian Fitness']);
+    expect(issues?.children?.map((c) => c.link)).toEqual(['/issues/tutti-hq', '/issues/christian-fitness']);
+    expect(activeNavId('/projects')).toBe('projects');
+    expect(activeNavId('/projects/tutti-hq')).toBe('project:tutti-hq');
+    expect(activeNavId('/issues')).toBe('issues');
+    expect(activeNavId('/issues/tutti-hq')).toBe('project-issues:tutti-hq');
   });
 
   it('renders projects list, viewer status, GitHub links, and creates a new project with zero inline SVG', async () => {

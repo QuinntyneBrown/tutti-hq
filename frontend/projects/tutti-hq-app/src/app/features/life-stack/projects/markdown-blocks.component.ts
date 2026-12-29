@@ -47,7 +47,7 @@ import { MarkdownBlock } from './markdown-renderer';
             </p>
           }
           @case ('code') {
-            <pre class="hq-md-pre"><code>{{ b.text }}</code></pre>
+            <pre class="hq-md-pre" tabindex="0"><code>{{ b.text }}</code></pre>
           }
           @case ('list') {
             @if (b.ordered) {

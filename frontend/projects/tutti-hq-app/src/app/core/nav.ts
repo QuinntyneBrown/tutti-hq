@@ -3,7 +3,6 @@ import { FamilyMember, LifeArea, ProjectItem } from './models';
 
 export const LIFE_AREA_ICONS: Record<string, TuttiIconName> = {
   'wife-and-kids': 'heart',
-  projects: 'git-branch',
   photography: 'camera',
   'software-consulting': 'code',
   health: 'activity',
@@ -14,7 +13,6 @@ export const LIFE_AREA_ICONS: Record<string, TuttiIconName> = {
 
 export const LIFE_AREA_ORDER = [
   'wife-and-kids',
-  'projects',
   'photography',
   'software-consulting',
   'health',
@@ -33,9 +31,8 @@ export function memberLink(memberId: string): string {
 }
 
 /**
- * The seven top-level Magic Patterns sections in fixed order with nested hierarchies:
- * - Life Stack → Wife and Kids → Family members
- * - Life Stack → Projects → Issues → Projects (4-level collapsible nav, L2-051)
+ * Nine top-level sections with Life Stack, Projects, and Issues as siblings.
+ * Both Projects and Issues expose matching collapsible project children.
  */
 export function buildNav(areas: LifeArea[], members: FamilyMember[], projects: ProjectItem[] = []): TuttiNavItem[] {
   const memberItems: TuttiNavItem[] = members.map((m) => ({
@@ -46,40 +43,46 @@ export function buildNav(areas: LifeArea[], members: FamilyMember[], projects: P
     dot: memberTone(m.id),
   }));
 
-  const projectIssueChildren: TuttiNavItem[] = projects.map((p) => ({
-    id: `project-issues:${p.id}`,
-    label: p.name,
-    link: `/life-stack/projects/issues/${p.id}`,
-    meta: p.hasViewer ? String(p.openCount + p.inProgressCount) : '—',
-  }));
-
-  const projectsChildren: TuttiNavItem[] = [
-    {
-      id: 'issues:projects',
-      label: 'Issues',
-      link: '/life-stack/projects/issues',
-      icon: 'list-checks',
-      collapsedByDefault: true,
-      children: projectIssueChildren.length > 0 ? projectIssueChildren : undefined,
-    },
-  ];
-
   const areaItems: TuttiNavItem[] = areas.map((a) => ({
     id: `area:${a.id}`,
     label: a.name,
     link: `/life-stack/${a.id}`,
     icon: LIFE_AREA_ICONS[a.id] ?? 'layers',
-    children:
-      a.id === 'wife-and-kids'
-        ? memberItems
-        : a.id === 'projects'
-          ? projectsChildren
-          : undefined,
+    children: a.id === 'wife-and-kids' ? memberItems : undefined,
+  }));
+
+  const projectItems: TuttiNavItem[] = projects.map((p) => ({
+    id: `project:${p.id}`,
+    label: p.name,
+    link: `/projects/${p.id}`,
+  }));
+
+  const issueItems: TuttiNavItem[] = projects.map((p) => ({
+    id: `project-issues:${p.id}`,
+    label: p.name,
+    link: `/issues/${p.id}`,
+    meta: p.hasViewer ? String(p.openCount + p.inProgressCount) : '—',
   }));
 
   return [
     { id: 'dashboard', label: 'Dashboard', link: '/dashboard', icon: 'dashboard' },
     { id: 'life-stack', label: 'Life Stack', link: '/life-stack', icon: 'layers', children: areaItems },
+    {
+      id: 'projects',
+      label: 'Projects',
+      link: '/projects',
+      icon: 'git-branch',
+      collapsedByDefault: true,
+      children: projectItems.length > 0 ? projectItems : undefined,
+    },
+    {
+      id: 'issues',
+      label: 'Issues',
+      link: '/issues',
+      icon: 'list-checks',
+      collapsedByDefault: true,
+      children: issueItems.length > 0 ? issueItems : undefined,
+    },
     { id: 'chat', label: 'Chat', link: '/chat', icon: 'chat' },
     { id: 'documents', label: 'Documents', link: '/documents', icon: 'file' },
     { id: 'videos', label: 'Videos', link: '/videos', icon: 'video' },
@@ -92,13 +95,14 @@ export function buildNav(areas: LifeArea[], members: FamilyMember[], projects: P
 export function activeNavId(url: string): string {
   const path = url.split('?')[0].split('#')[0];
   const parts = path.split('/').filter(Boolean);
+  if (parts[0] === 'projects') {
+    return parts[1] ? `project:${parts[1]}` : 'projects';
+  }
+  if (parts[0] === 'issues') {
+    return parts[1] ? `project-issues:${parts[1]}` : 'issues';
+  }
   if (parts[0] === 'life-stack') {
     if (parts[1] === 'wife-and-kids' && parts[2]) return `member:${parts[2]}`;
-    if (parts[1] === 'projects') {
-      if (parts[2] === 'issues' && parts[3]) return `project-issues:${parts[3]}`;
-      if (parts[2] === 'issues') return 'issues:projects';
-      return 'area:projects';
-    }
     if (parts[1]) return `area:${parts[1]}`;
     return 'life-stack';
   }

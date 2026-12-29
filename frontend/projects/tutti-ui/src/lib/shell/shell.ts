@@ -181,7 +181,9 @@ export interface TuttiRecentItem {
                 } @else {
                   <a class="hq-rail__sublink" [routerLink]="sub.link" [attr.aria-current]="sub.id === activeId() ? 'page' : null"
                      (click)="navigated.emit(sub)">
-                    @if (sub.icon) {<tutti-icon [name]="sub.icon" size="sm" />}<span class="truncate">{{ sub.label }}</span>
+                    @if (sub.icon) {<tutti-icon [name]="sub.icon" size="sm" />}
+                    <span class="truncate">{{ sub.label }}</span>
+                    @if (sub.meta) {<span class="hq-rail__member-meta hq-rail__submeta">{{ sub.meta }}</span>}
                   </a>
                 }
               }

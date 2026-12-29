@@ -958,16 +958,15 @@ export class WorkspaceStore {
 
   async deleteProject(project: ProjectItem): Promise<boolean> {
     const prev = this.projects();
-    const ok = await this.optimistic(
-      () => this.projects.set(prev.filter((p) => p.id !== project.id)),
-      () => this.projects.set(prev),
-      this.api.deleteProject(project.id),
-      `Could not delete "${project.name}"`,
-    );
-    if (ok !== undefined) {
+    this.projects.set(prev.filter((p) => p.id !== project.id));
+    try {
+      await firstValueFrom(this.api.deleteProject(project.id));
       this.toast.show(`Deleted "${project.name}"`);
       return true;
+    } catch (err) {
+      this.projects.set(prev);
+      this.toast.danger(`Could not delete "${project.name}"`, problemMessage(err));
+      return false;
     }
-    return false;
   }
 }

@@ -1,28 +1,29 @@
 import { Routes } from '@angular/router';
 
 /**
- * Only the seven Magic Patterns sections (L2-043). No sign-in, auth routes or guards:
- * `/` opens Dashboard directly for operator Quinntyne Brown.
+ * Top-level workspace sections: Dashboard, Life Stack, Projects, Issues, Chat, Documents, Videos, Settings, Agents.
+ * Legacy `/life-stack/projects*` URLs redirect cleanly to `/projects` and `/issues*`.
+ * No sign-in, auth routes, or guards: `/` opens Dashboard directly for operator Quinntyne Brown.
  */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   { path: 'dashboard', title: 'Dashboard · Tutti HQ', loadComponent: () => import('./features/dashboard/dashboard.page').then((m) => m.DashboardPage) },
-  { path: 'life-stack', title: 'Life Stack · Tutti HQ', loadComponent: () => import('./features/life-stack/life-stack.page').then((m) => m.LifeStackPage) },
+  { path: 'projects', title: 'Projects · Tutti HQ', loadComponent: () => import('./features/life-stack/projects/projects.page').then((m) => m.ProjectsPage) },
   {
-    path: 'life-stack/projects/issues/:projectId',
+    path: 'projects/:projectId',
+    title: 'Project · Tutti HQ',
+    loadComponent: () => import('./features/life-stack/projects/project-detail.page').then((m) => m.ProjectDetailPage),
+  },
+  { path: 'issues', title: 'Issues · Tutti HQ', loadComponent: () => import('./features/life-stack/projects/issues-viewer.page').then((m) => m.IssuesViewerPage) },
+  {
+    path: 'issues/:projectId',
     title: 'Project Issues · Tutti HQ',
     loadComponent: () => import('./features/life-stack/projects/issues-viewer.page').then((m) => m.IssuesViewerPage),
   },
-  {
-    path: 'life-stack/projects/issues',
-    title: 'Issues · Tutti HQ',
-    loadComponent: () => import('./features/life-stack/projects/issues-viewer.page').then((m) => m.IssuesViewerPage),
-  },
-  {
-    path: 'life-stack/projects',
-    title: 'Projects · Tutti HQ',
-    loadComponent: () => import('./features/life-stack/projects/projects.page').then((m) => m.ProjectsPage),
-  },
+  { path: 'life-stack', title: 'Life Stack · Tutti HQ', loadComponent: () => import('./features/life-stack/life-stack.page').then((m) => m.LifeStackPage) },
+  { path: 'life-stack/projects/issues/:projectId', redirectTo: '/issues/:projectId' },
+  { path: 'life-stack/projects/issues', redirectTo: '/issues' },
+  { path: 'life-stack/projects', redirectTo: '/projects' },
   {
     path: 'life-stack/wife-and-kids/:memberId',
     title: 'Wife and Kids · Tutti HQ',

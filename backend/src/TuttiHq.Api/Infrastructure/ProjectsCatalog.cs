@@ -122,33 +122,16 @@ public static class ProjectsCatalog
 
         var changed = false;
 
-        if (!await db.LifeAreas.AnyAsync(a => a.Id == "projects", ct))
+        // Projects is now a top-level sibling of Life Stack, so remove any legacy "projects" row from LifeAreas.
+        var legacyArea = await db.LifeAreas.FirstOrDefaultAsync(a => a.Id == "projects", ct);
+        if (legacyArea is not null)
         {
-            var existing = await db.LifeAreas.OrderBy(a => a.Position).ToListAsync(ct);
-            // Insert right after wife-and-kids (position 1) and keep positions contiguous.
-            var insertPos = 1;
-            foreach (var area in existing.Where(a => a.Position >= insertPos))
+            db.LifeAreas.Remove(legacyArea);
+            var remaining = await db.LifeAreas.Where(a => a.Id != "projects").OrderBy(a => a.Position).ToListAsync(ct);
+            for (var i = 0; i < remaining.Count; i++)
             {
-                area.Position += 1;
+                remaining[i].Position = i;
             }
-
-            db.LifeAreas.Add(new LifeArea
-            {
-                Id = "projects",
-                Name = "Projects",
-                Tagline = "Open-source GitHub repositories & issues",
-                Category = "Open Source",
-                AgentId = "atlas",
-                HighlightLabel = "Active repositories",
-                HighlightValue = "8 projects",
-                NextMilestone = "Browse aggregate & per-project issues",
-                QuickPrompts =
-                [
-                    "Summarize open slices across the Tutti repositories",
-                    "Highlight blocked issues waiting on earlier dependencies",
-                ],
-                Position = insertPos,
-            });
             changed = true;
         }
 
